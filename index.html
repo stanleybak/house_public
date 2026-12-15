@@ -33,6 +33,7 @@
   #intro .stats b { display: block; font-size: 16px; color: #222; }
   #help { position: absolute; right: 10px; top: 10px; }
   #menu { position: absolute; left: 10px; top: 10px; display: none; z-index: 3; }
+  #panel.hidden { display: none; }
   #touch { position: absolute; right: 12px; bottom: 90px; display: none; flex-direction: column; gap: 8px; z-index: 3; }
   #touch button { width: 64px; height: 48px; font-size: 13px; background: rgba(255,255,255,0.85); }
   @media (max-width: 760px), (pointer: coarse) {
@@ -52,13 +53,14 @@
 <canvas id="plan"></canvas>
 <div id="crosshair"></div>
 <div id="panel">
-  <h1 id="panel-title">House model</h1>
+  <div class="row" style="justify-content:space-between"><h1 id="panel-title" style="margin:0">House model</h1><button id="hide" title="Hide the panel (H)">Hide</button></div>
   <div class="row"><label>Scheme</label><select id="scheme"></select></div>
   <h2>View</h2>
   <div class="row"><button id="mode-walk">Walk</button><button id="mode-orbit">Orbit</button><button id="mode-plan">Plan</button></div>
   <div class="row"><button id="roof" class="on">Roof on</button><label style="min-width:0"><input type="checkbox" id="furn" checked> Staging</label><button id="ceil-toggle" class="on">Ceilings</button><button id="solid" class="on">Walls solid</button><button id="upper" class="on" style="display:none">Upper floor</button><button id="ao" class="on" title="Ambient occlusion (turn off on a slow machine)">AO</button></div>
   <div class="row" id="plan-levels" style="display:none"><label>Plan level</label><button id="plan-l0" class="on">Ground</button><button id="plan-l1">Upper</button></div>
   <div class="row"><label>Go to room</label><select id="room"></select></div>
+  <div class="row"><label>Field of view</label><input id="fov" type="range" min="40" max="110" step="1" value="70"><span id="fov-v">70°</span></div>
   <div class="row"><label>Eye height</label><input id="eye" type="range" min="3.5" max="6.5" step="0.083" value="5.0"><span id="eye-v">5'0"</span></div>
   <h2>Sun</h2>
   <div class="row"><label>Hour</label><input id="hour" type="range" min="5" max="20" step="0.25" value="14"><span id="hour-v">14:00</span></div>

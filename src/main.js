@@ -33,7 +33,7 @@ scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnviron
 scene.environmentIntensity = 0.3;
 scene.background = new THREE.Color('#bcd4ea');
 scene.fog = new THREE.Fog('#bcd4ea', 250, 600);
-const camera = new THREE.PerspectiveCamera(58, 1, 0.1, 1000);
+const camera = new THREE.PerspectiveCamera(70, 1, 0.1, 1000);
 
 const hemi = new THREE.HemisphereLight('#dfe8f2', '#6f6a63', 0.45); scene.add(hemi);
 const sun = new THREE.DirectionalLight('#fff4e0', 2.0);
@@ -87,7 +87,12 @@ function showIntro() {
 $('intro-go').onclick = () => { $('intro').style.display = 'none'; if (mode !== 'walk') setMode('walk'); canvas.focus(); };
 $('help').onclick = showIntro;
 // small screens: the panel collapses behind a Menu button; touch buttons drive jump and fly
-$('menu').onclick = () => $('panel').classList.toggle('open');
+// hide / show the panel on any screen size; H toggles it too
+const setPanelHidden = (h) => { $('panel').classList.toggle('hidden', h); $('menu').style.display = h ? 'block' : ''; };
+$('menu').onclick = () => { if ($('panel').classList.contains('hidden')) { setPanelHidden(false); return; } $('panel').classList.toggle('open'); };
+$('hide').onclick = () => setPanelHidden(true);
+window.addEventListener('keydown', e => { if (e.code === 'KeyH' && !/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) setPanelHidden(!$('panel').classList.contains('hidden')); });
+$('fov').addEventListener('input', () => { camera.fov = +$('fov').value; camera.updateProjectionMatrix(); $('fov-v').textContent = $('fov').value + '°'; });
 $('panel').addEventListener('click', e => { if (e.target.tagName === 'BUTTON' && window.matchMedia('(max-width: 760px), (pointer: coarse)').matches && !/roof|furn|ceil|solid|tape|shot/.test(e.target.id)) $('panel').classList.remove('open'); });
 $('t-jump').addEventListener('touchstart', e => { e.preventDefault(); walk.jump(); });
 $('t-fly').addEventListener('touchstart', e => { e.preventDefault(); walk.toggleFly(); $('t-fly').classList.toggle('on', walk.flying); });
@@ -256,7 +261,7 @@ function applyParams() {
   }
   if (params.get('room')) goToRoom(params.get('room'), +(params.get('corner') || 0));
   if (params.get('plan_level')) { plan.level = +params.get('plan_level'); plan.draw(); }
-  if (params.get('fov')) { camera.fov = +params.get('fov'); camera.updateProjectionMatrix(); }
+  if (params.get('fov')) { camera.fov = +params.get('fov'); camera.updateProjectionMatrix(); $('fov').value = camera.fov; $('fov-v').textContent = Math.round(camera.fov) + '°'; }
   if (params.get('elev')) {
     // orthographic-style elevation: far camera with a narrow field of view
     const d = current.data.overall, cx = d.w / 2, cz = d.d / 2, dist = 320;
