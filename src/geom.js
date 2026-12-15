@@ -17,8 +17,8 @@ export function worldBox(w, h, d, repeatFt = 4, uvOffset = [0, 0]) {
   return g;
 }
 
-export function worldPlane(w, h, repeatFt = 4) {
-  const g = new THREE.PlaneGeometry(w, h);
+export function worldPlane(w, h, repeatFt = 4, segments = 1) {
+  const g = new THREE.PlaneGeometry(w, h, segments, segments);
   const uv = g.attributes.uv;
   for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * w / repeatFt, uv.getY(i) * h / repeatFt);
   return g;

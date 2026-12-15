@@ -14,6 +14,7 @@ async function loadJSON(p) { const r = await fetch(p); if (!r.ok) throw new Erro
 
 const cfg = await loadJSON('data/config.json');
 const schemes = await loadJSON('data/schemes.json');
+const terrain = await loadJSON('data/terrain.json').catch(() => null);
 for (const s of schemes) s.data = await loadJSON('data/' + s.file);
 
 // ---------- renderer / scene
@@ -38,14 +39,14 @@ scene.add(sun, sun.target);
 const fill = new THREE.AmbientLight('#fff8f0', 0.25); scene.add(fill);
 
 const lib = new MaterialLib();
-const site = buildSite(schemes[0].data, cfg, lib); scene.add(site);
+const site = buildSite(schemes[0].data, cfg, lib, terrain); scene.add(site);
 
 // build every scheme once; toggle visibility
 for (const s of schemes) { s.built = buildHouse(s.data, cfg, lib); s.built.group.visible = false; scene.add(s.built.group); }
 let current = schemes.find(s => s.id === (params.get('scheme') || 'existing')) || schemes[0];
 
 // ---------- controls
-const walk = new WalkControls(camera, canvas, cfg, (x, z, feetY) => floorAt(current.data, cfg, x, z, feetY));
+const walk = new WalkControls(camera, canvas, cfg, (x, z, feetY) => floorAt(current.data, cfg, x, z, feetY, terrain));
 const FFH = cfg.floor_to_floor || 9.25;
 const walkLevel = () => Math.max(0, Math.round((walk.pos.y - cfg.eye_height) / FFH));
 const orbit = new OrbitControls(camera, canvas); orbit.enabled = false; orbit.target.set(37, 4, 25); orbit.maxPolarAngle = Math.PI / 2 - 0.02;

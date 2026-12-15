@@ -12,10 +12,28 @@ export function roomAt(data, px, py, eps = 0.05, level = null) {
   }
   return null;
 }
+// Ground height (world y) from the USGS terrain grid, bilinear, relative to the house pad; the pad itself is
+// flattened under and around the footprint so the slab sits level on it.
+export function terrainAt(terrain, cfg, x, z, data = null) {
+  const slab = cfg.slab_above_grade;
+  if (!terrain) return -slab;
+  const fx = (x - terrain.x0) / terrain.step, fz = (z - terrain.y0) / terrain.step;
+  const i = Math.max(0, Math.min(terrain.nx - 2, Math.floor(fx))), j = Math.max(0, Math.min(terrain.ny - 2, Math.floor(fz)));
+  const u = Math.max(0, Math.min(1, fx - i)), v = Math.max(0, Math.min(1, fz - j));
+  const g = terrain.z;
+  let h = g[j][i] * (1 - u) * (1 - v) + g[j][i + 1] * u * (1 - v) + g[j + 1][i] * (1 - u) * v + g[j + 1][i + 1] * u * v;
+  if (data) { // flatten to the pad within 4 ft of the footprint, blend out over the next 8 ft
+    const o = data.overall, dx = Math.max(o.x0 || 0 - x, x - (o.w + (o.x0 || 0)), 0), dz = Math.max(-z, z - o.d, 0);
+    const dist = Math.hypot(Math.max(0, dx), Math.max(0, dz));
+    const w = dist < 4 ? 0 : dist > 12 ? 1 : (dist - 4) / 8;
+    h = h * w;
+  }
+  return h - slab;
+}
 // Height of the walkable surface under (x, z) for feet currently at feetY: the highest floor, stair tread or ground
 // that is at most one step (1.3 ft) above the feet. Rooms of type stair_void have no floor.
-export function floorAt(data, cfg, x, z, feetY) {
-  const FFH = cfg.floor_to_floor || 9.25, cands = [-cfg.slab_above_grade];
+export function floorAt(data, cfg, x, z, feetY, terrain = null) {
+  const FFH = cfg.floor_to_floor || 9.25, cands = [terrainAt(terrain, cfg, x, z, data)];
   for (const r of data.rooms) {
     if (r.no_floor || r.type === 'stair_void') continue;
     for (const q of r.rects) if (pointInRect(x, z, q, 0.05)) { cands.push((r.level || 0) * FFH); break; }
@@ -256,9 +274,6 @@ function buildLevel(data, cfg, lib, level, ctx) {
         const floor = new THREE.Mesh(worldPlane(q.w, q.d, rep), mat);
         floor.rotation.x = -Math.PI / 2; floor.position.set(q.x + q.w / 2, 0.005, q.y + q.d / 2);
         floor.receiveShadow = true; floor.userData.room = room.name; group.add(floor);
-        if (level > 0) { // underside of an upper floor, seen from a room below only where no ceiling covers it
-          const under = new THREE.Mesh(new THREE.PlaneGeometry(q.w, q.d), lib.m.ceiling); under.rotation.x = Math.PI / 2; under.position.set(q.x + q.w / 2, -(FFH - H) + 0.01, q.y + q.d / 2); group.add(under);
-        }
       }
       if (!room.no_ceiling && room.type !== 'stair') {
         const ch = room.ceiling_ft || H;
@@ -457,38 +472,57 @@ function buildRoof(r, cfg, lib) {
   return mesh;
 }
 
-export function buildSite(data, cfg, lib) {
+export function buildSite(data, cfg, lib, terrain = null) {
   const g = new THREE.Group(); g.name = 'site';
-  const S = cfg.site, slab = cfg.slab_above_grade, gy = -slab;
-  const lot = S.lot, GE = S.ground_extent || 400;
-  const ground = new THREE.Mesh(worldPlane(GE, GE, 8), lib.m.grass);
-  ground.rotation.x = -Math.PI / 2; ground.position.set(data.overall.w / 2, gy, data.overall.d / 2); ground.receiveShadow = true; g.add(ground);
-  const flat = (rect, mat, rep, y = gy + 0.02) => {
-    const m = new THREE.Mesh(worldPlane(rect.w, rect.d, rep), mat);
-    m.rotation.x = -Math.PI / 2; m.position.set(rect.x + rect.w / 2, y, rect.y + rect.d / 2); m.receiveShadow = true; g.add(m); return m;
+  const S = cfg.site, slab = cfg.slab_above_grade;
+  const hAt = (x, z) => terrainAt(terrain, cfg, x, z, data);
+  const GE = S.ground_extent || 400, cx = data.overall.w / 2, cz = data.overall.d / 2;
+  // ground: subdivided plane with vertex heights from the terrain grid
+  const seg = 140, gg = worldPlane(GE, GE, 8, seg);
+  const pos = gg.attributes.position;
+  for (let k = 0; k < pos.count; k++) { const x = pos.getX(k) + cx, z = -pos.getY(k) + cz; pos.setZ(k, hAt(x, z)); }
+  gg.computeVertexNormals();
+  const ground = new THREE.Mesh(gg, lib.m.grass);
+  ground.rotation.x = -Math.PI / 2; ground.position.set(cx, 0, cz); ground.receiveShadow = true; g.add(ground);
+  // paved areas conform to the ground, a hair above it
+  const flat = (rect, mat, rep, lift = 0.12) => {
+    const n = Math.max(4, Math.min(200, Math.ceil(Math.max(rect.w, rect.d) / 2.5)));
+    const geo = worldPlane(rect.w, rect.d, rep, n), p = geo.attributes.position;
+    const rcx = rect.x + rect.w / 2, rcz = rect.y + rect.d / 2;
+    for (let k = 0; k < p.count; k++) p.setZ(k, hAt(p.getX(k) + rcx, -p.getY(k) + rcz) + lift);
+    geo.computeVertexNormals();
+    const m = new THREE.Mesh(geo, mat); m.rotation.x = -Math.PI / 2; m.position.set(rcx, 0, rcz); m.receiveShadow = true; g.add(m); return m;
   };
   flat(S.driveway, lib.m.asphalt, 8);
   flat(S.patio, lib.m.paver, 4);
-  flat(S.walk, lib.m.paver, 4, gy + 0.03);
-  // front walk from the driveway to the courtyard
-  flat({ x: 27.16, y: 26.5, w: 3.5, d: 22.63 }, lib.m.paver, 4);
-  // street
-  flat({ x: -GE / 2, y: S.street_y, w: GE, d: 26 }, lib.m.asphalt, 8, gy + 0.01);
-  flat({ x: -GE / 2, y: S.street_y - 3, w: GE, d: 3 }, lib.m.concrete, 6, gy + 0.015);
-  // back-yard privacy fence (white vinyl) and two trees
-  const fenceY = S.fence_y, fh = 6;
-  const fence = (x, z, w, d) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, fh, d), lib.m.fence); m.position.set(x, gy + fh / 2, z); m.castShadow = true; g.add(m); };
-  fence(lot.x + lot.w / 2, fenceY, lot.w, 0.3);
-  fence(lot.x + 0.15, (fenceY + 30) / 2, 0.3, 30 - fenceY);
-  fence(lot.x + lot.w - 0.15, (fenceY + 30) / 2, 0.3, 30 - fenceY);
+  flat(S.walk, lib.m.paver, 4, 0.14);
+  flat({ x: 27.16, y: 26.5, w: 3.5, d: 22.63 }, lib.m.paver, 4, 0.14);
+  flat({ x: -GE / 2 + cx, y: S.street_y, w: GE, d: 26 }, lib.m.asphalt, 8, 0.12);
+  flat({ x: -GE / 2 + cx, y: S.street_y - 3, w: GE, d: 3 }, lib.m.concrete, 6, 0.13);
+  // back-yard privacy fence in 8 ft panels that follow the ground
+  const lot = S.lot, fenceY = S.fence_y, fh = 6;
+  const fenceRun = (x0, z0, x1, z1) => {
+    const len = Math.hypot(x1 - x0, z1 - z0), n = Math.ceil(len / 8);
+    for (let i = 0; i < n; i++) {
+      const t0 = i / n, t1 = (i + 1) / n, ax = x0 + (x1 - x0) * (t0 + t1) / 2, az = z0 + (z1 - z0) * (t0 + t1) / 2;
+      const m = new THREE.Mesh(new THREE.BoxGeometry(x1 !== x0 ? len / n : 0.3, fh, z1 !== z0 ? len / n : 0.3), lib.m.fence);
+      m.position.set(ax, hAt(ax, az) + fh / 2, az); m.castShadow = true; g.add(m);
+    }
+  };
+  fenceRun(lot.x, fenceY, lot.x + lot.w, fenceY);
+  fenceRun(lot.x + 0.15, fenceY, lot.x + 0.15, 30);
+  fenceRun(lot.x + lot.w - 0.15, fenceY, lot.x + lot.w - 0.15, 30);
   const tree = (x, z, h, rad) => {
+    const gy = hAt(x, z);
     const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.9, h * 0.45, 8), lib.m.bark); trunk.position.set(x, gy + h * 0.225, z); trunk.castShadow = true; g.add(trunk);
     const crown = new THREE.Mesh(new THREE.SphereGeometry(rad, 10, 8), lib.m.foliage); crown.position.set(x, gy + h * 0.45 + rad * 0.8, z); crown.castShadow = true; g.add(crown);
   };
   tree(10, -30, 32, 12); tree(60, -36, 36, 14); tree(90, -20, 28, 10); tree(-12, 5, 30, 11);
-  // foundation shrubs along the street-facing walls
-  const shrub = (x, z, r) => { const m = new THREE.Mesh(new THREE.SphereGeometry(r, 8, 6), lib.m.foliage); m.position.set(x, gy + r * 0.8, z); m.castShadow = true; g.add(m); };
+  const shrub = (x, z, r) => { const m = new THREE.Mesh(new THREE.SphereGeometry(r, 8, 6), lib.m.foliage); m.position.set(x, hAt(x, z) + r * 0.8, z); m.castShadow = true; g.add(m); };
   for (const x of [50, 54, 58.5, 64, 69, 73]) shrub(x, data.overall.d + 2.2, 1.6);
   shrub(28.5, 48.5, 1.6); shrub(31, 29, 1.4);
+  // foundation skirt: fills between the slab edge and falling ground around the footprint
+  const skirt = new THREE.Mesh(worldBox(data.overall.w + 0.4, 4, data.overall.d + 0.4, 4), lib.m.concrete);
+  skirt.position.set(cx, -slab - 2.05, cz); g.add(skirt);
   return g;
 }

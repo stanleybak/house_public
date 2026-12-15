@@ -1,3 +1,7 @@
 [
-  {"id": "existing", "label": "Existing", "file": "existing.json"}
+  {
+    "id": "existing",
+    "label": "Existing",
+    "file": "existing.json"
+  }
 ]
