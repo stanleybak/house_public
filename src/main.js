@@ -51,7 +51,19 @@ gtao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 4, radiu
 gtao.blendIntensity = 1.0;
 composer.addPass(gtao);
 composer.addPass(new OutputPass());
-let aoOn = true;
+let aoOn = true, quality = 'high', autoQuality = true;
+// Quality levels: high = AO + shadows + fixture lamps; medium = no AO; low = no shadows, no lamps, lower resolution
+function setQuality(q, fromUser = false) {
+  quality = q; if (fromUser) autoQuality = false;
+  aoOn = q === 'high';
+  const shadows = q !== 'low', lamps = q !== 'low';
+  renderer.shadowMap.enabled = shadows; sun.castShadow = shadows;
+  scene.traverse(o => { if (o.isPointLight) o.visible = lamps; if (o.isMesh && o.material) { const ms = Array.isArray(o.material) ? o.material : [o.material]; for (const m of ms) m.needsUpdate = true; } });
+  hemi.intensity = lamps ? 0.45 : 0.9; fill.intensity = lamps ? 0.12 : 0.3;
+  renderer.setPixelRatio(q === 'high' ? Math.min(window.devicePixelRatio, 2) : q === 'medium' ? Math.min(window.devicePixelRatio, 1.25) : 0.8);
+  $('quality').value = q;
+  resize();
+}
 const lib = new MaterialLib();
 const site = buildSite(schemes[0].data, cfg, lib, terrain); scene.add(site);
 
@@ -161,6 +173,7 @@ for (const s of schemes) { const o = document.createElement('option'); o.value =
 $('scheme').addEventListener('change', e => setScheme(e.target.value));
 for (const k in PALETTES) { const o = document.createElement('option'); o.value = k; o.textContent = PALETTES[k].label; $('palette').appendChild(o); }
 $('palette').addEventListener('change', e => lib.setPalette(e.target.value));
+$('quality').addEventListener('change', e => setQuality(e.target.value, true));
 $('mode-walk').onclick = () => setMode('walk'); $('mode-orbit').onclick = () => setMode('orbit'); $('mode-plan').onclick = () => setMode('plan');
 $('roof').onclick = () => { roofOn = !roofOn; applyToggles(); };
 $('furn').onchange = () => { furnitureOn = $('furn').checked; applyToggles(); if (mode === 'plan') plan.draw(); };
@@ -249,7 +262,7 @@ function applyParams() {
   if (params.get('solid') === '0') solidWalls = false;
   if (params.get('upper') === '0') upperOn = false;
   if (params.get('ao') === '0') aoOn = false;
-  $('ao').onclick = () => { aoOn = !aoOn; $('ao').classList.toggle('on', aoOn); };
+  if (params.get('quality')) setQuality(params.get('quality'));
   if (params.get('eye')) { cfg.eye_height = +params.get('eye'); $('eye').value = cfg.eye_height; $('eye-v').textContent = ftIn(cfg.eye_height); }
   if (params.get('hour')) $('hour').value = params.get('hour');
   if (params.get('month')) $('month').value = params.get('month');
@@ -300,11 +313,15 @@ function animate(now) {
     plan.marker = [p.x, p.z, walk.yaw];
   } else $('status').textContent = `${current.label} · ${mode}`;
   frames++; if (frames === 5) window.__ready = true;
+  fpsAcc.n++; if (now - fpsAcc.t > 1000) { const fps = fpsAcc.n * 1000 / (now - fpsAcc.t); fpsAcc.n = 0; fpsAcc.t = now; $('fps').textContent = fps.toFixed(0) + ' fps';
+    if (autoQuality && document.visibilityState === 'visible' && now > 4000) { if (fps < 20 && quality !== 'low') { setQuality(quality === 'high' ? 'medium' : 'low'); $('fps').textContent += ' (lowered)'; } } }
 }
+const fpsAcc = { n: 0, t: performance.now() };
 function renderIfNeeded() { if (mode !== 'plan') { if (aoOn) composer.render(); else renderer.render(scene, camera); } }
 
 document.title = cfg.title + ' — house model'; $('panel-title').textContent = cfg.title;
 resize(); setScheme(current.id); updateSun();
+if (window.matchMedia('(pointer: coarse)').matches) setQuality('low');
 // default walk start: on the front lawn, facing the house and its front door
 walk.setPose(38, 80, 0); walk.lookAt(44, 22);
 applyParams();
