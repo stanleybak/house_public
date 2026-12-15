@@ -1,0 +1,1501 @@
+{
+ "id": "A",
+ "name": "Stay in the Footprint",
+ "tagline": "The same one-storey ranch outline, slab and setbacks. Inside: a vaulted, skylit kitchen with dining by the hearth, a quiet rear living room, a real primary suite, a mudroom, a gym and a finished garage. The baseline: no new floor area and, if the rear-left extension is on the CO, no zoning relief.",
+ "summary": "Scheme A is the baseline of the set: it adds no floor area and, if the rear-left extension is on the certificate of occupancy, needs no zoning relief. It buys quality, not quantity. The outside walls, the slab, the U-shaped courtyard plan, the brick chimney and the garage roof all stay. The enclosed footprint stays at about 2,856 sq ft (16.2% coverage). The courtyard porch is cut back to a small covered porch and a covered entry landing, with an open pergola between them, so coverage goes down slightly. Living space stays about 2,200 sq ft. All the change is inside, in three moves.\n\n1. The centre block becomes one tall, bright room for cooking and eating. The old low centre roof is replaced by a 5:12 roof on a glulam ridge beam. With its deeper rafter heel and the foam above the deck, its ridge lands level with the right-wing ridge. It continues east over the Living Room as a cross-gable built on top of the wing's existing roof (an overframe), as the existing connecting roof already does. The kitchen and the old family room open into one vaulted room, 8 ft at the walls rising to about 11 ft.\n- The kitchen (about 12.5 x 18.3 ft clear) has a cooking run on the rear wall: induction cooktop and a wall hood of 400 cfm or less, vented straight out. It has a 4 x 7 ft island with the sink, and a tall wall on the east side with a convection wall oven, speed oven, fridge and pantry cabinets.\n- A 6 ft slider opens to the rear patio. A 6 ft window faces the courtyard, now under open sky because the porch roof in front of it becomes a pergola. Three 2 x 4 ft skylights sit on the courtyard (ESE) slope over the kitchen and a fourth over the dining table.\n- The main route from the entry to the mudroom runs along the courtyard side of the island, outside the cooking triangle, and then along a 42 in path on the courtyard wall of the dining room.\n- The old family room becomes the Hearth Dining room: a 3.5 x 6 ft table (seats 6, 8 with a leaf) sits in the middle of the room, clear of the hearth and of the courtyard-side path, under the vault beside the kept brick fireplace. A 6 ft slider opens to the courtyard porch. The guest-bath and laundry doors are at the rear end of its west wall, out of the table's line of sight.\n- The old dining room becomes a quiet Living Room on the rear (yard) side. It opens 6 ft wide to the entry gallery at its west end, so the through route hugs the kitchen wall and leaves a 10 x 12 ft seating area, and 5.5 ft wide to the kitchen.\n\n2. The right wing becomes the bedroom wing. The front door stays where it is today, at the end of the courtyard, under a lit canopy. It opens into a 42 in clear gallery that leads to every bedroom; a solar tube lights its far end. The primary suite takes in the old master bath, hall bath, linen closet and master closet:\n- a 42 in clear vestibule off the gallery;\n- a bath of about 95 sq ft on the existing wet wall, with a 6 ft double vanity, a linen tower, a 4 x 6 ft curbless shower, a separate WC and a heated floor;\n- a bedroom of about 14.7 x 14.2 ft;\n- a walk-in closet of about 10.3 x 7.2 ft in the front corner, lit by an east window and a high transom above the hanging rod.\nThe formal living room at the rear becomes Bedroom 2, about 13.8 x 10.7 ft (148 sq ft) plus an entry passage and an 11 ft closet; today's Bedroom 2 is 123 sq ft. Bedroom 3 (about 10.3 x 13.3 ft) moves to the east side with a 10 ft closet. A new hall bath and a second air-handler closet fill the space between them.\n\n3. The garage side handles daily life. The old garage entry passage becomes a 10.7 x 6.1 ft mudroom with a bench and lockers, a self-closing door from the garage, and a second door onto the courtyard porch. The old Bedroom 1 becomes an exercise room on the slab (good for impact noise). It keeps its egress window so it can serve as a guest room. The guest bath beside it gains a pocket door from the Hearth Dining room, so the kitchen side of the house has a toilet. The laundry grows back to about 9.9 x 4.9 ft clear, with the washer, dryer, a laundry sink and a folding counter on one wall; the air-handler closet beside it is cut back to what the air handler needs. The heat pump water heater moves to the garage, where it also dries the air. Both parking spaces stay. The garage is finished and sealed against bugs, with insulated doors, an EV charger, overhead storage racks, and a 7 x 7 ft workshop alcove with a 60 A subpanel. Its existing roof is kept and re-roofed.\n\nThe result has 3 bedrooms, an exercise/guest room, 3 baths, one living room and an open kitchen/dining room; the separate family room and the 4th legal bedroom are given up. The trade-offs are a small workshop and limited bulk storage. An optional 12 x 20 ft detached shop/storage building in the yard covers both.\n\nCost: the value-engineered A-lite is about $0.92-1.0M. The full scheme is most likely about $1.08M before credits (range $0.73-1.56M; a realistic high is about $1.25M). That is about $490 per sq ft of reworked house with no area added, so compare it with B per added or improved sq ft. About $95-155k of either figure is the common systems package (heat pumps, solar, repipe, service, EV) that every scheme carries. The family can live in the house through phased work, with 2-4 weeks away while the centre roof is open and the floors are finished.\n\nOne condition comes first. The owner reports that Bedroom 1, Bath 1 and the laundry were a later extension. That extension is the wing at the nonconforming 17.4 ft west side yard. If it is not on the CO and cannot get a \u00a7 85-16 certificate of existing use, legalizing it may need a 2.6 ft side-yard variance. So the CO is pulled first, and the west-wing work is the last phase.",
+ "storeys": 1,
+ "rooms": [
+  {
+   "name": "Garage",
+   "type": "garage",
+   "level": 0,
+   "rects": [
+    {
+     "x": 0,
+     "y": 27.16,
+     "w": 27.16,
+     "d": 21.97
+    }
+   ],
+   "ceiling_ft": 8,
+   "notes": "Two cars kept (about 26 x 20.9 ft clear). Finished and sealed: 1/2 in gypsum, sealed slab edge and sill, epoxy floor, insulated doors with perimeter seals. Existing 4:12 roof kept and re-roofed; 4-6 overhead ceiling racks (about 130 sq ft of bulk storage) and wall cabinets; EV charger on the east bay. The 65-80 gal heat pump water heater stands against the mudroom wall at its west end (x about 15.5-17.7), behind a bollard; it leaves about 18.4 ft of depth in front of the west bay and dehumidifies the garage."
+  },
+  {
+   "name": "Workshop",
+   "type": "workshop",
+   "level": 0,
+   "rects": [
+    {
+     "x": 0,
+     "y": 19.68,
+     "w": 7.98,
+     "d": 7.48
+    }
+   ],
+   "ceiling_ft": 8,
+   "notes": "About 6.9 x 6.4 ft clear alcove at the rear of the garage, open to it through a 6 ft cased opening; bench, 60 A subpanel and dust-collector port. An optional 12 x 20 ft detached shop is listed as an alternate."
+  },
+  {
+   "name": "Exercise Room",
+   "type": "gym",
+   "level": 0,
+   "rects": [
+    {
+     "x": 7.98,
+     "y": 12.11,
+     "w": 14.9,
+     "d": 8.44
+    }
+   ],
+   "ceiling_ft": 8,
+   "notes": "Former Bedroom 1, about 14.4 x 7.9 ft clear plus the nook. On the slab with a 3/4 in rubber floor. It keeps a west egress casement and a closet, so it can be used as a guest room. On the permit it is labelled 'Exercise Room', not a bedroom; that label does not by itself legalize the extension's floor area (see zoning)."
+  },
+  {
+   "name": "Exercise Nook",
+   "type": "gym",
+   "level": 0,
+   "rects": [
+    {
+     "x": 7.98,
+     "y": 20.55,
+     "w": 7.4,
+     "d": 6.61
+    }
+   ],
+   "ceiling_ft": 8,
+   "notes": "About 6.9 x 6.1 ft alcove of the exercise room (rack, bike), open to it through a 6 ft cased opening. Its walls to the garage and workshop carry 1/2 in gypsum on the garage side and have no openings."
+  },
+  {
+   "name": "Mudroom",
+   "type": "mudroom",
+   "level": 0,
+   "rects": [
+    {
+     "x": 15.38,
+     "y": 20.55,
+     "w": 11.78,
+     "d": 6.61
+    }
+   ],
+   "ceiling_ft": 8,
+   "notes": "About 10.7 x 6.1 ft clear: four 20 in lockers and a bench on the garage-side wall, hooks on the west wall, 4.5 ft aisle. Self-closing door from the garage; glazed door to the courtyard porch; cased opening to the Hearth Dining room; door to the exercise room. Electric radiant mat under tile."
+  },
+  {
+   "name": "Mechanical",
+   "type": "other",
+   "level": 0,
+   "rects": [
+    {
+     "x": 7.98,
+     "y": 1.21,
+     "w": 4.52,
+     "d": 5.99
+    }
+   ],
+   "ceiling_ft": 8,
+   "notes": "About 3.4 x 4.9 ft clear. Air handler 1 (zone 1, west wing) stands against the rear wall, leaving about 38 in of working space in front of it toward the louvered door (M1305.1 needs 30 x 30 in). The heat pump water heater has moved to the garage and the PEX manifold to Mechanical 2."
+  },
+  {
+   "name": "Laundry",
+   "type": "laundry",
+   "level": 0,
+   "rects": [
+    {
+     "x": 12.5,
+     "y": 1.21,
+     "w": 10.38,
+     "d": 5.99
+    }
+   ],
+   "ceiling_ft": 8,
+   "notes": "About 9.9 x 4.9 ft clear. On the y = 7.2 wall under one continuous folding counter: side-by-side front-loaders (about 5.3 ft), a 25 in laundry sink and about 2.5 ft of counter. About 28 in clear in front of the machines with their doors closed. The back door is at the west end of the rear wall, so the route from the yard to the dining room runs past the counter end, clear of the sink. Window high on the rear wall at the east end."
+  },
+  {
+   "name": "Flex closet",
+   "type": "closet",
+   "level": 0,
+   "rects": [
+    {
+     "x": 7.98,
+     "y": 7.2,
+     "w": 5.24,
+     "d": 4.91
+    }
+   ],
+   "ceiling_ft": 8,
+   "notes": "Exercise-room / guest closet with a 4 ft door."
+  },
+  {
+   "name": "Guest Bath",
+   "type": "bath",
+   "level": 0,
+   "rects": [
+    {
+     "x": 13.22,
+     "y": 7.2,
+     "w": 9.66,
+     "d": 4.91
+    }
+   ],
+   "ceiling_ft": 8,
+   "notes": "Existing Bath 1, refreshed, about 9.2 x 4.4 ft clear. Fixtures, west to east: a 36 x 48 in shower across the west end, the WC on the y = 7.2 wall (15 in or more from the shower wall to its centreline), then a 24 in vanity near the east end. A 30 in pocket door from the Hearth Dining room at the rear end of the x = 22.88 wall (clear of the ridge-beam post at y about 10.9) and a door from the exercise room make it a jack-and-jill with privacy locks. The WC is on the side wall, out of the line of sight from the dining door. No exterior wall, so the exhaust fan is ducted outside."
+  },
+  {
+   "name": "Hearth Dining",
+   "type": "dining",
+   "level": 0,
+   "rects": [
+    {
+     "x": 22.88,
+     "y": 1.21,
+     "w": 12.12,
+     "d": 19.34
+    }
+   ],
+   "ceiling_ft": 11,
+   "notes": "Former family room, about 11.6 x 18.3 ft clear, vaulted with the kitchen (8 ft at the walls, about 11 ft at the peak). Furnished plan: the fireplace hearth extension (20 in) takes y 1.6-3.3; a 3.5 x 6 ft table at x 27.3-30.8, y 6.5-12.5 with 36 in clear to every chair zone; a 42 in path along the courtyard wall (y about 16.6-20.1) from the mudroom to the kitchen. The guest-bath pocket door and the laundry door are both at the rear end of the west wall. Brick fireplace kept with glass doors and outdoor combustion air. Light: 6 ft slider to the courtyard porch, rear window west of the chimney, and a 2 x 4 ft skylight on the ESE slope at x 28-32."
+  },
+  {
+   "name": "Kitchen",
+   "type": "kitchen",
+   "level": 0,
+   "rects": [
+    {
+     "x": 35,
+     "y": 1.21,
+     "w": 13,
+     "d": 19.34
+    }
+   ],
+   "ceiling_ft": 11,
+   "notes": "About 12.5 x 18.3 ft clear, vaulted (8 ft at the walls, about 11 ft at the peak).\n- Rear wall (x 41.5-48): induction cooktop with 15 in and 12 in landings, and a wall hood of 400 cfm or less ducted straight out the rear wall.\n- Island: 4 x 7 ft with sink, dishwasher and seating. A 48 in aisle to the cooktop run and 42 in to the tall wall.\n- Tall wall on the east (x = 48) side from y about 4 to 14: convection wall oven, speed oven, fridge, 24 in pantry cabinets. The wall oven landing is on the island across the aisle. A 12 in soffit above the tall wall hides the great-room slim-duct unit.\n- A 5.5 ft opening to the Living Room at the courtyard end. The through-route runs along the courtyard side of the island.\n- Light: a 6 ft slider to the rear patio (low-SHGC glass, WNW sun), a 6 ft courtyard window under the open pergola, and three 2 x 4 ft skylights on the ESE slope (about 10% of floor area)."
+  },
+  {
+   "name": "Living Room (rear)",
+   "type": "living",
+   "level": 0,
+   "rects": [
+    {
+     "x": 48,
+     "y": 1.21,
+     "w": 12,
+     "d": 19.34
+    }
+   ],
+   "ceiling_ft": 8,
+   "notes": "Former dining area, about 11.5 x 18.3 ft clear, on the rear (yard) side. A 6 ft opening to the gallery at its west end and a 5.5 ft opening to the kitchen at the courtyard end keep the through route along the x = 48 wall, leaving a 10 x 12 ft seating area around the 8 ft rear window. The wall to Bedroom 2 is insulated, staggered-stud with two layers of gypsum on one side (STC 50 or better)."
+  },
+  {
+   "name": "Bedroom 2",
+   "type": "bedroom",
+   "level": 0,
+   "rects": [
+    {
+     "x": 60,
+     "y": 1.21,
+     "w": 14.92,
+     "d": 11.79
+    }
+   ],
+   "ceiling_ft": 8,
+   "notes": "Former living room: about 13.8 x 10.7 ft clear (148 sq ft, up from 123 sq ft) plus the entry passage and an 11 ft closet; rear egress casement pair and east window. STC 50 wall to the Living Room."
+  },
+  {
+   "name": "Bedroom 2 Entry",
+   "type": "hall",
+   "level": 0,
+   "rects": [
+    {
+     "x": 60,
+     "y": 13,
+     "w": 3.5,
+     "d": 7.55
+    }
+   ],
+   "ceiling_ft": 8,
+   "notes": "3 ft clear entry passage from the gallery door to Bedroom 2 (acoustic buffer)."
+  },
+  {
+   "name": "Bedroom 2 closet",
+   "type": "closet",
+   "level": 0,
+   "rects": [
+    {
+     "x": 63.5,
+     "y": 13,
+     "w": 11.42,
+     "d": 2.4
+    }
+   ],
+   "ceiling_ft": 8,
+   "notes": "About 10.3 ft wide reach-in."
+  },
+  {
+   "name": "Mechanical 2",
+   "type": "other",
+   "level": 0,
+   "rects": [
+    {
+     "x": 63.5,
+     "y": 15.4,
+     "w": 4,
+     "d": 5.15
+    }
+   ],
+   "ceiling_ft": 8,
+   "notes": "About 3.5 x 4.7 ft clear, in conditioned space. Vertical air handler 2 (bedroom wing and Living Room) and the whole-house PEX manifold on the side wall; serviced through the 32 in gallery door."
+  },
+  {
+   "name": "Hall Bath",
+   "type": "bath",
+   "level": 0,
+   "rects": [
+    {
+     "x": 67.5,
+     "y": 15.4,
+     "w": 7.42,
+     "d": 9.15
+    }
+   ],
+   "ceiling_ft": 8,
+   "notes": "New, about 6.3 x 8.7 ft clear: tub/shower, vanity and WC. Serves Bedrooms 2 and 3 and guests. Drain trenched in the slab. Obscure east window plus exhaust fan. Its door ends the gallery axis, so it is a painted flush pocket door under the gallery's solar tube."
+  },
+  {
+   "name": "Entry Gallery",
+   "type": "hall",
+   "level": 0,
+   "rects": [
+    {
+     "x": 47.7,
+     "y": 20.55,
+     "w": 19.8,
+     "d": 4
+    }
+   ],
+   "ceiling_ft": 8,
+   "notes": "42 in clear gallery from the front door to every bedroom; a 6 ft opening to the Living Room at its west end; a 10 in solar tube at its east end so the view from the front door ends in light."
+  },
+  {
+   "name": "Primary Bath",
+   "type": "primary_bath",
+   "level": 0,
+   "rects": [
+    {
+     "x": 47.7,
+     "y": 24.55,
+     "w": 11.8,
+     "d": 9.25
+    }
+   ],
+   "ceiling_ft": 8,
+   "notes": "About 10.7 x 8.75 ft clear (about 95 sq ft, up from 39 sq ft), on the old master/hall bath wet wall. 6 ft double vanity with a 15 in linen tower beside it, 4 x 6 ft curbless shower in a slab recess of about 1.5 in with a linear drain, separate WC area, electric radiant floor. Entered by a pocket door from the vestibule."
+  },
+  {
+   "name": "Primary Vestibule",
+   "type": "hall",
+   "level": 0,
+   "rects": [
+    {
+     "x": 59.5,
+     "y": 24.55,
+     "w": 4,
+     "d": 9.25
+    }
+   ],
+   "ceiling_ft": 8,
+   "notes": "About 3.5 ft (42 in) clear, kept free of cabinets: linen storage moved into the bath. A 34 in door from the gallery, a pocket door to the bath, and a 3 ft cased opening to the bedroom."
+  },
+  {
+   "name": "Primary Bedroom",
+   "type": "primary_bedroom",
+   "level": 0,
+   "rects": [
+    {
+     "x": 47.7,
+     "y": 33.8,
+     "w": 15.8,
+     "d": 15.33
+    }
+   ],
+   "ceiling_ft": 8,
+   "notes": "About 14.7 x 14.2 ft clear (209 sq ft, up from 183 sq ft). Street-side egress casement pair and a courtyard window. The 14 x 16 ft target is not reached because the bath stays on the existing drains."
+  },
+  {
+   "name": "Bedroom 3",
+   "type": "bedroom",
+   "level": 0,
+   "rects": [
+    {
+     "x": 63.5,
+     "y": 24.55,
+     "w": 11.42,
+     "d": 13.75
+    }
+   ],
+   "ceiling_ft": 8,
+   "notes": "About 10.3 x 13.3 ft clear (137 sq ft, about the same as today's Bedroom 3). East egress casement pair."
+  },
+  {
+   "name": "Bedroom 3 closet",
+   "type": "closet",
+   "level": 0,
+   "rects": [
+    {
+     "x": 63.5,
+     "y": 38.3,
+     "w": 11.42,
+     "d": 2.5
+    }
+   ],
+   "ceiling_ft": 8,
+   "notes": "About 10.3 ft wide, 24 in clear hanging depth."
+  },
+  {
+   "name": "Primary walk-in closet",
+   "type": "walk_in_closet",
+   "level": 0,
+   "rects": [
+    {
+     "x": 63.5,
+     "y": 40.8,
+     "w": 11.42,
+     "d": 8.33
+    }
+   ],
+   "ceiling_ft": 8,
+   "notes": "About 10.3 x 7.2 ft clear (75 sq ft): double-sided hanging along both 10 ft walls with a 36 in aisle. The street wall keeps its full rod: its window is a high transom (3.8 x 1.3 ft, sill about 6 ft) above the rod. An east window at the aisle end."
+  },
+  {
+   "name": "Courtyard Porch",
+   "type": "porch",
+   "level": 0,
+   "rects": [
+    {
+     "x": 27.16,
+     "y": 20.55,
+     "w": 7.84,
+     "d": 7.8
+    }
+   ],
+   "ceiling_ft": 7.3,
+   "notes": "West end of the existing porch kept under a new 1/2:12 mono-pitch membrane roof hung on a ledger just under the vault soffit and draining away from the house to a gutter at y = 28.35. The underside of its outer beam is about 7.3 ft above the porch slab, above the 6'8\" door heads. Reached from the mudroom door and the Hearth Dining slider. From x = 35 to x = 44 the old porch roof is replaced by an open pergola (no roof, so no coverage), which brings daylight to the kitchen window."
+  },
+  {
+   "name": "Entry Porch",
+   "type": "porch",
+   "level": 0,
+   "rects": [
+    {
+     "x": 44,
+     "y": 20.55,
+     "w": 3.7,
+     "d": 7.8
+    }
+   ],
+   "ceiling_ft": 7.3,
+   "notes": "Covered landing at the front door, kept from the old porch under a 1/2:12 mono-pitch roof on a ledger under the vault and right-wing eaves, with a lit canopy fascia toward the courtyard to mark the front door. Snow guards on the vault slope above. A straight lit walk runs from the street to here."
+  }
+ ],
+ "openings": [
+  {
+   "level": 0,
+   "from": "Garage",
+   "to": "exterior",
+   "type": "garage_door",
+   "width_ft": 9,
+   "at": 0.32,
+   "side": "s",
+   "note": "insulated steel, full perimeter seals and bottom sweep"
+  },
+  {
+   "level": 0,
+   "from": "Garage",
+   "to": "exterior",
+   "type": "garage_door",
+   "width_ft": 9,
+   "at": 0.74,
+   "side": "s",
+   "note": "insulated steel, full perimeter seals; EV charger on the east wall beside this bay"
+  },
+  {
+   "level": 0,
+   "from": "Garage",
+   "to": "exterior",
+   "type": "exterior_door",
+   "width_ft": 3,
+   "at": 0.6,
+   "side": "w",
+   "note": "side door to the yard for the workshop"
+  },
+  {
+   "level": 0,
+   "from": "Garage",
+   "to": "exterior",
+   "type": "window",
+   "width_ft": 3.5,
+   "at": 0.3,
+   "side": "w"
+  },
+  {
+   "level": 0,
+   "from": "Garage",
+   "to": "exterior",
+   "type": "window",
+   "width_ft": 3.5,
+   "at": 0.33,
+   "side": "e",
+   "note": "faces the courtyard"
+  },
+  {
+   "level": 0,
+   "from": "Garage",
+   "to": "exterior",
+   "type": "window",
+   "width_ft": 3.5,
+   "at": 0.58,
+   "side": "e",
+   "note": "faces the courtyard"
+  },
+  {
+   "level": 0,
+   "from": "Garage",
+   "to": "Workshop",
+   "type": "cased_opening",
+   "width_ft": 6,
+   "at": 0.5,
+   "note": "workshop alcove open to the garage"
+  },
+  {
+   "level": 0,
+   "from": "Workshop",
+   "to": "exterior",
+   "type": "window",
+   "width_ft": 3,
+   "at": 0.5,
+   "side": "w"
+  },
+  {
+   "level": 0,
+   "from": "Garage",
+   "to": "Mudroom",
+   "type": "interior_door",
+   "width_ft": 3,
+   "at": 0.77,
+   "note": "1-3/4 in solid-core or 20-min rated, self-closing and self-latching (R302.5.1); landing at the step-up"
+  },
+  {
+   "level": 0,
+   "from": "Mudroom",
+   "to": "Hearth Dining",
+   "type": "cased_opening",
+   "width_ft": 3,
+   "at": 0.5,
+   "note": "leads onto the 42 in path along the dining room's courtyard wall"
+  },
+  {
+   "level": 0,
+   "from": "Mudroom",
+   "to": "Exercise Room",
+   "type": "interior_door",
+   "width_ft": 3,
+   "at": 0.5,
+   "note": "solid-core door for sound"
+  },
+  {
+   "level": 0,
+   "from": "Mudroom",
+   "to": "Courtyard Porch",
+   "type": "exterior_door",
+   "width_ft": 3,
+   "at": 0.5,
+   "note": "half-glazed door to the courtyard porch: everyday side entry and daylight"
+  },
+  {
+   "level": 0,
+   "from": "Exercise Room",
+   "to": "exterior",
+   "type": "window",
+   "width_ft": 6,
+   "at": 0.5,
+   "side": "w",
+   "note": "egress casement pair, sill 24 in, centred about y = 16.3 on the exterior part of the west wall"
+  },
+  {
+   "level": 0,
+   "from": "Exercise Room",
+   "to": "Flex closet",
+   "type": "closet_door",
+   "width_ft": 4,
+   "at": 0.5
+  },
+  {
+   "level": 0,
+   "from": "Exercise Room",
+   "to": "Guest Bath",
+   "type": "interior_door",
+   "width_ft": 2.67,
+   "at": 0.5,
+   "note": "privacy lock (jack-and-jill); opens opposite the WC wall, clear of the shower"
+  },
+  {
+   "level": 0,
+   "from": "Exercise Room",
+   "to": "Exercise Nook",
+   "type": "cased_opening",
+   "width_ft": 6,
+   "at": 0.5
+  },
+  {
+   "level": 0,
+   "from": "Guest Bath",
+   "to": "Hearth Dining",
+   "type": "interior_door",
+   "width_ft": 2.5,
+   "at": 0.33,
+   "note": "30 in pocket door at y about 7.6-10.1, privacy lock; leaves a pier at y 10.3-12.1 for the ridge-beam post centred at y 10.88"
+  },
+  {
+   "level": 0,
+   "from": "Laundry",
+   "to": "Hearth Dining",
+   "type": "interior_door",
+   "width_ft": 2.83,
+   "at": 0.5
+  },
+  {
+   "level": 0,
+   "from": "Laundry",
+   "to": "Mechanical",
+   "type": "interior_door",
+   "width_ft": 2.67,
+   "at": 0.6,
+   "note": "louvered; air handler 1"
+  },
+  {
+   "level": 0,
+   "from": "Laundry",
+   "to": "exterior",
+   "type": "exterior_door",
+   "width_ft": 3,
+   "at": 0.2,
+   "side": "n",
+   "note": "back door to the yard at the west end, clear of the sink"
+  },
+  {
+   "level": 0,
+   "from": "Laundry",
+   "to": "exterior",
+   "type": "window",
+   "width_ft": 2.5,
+   "at": 0.8,
+   "side": "n",
+   "note": "high window at the east end"
+  },
+  {
+   "level": 0,
+   "from": "Hearth Dining",
+   "to": "Kitchen",
+   "type": "cased_opening",
+   "width_ft": 8,
+   "at": 0.3,
+   "note": "open plan: one vaulted room, only a post on this line"
+  },
+  {
+   "level": 0,
+   "from": "Hearth Dining",
+   "to": "Kitchen",
+   "type": "cased_opening",
+   "width_ft": 8,
+   "at": 0.75,
+   "note": "open plan; the mudroom-to-kitchen path enters here"
+  },
+  {
+   "level": 0,
+   "from": "Hearth Dining",
+   "to": "exterior",
+   "type": "window",
+   "width_ft": 3,
+   "at": 0.17,
+   "side": "n",
+   "note": "rear, west of the kept brick chimney"
+  },
+  {
+   "level": 0,
+   "from": "Hearth Dining",
+   "to": "Courtyard Porch",
+   "type": "sliding_glass_door",
+   "width_ft": 6,
+   "at": 0.5,
+   "note": "dining to the courtyard porch; head about 6'10\", under the porch ledger"
+  },
+  {
+   "level": 0,
+   "from": "Kitchen",
+   "to": "exterior",
+   "type": "sliding_glass_door",
+   "width_ft": 6,
+   "at": 0.27,
+   "side": "n",
+   "note": "rear patio, at the dining end of the kitchen, clear of the work aisle; low-SHGC glass and 1 ft overhang (WNW sun)"
+  },
+  {
+   "level": 0,
+   "from": "Kitchen",
+   "to": "exterior",
+   "type": "double_window",
+   "width_ft": 6,
+   "at": 0.5,
+   "side": "s",
+   "note": "courtyard window under the open pergola; three 2x4 skylights in the ESE slope above"
+  },
+  {
+   "level": 0,
+   "from": "Kitchen",
+   "to": "Living Room (rear)",
+   "type": "cased_opening",
+   "width_ft": 5.5,
+   "at": 0.816,
+   "note": "at the courtyard end, LVL header in the x = 48 bearing wall; keeps about 10 ft of tall wall"
+  },
+  {
+   "level": 0,
+   "from": "Living Room (rear)",
+   "to": "exterior",
+   "type": "double_window",
+   "width_ft": 8,
+   "at": 0.5,
+   "side": "n",
+   "note": "rear"
+  },
+  {
+   "level": 0,
+   "from": "Living Room (rear)",
+   "to": "Entry Gallery",
+   "type": "cased_opening",
+   "width_ft": 6,
+   "at": 0.3,
+   "note": "x about 48.6-54.6, so the through route hugs the kitchen wall"
+  },
+  {
+   "level": 0,
+   "from": "Entry Gallery",
+   "to": "Entry Porch",
+   "type": "exterior_door",
+   "width_ft": 3,
+   "at": 0.5,
+   "note": "front door (same place as today), 36 in side-hinged, transom above, under the canopy"
+  },
+  {
+   "level": 0,
+   "from": "Entry Gallery",
+   "to": "Bedroom 2 Entry",
+   "type": "interior_door",
+   "width_ft": 2.67
+  },
+  {
+   "level": 0,
+   "from": "Bedroom 2 Entry",
+   "to": "Bedroom 2",
+   "type": "cased_opening",
+   "width_ft": 3,
+   "at": 0.5
+  },
+  {
+   "level": 0,
+   "from": "Entry Gallery",
+   "to": "Mechanical 2",
+   "type": "interior_door",
+   "width_ft": 2.67,
+   "at": 0.5,
+   "note": "air handler 2 and PEX manifold, 4 ft frontage"
+  },
+  {
+   "level": 0,
+   "from": "Entry Gallery",
+   "to": "Hall Bath",
+   "type": "interior_door",
+   "width_ft": 2.67,
+   "at": 0.5,
+   "note": "painted flush pocket door at the end of the gallery axis"
+  },
+  {
+   "level": 0,
+   "from": "Entry Gallery",
+   "to": "Bedroom 3",
+   "type": "interior_door",
+   "width_ft": 2.83,
+   "at": 0.5,
+   "note": "34 in door in a 4 ft frontage"
+  },
+  {
+   "level": 0,
+   "from": "Entry Gallery",
+   "to": "Primary Vestibule",
+   "type": "interior_door",
+   "width_ft": 2.83,
+   "at": 0.5,
+   "note": "34 in door in a 4 ft frontage"
+  },
+  {
+   "level": 0,
+   "from": "Primary Vestibule",
+   "to": "Primary Bedroom",
+   "type": "cased_opening",
+   "width_ft": 3,
+   "at": 0.5
+  },
+  {
+   "level": 0,
+   "from": "Primary Vestibule",
+   "to": "Primary Bath",
+   "type": "interior_door",
+   "width_ft": 2.67,
+   "at": 0.5,
+   "note": "pocket door"
+  },
+  {
+   "level": 0,
+   "from": "Bedroom 2",
+   "to": "exterior",
+   "type": "double_window",
+   "width_ft": 6,
+   "at": 0.59,
+   "side": "n",
+   "note": "egress casement pair"
+  },
+  {
+   "level": 0,
+   "from": "Bedroom 2",
+   "to": "exterior",
+   "type": "window",
+   "width_ft": 3.66,
+   "at": 0.5,
+   "side": "e"
+  },
+  {
+   "level": 0,
+   "from": "Bedroom 2",
+   "to": "Bedroom 2 closet",
+   "type": "closet_door",
+   "width_ft": 6,
+   "at": 0.5
+  },
+  {
+   "level": 0,
+   "from": "Hall Bath",
+   "to": "exterior",
+   "type": "window",
+   "width_ft": 3,
+   "at": 0.3,
+   "side": "e",
+   "note": "obscure glass, plus exhaust fan"
+  },
+  {
+   "level": 0,
+   "from": "Primary Bedroom",
+   "to": "Primary walk-in closet",
+   "type": "interior_door",
+   "width_ft": 2.83,
+   "at": 0.3
+  },
+  {
+   "level": 0,
+   "from": "Primary Bedroom",
+   "to": "exterior",
+   "type": "double_window",
+   "width_ft": 6,
+   "at": 0.6,
+   "side": "s",
+   "note": "egress casement pair, street side"
+  },
+  {
+   "level": 0,
+   "from": "Primary Bedroom",
+   "to": "exterior",
+   "type": "window",
+   "width_ft": 4,
+   "at": 0.4,
+   "side": "w",
+   "note": "courtyard side"
+  },
+  {
+   "level": 0,
+   "from": "Primary Bath",
+   "to": "exterior",
+   "type": "window",
+   "width_ft": 3.5,
+   "at": 0.6,
+   "side": "w",
+   "note": "high obscure window to the courtyard, plus exhaust fan"
+  },
+  {
+   "level": 0,
+   "from": "Bedroom 3",
+   "to": "exterior",
+   "type": "double_window",
+   "width_ft": 6,
+   "at": 0.32,
+   "side": "e",
+   "note": "egress casement pair"
+  },
+  {
+   "level": 0,
+   "from": "Bedroom 3",
+   "to": "Bedroom 3 closet",
+   "type": "closet_door",
+   "width_ft": 8,
+   "at": 0.5
+  },
+  {
+   "level": 0,
+   "from": "Primary walk-in closet",
+   "to": "exterior",
+   "type": "window",
+   "width_ft": 3,
+   "at": 0.47,
+   "side": "e"
+  },
+  {
+   "level": 0,
+   "from": "Primary walk-in closet",
+   "to": "exterior",
+   "type": "window",
+   "width_ft": 3.8,
+   "at": 0.3,
+   "side": "s",
+   "note": "high transom only (about 1.3 ft tall, sill about 6 ft) above the hanging rod"
+  },
+  {
+   "level": 0,
+   "from": "Courtyard Porch",
+   "to": "exterior",
+   "type": "cased_opening",
+   "width_ft": 6,
+   "at": 0.5,
+   "side": "s",
+   "note": "open side toward the courtyard"
+  },
+  {
+   "level": 0,
+   "from": "Courtyard Porch",
+   "to": "exterior",
+   "type": "cased_opening",
+   "width_ft": 6,
+   "at": 0.5,
+   "side": "e",
+   "note": "open side toward the pergola"
+  },
+  {
+   "level": 0,
+   "from": "Entry Porch",
+   "to": "exterior",
+   "type": "cased_opening",
+   "width_ft": 3,
+   "at": 0.5,
+   "side": "s",
+   "note": "open side toward the street walk"
+  },
+  {
+   "level": 0,
+   "from": "Entry Porch",
+   "to": "exterior",
+   "type": "cased_opening",
+   "width_ft": 6,
+   "at": 0.5,
+   "side": "w",
+   "note": "open side toward the pergola and courtyard"
+  }
+ ],
+ "roofs": [
+  {
+   "id": "garage_wing",
+   "level": 0,
+   "x0": 0,
+   "x1": 27.16,
+   "y0": 19.68,
+   "y1": 49.13,
+   "ridge_axis": "y",
+   "pitch": 4,
+   "gable_material": "shake",
+   "end_overhang": [
+    0,
+    1
+   ],
+   "eave_overhang": [
+    1,
+    1
+   ],
+   "note": "Existing garage roof kept (no attic trusses), re-roofed before solar. Its SW-facing (-x) slope carries about 3.5 kW of PV with 36 in pathways. Ridge about 13.5 ft above grade. At the corner x 22.88-27.16, y 19.68-20.55, where the vault's front eave meets this roof's rear gable rake (about 1 ft higher), a framed cricket and step flashing send the water sideways to a gutter."
+  },
+  {
+   "id": "west_connecting",
+   "level": 0,
+   "x0": 7.98,
+   "x1": 22.88,
+   "y0": 1.21,
+   "y1": 26.5,
+   "ridge_axis": "x",
+   "pitch": 3,
+   "gable_material": "siding",
+   "end_overhang": [
+    1,
+    0
+   ],
+   "eave_overhang": [
+    1,
+    0
+   ],
+   "note": "Existing low connecting roof over the laundry, guest bath and gym kept and re-roofed (ridge along x, as in the existing model; confirm in the attic). Its planes drain N and S, parallel to the vault's west end wall at x = 22.88, so the junction is step-flashed with no dead valley. The PE checks its rafters for the leeward snow drift off the taller vault (about 1.3-1.5 ft drift, 20-25 psf surcharge over 5-6 ft); the first 6 ft of rafters beside x = 22.88 are sistered if needed. Its attic (up to about 3 ft high) carries the zone-1 ducts."
+  },
+  {
+   "id": "centre_vault",
+   "level": 0,
+   "x0": 22.88,
+   "x1": 47.7,
+   "y0": 1.21,
+   "y1": 20.55,
+   "ridge_axis": "x",
+   "pitch": 5,
+   "gable_material": "siding",
+   "end_overhang": [
+    0,
+    0
+   ],
+   "eave_overhang": [
+    1,
+    1
+   ],
+   "note": "NEW 5:12 roof over the kitchen and Hearth Dining. A glulam ridge beam (about 5-1/8 x 18 in, 24.8 ft span) sits on posts at x = 22.88 (y 10.88, in a pier clear of the guest-bath door) and x = 48, down to new footings. 2x12 rafters hung flush; unvented assembly with 4 in polyiso above the deck (about R-23) and R-30 mineral wool in the cavity (about R-53). Plate rise 4.03 ft; with the deeper heel and the foam the roof-surface ridge lands level with the right-wing ridge (4.54 ft rise on a shallower heel). Ceiling 8 ft at the walls to about 11 ft. The west end is a sided gable face above the lower connecting roof, built as an insulated, air-sealed attic kneewall (R-20+5ci) with sheathing on the attic side. Four 2x4 skylights on the ESE slope (three over the kitchen, one at x 28-32 over the dining table); snow guards above both porch roofs; the hood duct goes out the rear wall. Brick chimney extended about 3.5 ft with a cricket on the uphill side. Ridge about 13.5-14 ft above grade."
+  },
+  {
+   "id": "centre_cross_gable",
+   "level": 0,
+   "x0": 47.7,
+   "x1": 61.31,
+   "y0": 1.21,
+   "y1": 20.55,
+   "ridge_axis": "x",
+   "pitch": 5,
+   "gable_material": "siding",
+   "end_overhang": [
+    0,
+    0
+   ],
+   "eave_overhang": [
+    1,
+    0
+   ],
+   "overframe": true,
+   "note": "California (overframed) valley: the vault roof continues east over the Living Room as a cross-gable built on valley sleepers and a ridge on blocking ON TOP of the kept right-wing sheathing, so the wing's trusses or rafters stay intact and no post is needed in Bedroom 2. It dies into the right-wing ridge at x = 61.3 with two valleys on the wing's courtyard slope; its plane is furred about 3.5 in to stay flush with the vault's foam deck at x = 48. It deliberately overlaps right_wing_rear, which stays complete underneath. Fallback if the attic look rules out an overframe: a girder truss at x about 61 bearing on the exterior walls (+$8-15k). Its void is outside the thermal envelope and carries no ducts. The x = 48 vault end wall above the plate is an insulated, air-sealed kneewall like the west one."
+  },
+  {
+   "id": "right_wing_rear",
+   "level": 0,
+   "x0": 47.7,
+   "x1": 74.92,
+   "y0": 1.21,
+   "y1": 20.55,
+   "ridge_axis": "y",
+   "pitch": 4,
+   "gable_material": "shake",
+   "end_overhang": [
+    1,
+    0
+   ],
+   "eave_overhang": [
+    0,
+    1
+   ],
+   "note": "Existing 4:12 rear half of the right wing kept intact (structure and sheathing) and re-roofed; the cross-gable overframe sits on its courtyard slope west of the ridge. No PV here."
+  },
+  {
+   "id": "right_wing_front",
+   "level": 0,
+   "x0": 47.7,
+   "x1": 74.92,
+   "y0": 20.55,
+   "y1": 49.13,
+   "ridge_axis": "y",
+   "pitch": 4,
+   "gable_material": "shake",
+   "end_overhang": [
+    0,
+    1
+   ],
+   "eave_overhang": [
+    1,
+    1
+   ],
+   "note": "Existing framing kept (verify trusses vs rafters), re-roofed. The SW-facing courtyard slope from y = 21.5 to the street end (about 28 x 14 ft) carries about 6 kW of PV with 36 in pathways and 18 in from the ridge (R329.6). Ridge about 13.5 ft above grade."
+  },
+  {
+   "id": "courtyard_porch",
+   "level": 0,
+   "x0": 27.16,
+   "x1": 35,
+   "y0": 20.55,
+   "y1": 28.35,
+   "ridge_axis": "x",
+   "pitch": 0.5,
+   "plate_height": 7.4,
+   "form": "shed",
+   "high_edge": "y0",
+   "end_overhang": [
+    0,
+    0
+   ],
+   "eave_overhang": [
+    0,
+    1
+   ],
+   "note": "Mono-pitch (shed) roof, 1/2:12 membrane, high edge on a ledger at y = 20.55 just under the vault soffit, single eave and gutter at y = 28.35. Outer beam underside about 7.3 ft above the porch slab. Designed for sliding snow from the vault, with snow guards above. The viewer draws it as a near-flat symmetric roof because it has no shed primitive. East of x = 35 the old porch roof becomes an open cedar pergola to x = 44."
+  },
+  {
+   "id": "entry_canopy",
+   "level": 0,
+   "x0": 44,
+   "x1": 47.7,
+   "y0": 20.55,
+   "y1": 28.35,
+   "ridge_axis": "x",
+   "pitch": 0.5,
+   "plate_height": 7.4,
+   "form": "shed",
+   "high_edge": "y0",
+   "end_overhang": [
+    0.5,
+    0
+   ],
+   "eave_overhang": [
+    0,
+    1
+   ],
+   "note": "Mono-pitch 1/2:12 membrane roof over the front-door landing, high edge on a ledger under the vault and right-wing eaves, draining to a gutter at y = 28.35, with a lit canopy fascia toward the courtyard. Snow guards on the vault slope above. Drawn near-flat in the viewer."
+  }
+ ],
+ "kept_existing": "Kept, with the reason for each:\n- **Slab and perimeter footings.** The scheme stays single-storey, and the new roof weighs about the same as the old one, so the perimeter takes no new load. Keeping them avoids underpinning ($18-45k), slab removal and any question of losing nonconforming status. The only new concrete is two or three post pads, plus drain trenches and the shower recess.\n- **All exterior wall lines.** The west wing stays at its 17.4 ft side yard and the rear wall at about 45 ft from the rear line. Under \u00a7 85-883B(1) the house may be altered inside these lines without a variance, provided the whole house, including the rear-left extension, has a CO or equivalent (see zoning).\n- **Garage walls, slab, roof and both parking spaces.** The garage roof is kept and re-roofed. The garage is finished, sealed and gets insulated doors; the heat pump water heater moves into it.\n- **Brick chimney and fireplace.** They anchor the new Hearth Dining room. The chimney is extended about 3.5 ft to meet the 2-10 rule above the new ridge, with a cricket, cap and flashing. Rebuilding it would cost $15k or more.\n- **The low connecting roof over the west wing and both right-wing roofs, including their structure.** They are re-roofed only. The cross-gable is overframed on top of the right wing's sheathing, so no truss or rafter in the wing is cut. The vault is confined to the centre block.\n- **Existing wet locations.** The guest bath (Bath 1), the laundry and the primary bath on the old master/hall bath wet wall stay put, so the primary bath reuses the existing drains. New drains are trenched only for the hall bath, the island sink and the laundry sink.\n- **Front door position, most window openings in the wings, and the right wing's interior bearing line at x = 48.** The bearing line gets a 5.5 ft opening with an LVL header and carries the ridge-beam post.\n- **The courtyard porch at both ends.** The west end becomes a small covered porch and the front-door end a covered entry landing, both under new low mono-pitch roofs.\n\nRemoved:\n- the centre-block roof and ceiling;\n- the middle 9 ft of the porch roof, which becomes an open pergola, and the porch roof framing at both ends (rebuilt as mono-pitch);\n- the interior partitions of the right wing;\n- the Bedroom 1 / entry partitions;\n- the attic ducts, which are replaced;\n- the gas line to the cooktop, capped once induction is in (the house becomes all-electric if the fuel is gas or propane only for cooking).",
+ "structure": "**Foundation.** The existing slab-on-grade and perimeter footings stay, and the perimeter takes no new load. New concrete:\n- two isolated post footings, about 3 x 3 x 1 ft, cut into the slab on undisturbed sand under the ridge-beam posts. The west pad is centred at x = 22.88, y = 10.88, under the pier between the guest-bath pocket door (y about 7.6-10.1) and the y = 12.11 corner; it runs under both the guest-bath and the dining floors, so tile and flooring are patched on both sides. The east pad is under the x = 48 wall at y = 10.88. Each carries about 5 kips;\n- a third footing under a mid-wall post if the engineer wants one;\n- slab trenches for the hall-bath, island-sink and laundry-sink drains;\n- a recess of about 1.5 in for the curbless primary shower.\n\n**Centre-block roof.** It is rebuilt at 5:12. The plate rise is 4.03 ft over the 19.34 ft depth. The deeper 2x12 heel (about 7.5 in at 5:12) and 4 in polyiso plus nail-base sheathing add about 0.6 ft, so the finished ridge lands level with the right-wing ridge (4.54 ft rise on a 4-5 in heel). The vault ceiling is 8 ft at the walls, with the beam bottom at about 10.5 ft and the rafter soffits peaking at about 11 ft.\n- **Ridge beam.** A glulam about 5-1/8 x 18 in spans 24.8 ft from a 3-ply 2x6 built-up post in the x = 22.88 pier to a post in the x = 48 wall. That is about 380 plf, M about 29 kip-ft, fb about 1.3 ksi, live-load deflection about L/800.\n- **Rafters.** 2x12 at 16 in o.c., hung from the beam and bearing on the front (y = 20.55) and rear (y = 1.21) walls. The beam carries half the roof, so there is no thrust and no rafter ties.\n- **East end: California overframe.** Past x = 48 the roof continues as a cross-gable over the Living Room, built on 2x valley sleepers and a ridge on blocking over the existing right-wing sheathing. The wing's trusses or rafters are not cut and nothing bears inside Bedroom 2. If the attic look and the PE rule out an overframe, the fallback is a girder truss at x about 61 bearing on the exterior walls (+$8-15k), still with no post in Bedroom 2.\n- **West end.** A framed gable wall at x = 22.88 above the kept low connecting roof, whose ridge also runs along x, so the junction is step-flashed.\n- **Snow.** The 4.4 ft step from the vault down to the west connecting roof creates a leeward drift on that roof (ground snow 25 psf, drift about 1.3-1.5 ft, surcharge about 20-25 psf over 5-6 ft). The PE checks the 1968 rafters there and they are sistered for the first 6 ft if needed. Snow guards on the vault's front slope protect both porch roofs from sliding snow, and those roofs are designed for it.\n- **Porches.** Both porch roofs are 1/2:12 mono-pitch membrane roofs on a ledger lagged to the y = 20.55 wall just under the vault soffit (about 7.9 ft above the house floor), sloping away from the house to a beam on posts at y = 28.35. The outer beam's underside is about 7.3 ft above the porch slab, which sits about 8 in below the house floor, so it clears the 6'8\" door heads and the 80 in egress clear height.\n- **Garage corner.** At x 22.88-27.16, y 19.68-20.55 the vault's front eave meets the garage's rear gable rake; a framed cricket diverts the water to a gutter.\n- **Chimney.** Rafters and the glulam keep 2 in clearance to the chimney masonry (R1003.18). A framed cricket goes on the uphill side of the 7.4 ft wide chimney, which is extended about 3.5 ft.\n\n**Openings in bearing walls.**\n- LVL header over the 6 ft kitchen slider in the rear wall, which is now a rafter-bearing wall.\n- LVL header over the 5.5 ft kitchen-to-living opening in the x = 48 bearing line.\n- LVL header over the 6 ft dining slider in the y = 20.55 wall, which also carries the porch ledger.\n- Jack studs down to the slab at each. Check whether the slab needs thickened pads under them.\n\n**Garage.** No structural change. Overhead racks are fixed to the existing ceiling framing within its rated capacity, checked in the attic look.\n\n**Right wing.** The front partitions are rebuilt as non-bearing stud walls, assuming the wing roof bears on its exterior walls and the x = 48 line. If the attic look shows any partition carries ceiling joists or truss bracing, it is replaced with a flush LVL.\n\n**Before design.**\n- Test pits at the two post locations and one perimeter point, to find footing depth and width and slab thickness.\n- An attic look to establish trusses or stick framing, pitches, heel heights, and the real shape of the west and right-wing roof junctions.\n- A level-2 chimney inspection.\n\nA NY PE seals the ridge beam, posts, footings, overframe, porch ledgers, drift check and headers (RCNYS Appendix BO, alteration with no vertical addition).",
+ "systems": "**Heating and cooling:** cold-climate heat pumps totalling about 4.5 tons, sized by Manual J after air sealing, in three zones with one thermostat per air volume. They replace the furnace and central AC. There is no resistance strip heat, or only small strips interlocked against the EV charger.\n- **Zone 1** (gym, mudroom, laundry, guest bath): ducted air handler in the Mechanical closet, with its trunk in the kept west connecting-roof attic in new sealed, mastic-taped R-8 ducts.\n- **Great room** (Hearth Dining and kitchen, one open volume, one thermostat): a ducted slim-duct unit concealed in a 12 in soffit above the kitchen tall wall on x = 48, throwing through linear slots along the vault. It runs on the zone-2 multi-zone outdoor unit. This is the base design, not a fallback, because it does not depend on attic height at either vault end wall.\n- **Zone 2** (bedroom wing and Living Room): a vertical air handler in Mechanical 2 off the gallery, inside conditioned space, with short R-8 runs in the right-wing attic.\n- **Returns:** low on every zone.\n- **Energy code:** an existing attic in an alteration may keep sealed R-8 ducts, tested to 4 CFM25 per 100 sq ft.\n- **Rebate:** PSEG LI $4,000 at market rate (participating contractor, Manual J, 100-120% of the heating load).\n\n**Kitchen ventilation and makeup air:** a wall hood of 400 cfm or less over the induction cooktop on the rear wall, ducted straight out the WNW wall. No makeup-air interlock is required (M1503.6). Because the house will be tighter and has a wood fireplace, the fireplace gets tight glass doors and an outdoor combustion-air kit. A motorized makeup-air damper interlocked with the hood is an optional extra (about $1-2k).\n\n**Radiant heat (wish 3, partly met):** electric floor mats under tile in the primary bath, hall bath, guest bath and mudroom, about 250 sq ft. Whole-house hydronic radiant was rejected for three reasons:\n- the slab is likely uninsulated with no vapour barrier;\n- 2-3 in of foam plus panels would raise every floor and threshold;\n- the heat pumps already heat and cool.\n\n**Hot water:** a 65-80 gal heat pump water heater in the finished garage against the mudroom wall, behind a bollard. The garage volume gives it all the air it needs without a duct kit, and it dehumidifies the garage. Its output drops in the coldest weeks because the garage is unheated; it runs in hybrid mode then. Condensate goes to a pump into the laundry standpipe. Rebate up to $1,200.\n\n**Plumbing:**\n- Whole-house PEX repipe from a manifold in Mechanical 2. Lines run in the attic under the insulation and drop in the walls; the old in-slab copper is abandoned.\n- New trenched drains for the hall bath, the island sink (vented with an island loop or an AAV where allowed) and the laundry sink.\n- The primary bath reuses the old master/hall bath stack.\n- Gas is capped once induction is in. Confirm whether the fuel is natural gas or propane.\n\n**Electrical:**\n- New 200 A service and panel on the garage wall shared with the mudroom. The NEC 220.83 estimate is about 150 A without strip heat, so 200 A is enough with EV load management.\n- Dedicated circuits: induction 40-50 A, wall oven 30-40 A, speed oven, heat pump water heater.\n- 48 A Level 2 EV charger with load management at the east bay (PSEG rebate $100).\n- 60 A workshop subpanel.\n- Hard-wired, interconnected smoke and CO alarms throughout.\n\n**Solar:** about 9.5 kW DC on the two SW-facing (214\u00b0) slopes, which give 98% of the output of a south-facing array:\n- about 6 kW on the right wing's courtyard slope from y = 21.5 to the street end, clear of the cross-gable valleys;\n- about 3.5 kW on the kept garage roof's west slope.\nThe ESE vault slope is kept for skylights and the NE slopes are skipped. Expected output is about 12,000 kWh/yr. More than 7.6 kW AC exceeds the 40 A backfeed allowed on a 200 A bus, so use a supply-side connection. NY state credit $5,000.\n\n**Air sealing and gutters:** blower-door-guided air sealing and R-49 blown insulation over the kept attics; target 5 ACH50 or better. New gutters and leaders (about 200 lf) at the vault eaves, porch eaves and valleys, discharging to splash blocks or drywells.",
+ "wishlist": [
+  {
+   "item": "1 Higher ceilings (esp. kitchen)",
+   "how": "Kitchen and Hearth Dining vaulted under a new 5:12 ridge-beam roof, 8 ft at the walls rising to about 11 ft (beam bottom about 10.5 ft). Other rooms stay at 8 ft, which keeps the contrast Susanka recommends and holds the cost down.",
+   "met": "partly"
+  },
+  {
+   "item": "2 Repipe",
+   "how": "Whole-house PEX from a manifold in Mechanical 2, routed through the attic; old in-slab lines abandoned.",
+   "met": "yes"
+  },
+  {
+   "item": "3 Radiant heat",
+   "how": "Electric radiant mats in the three baths and the mudroom only. Whole-house hydronic over the uninsulated slab is not worth the floor-height and cost penalty.",
+   "met": "partly"
+  },
+  {
+   "item": "4 Heat pump",
+   "how": "Cold-climate heat pumps in three zones (west wing; great room on a concealed slim-duct unit; bedroom wing and Living Room), plus a heat pump water heater in the garage.",
+   "met": "yes"
+  },
+  {
+   "item": "5 Solar",
+   "how": "About 9.5 kW on the SW-facing right-wing courtyard slope and the kept garage roof's west slope, with a supply-side tie.",
+   "met": "yes"
+  },
+  {
+   "item": "6 Big bathroom or an extra one",
+   "how": "The primary bath grows from 39 sq ft to about 95 sq ft clear, with a double vanity, a linen tower, a 4x6 curbless shower and a separate WC. The hall bath is rebuilt at about 55 sq ft. The guest bath now also serves the kitchen side through a pocket door. Still 3 baths.",
+   "met": "yes"
+  },
+  {
+   "item": "7 More closets/storage",
+   "how": "75 sq ft primary walk-in with full-length rods on both walls, 10 ft closets for Bedrooms 2 and 3, the flex closet, mudroom lockers, a linen tower in the primary bath, kitchen pantry cabinets and garage wall cabinets.",
+   "met": "yes"
+  },
+  {
+   "item": "8 More natural light in the kitchen",
+   "how": "Three 2x4 skylights (about 10% of floor area) on the ESE slope over the kitchen and a fourth over the dining table. The 6 ft courtyard window is now under an open pergola instead of the porch roof. A 6 ft rear slider, and a vault that spreads the light: light on two sides plus from above.",
+   "met": "yes"
+  },
+  {
+   "item": "9 Workshop area",
+   "how": "A 7x7 ft alcove at the back of the garage plus a bench, a 60 A subpanel and a side door. It is small: the cars must be backed out for big work. Optional alternate: a 12x20 ft detached shop/storage building in the rear or west yard (replaces the 8x10 shed; 7.5 ft or more from all lines; 12 ft high or less), about $45-80k, coverage 18.0%.",
+   "met": "partly"
+  },
+  {
+   "item": "10 Exercise room",
+   "how": "The former Bedroom 1 becomes a gym on the slab with a rubber floor (about 125 sq ft plus a 42 sq ft nook). It is next to the guest bath and keeps an egress window and closet, so it can double as a guest room. It sits in the rear-left extension, so it is built last, once that wing's CO status is settled.",
+   "met": "yes"
+  },
+  {
+   "item": "11 Laundry sink",
+   "how": "A 25 in sink on the same wall as side-by-side machines under one folding counter, in a laundry enlarged back to about 9.9 x 4.9 ft clear now that the water heater has moved to the garage.",
+   "met": "yes"
+  },
+  {
+   "item": "12 Bulk storage",
+   "how": "About 130 sq ft of overhead garage racks plus garage wall cabinets; no basement, and no attic storage room. Fully met only with the optional detached 12x20 shop/storage building.",
+   "met": "partly"
+  },
+  {
+   "item": "13 Convection/wall oven",
+   "how": "Convection wall oven plus speed oven in the kitchen's tall wall, with the landing on the island across a 42 in aisle.",
+   "met": "yes"
+  },
+  {
+   "item": "14 EV charger",
+   "how": "48 A Level 2 with load management at the east garage bay (or rough-in only while undecided).",
+   "met": "yes"
+  },
+  {
+   "item": "15 Finished garage with fewer bugs",
+   "how": "Drywall walls and ceiling, sealed slab edge and sill, insulated garage doors with perimeter seals and sweeps, epoxy floor; the heat pump water heater keeps it drier.",
+   "met": "yes"
+  },
+  {
+   "item": "Bigger bedrooms",
+   "how": "Primary about 209 sq ft clear plus a vestibule (was 183). Bedroom 2 about 148 sq ft plus an entry passage (was 123). Bedroom 3 about 137 sq ft, the same as today, but with a 10 ft closet. Only the primary and Bedroom 2 get bigger; the primary is short of 14x16 ft because the bath stays on the existing drains.",
+   "met": "partly"
+  },
+  {
+   "item": "Real mudroom",
+   "how": "10.7 x 6.1 ft clear at the garage door, with four lockers and a bench, hooks, a second door to the courtyard porch and a cased opening onto a 42 in path to the kitchen.",
+   "met": "yes"
+  },
+  {
+   "item": "Two floors",
+   "how": "Not in this scheme by design: A is the no-new-floor-area baseline against which the two-storey schemes are compared.",
+   "met": "no"
+  },
+  {
+   "item": "Separate living room",
+   "how": "Kept: the old dining room becomes a quiet rear Living Room off the entry gallery, with the through route kept to its kitchen-side edge. Dining moves to the hearth end of the vaulted room. The separate family room is given up.",
+   "met": "partly"
+  }
+ ],
+ "areas": {
+  "footprint_sqft": 2856,
+  "coverage_pct": 16.2,
+  "added_footprint_sqft": 0,
+  "living_sqft_level0": 2199,
+  "living_sqft_level1": 0
+ },
+ "zoning": {
+  "setbacks_ok": "Yes, provided the whole house has a CO or equivalent. No wall moves. The front yards (41.0 and 43.2 ft, 40 ft required) stay conforming. The pre-existing nonconforming west side yard (17.4 ft against 20 ft in B1) and rear yard (about 45 ft against 60 ft) are not made worse. \u00a7 85-883B(1) allows structural alteration of a nonconforming one-family dwelling that has a CO. The porch changes happen inside the courtyard, well inside the front yard line. The 17.4 ft side yard is at the rear-left extension (Bedroom 1, Bath 1, laundry), which the owner says was added later; its protection depends on its CO status (see variances).",
+  "coverage_ok": "Yes. The enclosed footprint is about 2,856 sq ft (16.2%). The two roofed porch pieces (about 90 sq ft) and the 8x10 shed bring it to about 3,026 sq ft (17.1%), against 3,536 sq ft (20%) allowed. That is lower than today's about 3,096 sq ft, because 9 ft of porch roof becomes an open pergola. The Town's definition of building area is unverified; if it counts the pergola, coverage is about 17.5%. With the optional 12x20 detached shop replacing the shed, coverage is about 3,186 sq ft (18.0%).",
+  "height_ft": 14,
+  "variances_needed": "None if the rear-left extension (Bedroom 1, Bath 1, laundry) is on the CO or qualifies for a \u00a7 85-16 certificate of existing use (pre-1984 affidavits plus inspection). Otherwise a BZA area variance of about 2.6 ft for the west side yard (17.4 ft against 20 ft) may be needed to legalize it, because \u00a7 85-883B protects only a building with a CO or equivalent and a \u00a7 85-17 letter of correction does not cure a setback shortfall. Budget $3-8k and 3-6 months for that (radius map, three surveys, certified-mail notice, hearing). Order of work:\n- FOIL the CO and permit history first in phase 0, before design money is spent.\n- If a variance is needed, file it in parallel with design and put all west-wing work (mudroom, gym, guest bath, laundry, Mechanical) in the last construction phase, released once legalization is in hand.\n- Label Bedroom 1's replacement 'Exercise Room' on the permit set so no 4th-bedroom question arises; this label does not by itself legalize the extension's floor area.",
+  "notes": "The zoning is B Residence 1 (B1), per the Town GIS.\n- **Height.** The new centre ridge is about 13.5-14 ft above grade, level with the kept right-wing ridge; the garage ridge is about 13.5 ft. All far under 35 ft / 2.5 storeys. The extended chimney is an excluded projection.\n- **Floor area.** There is no increase, so the 'no increase in floor area' clause of \u00a7 85-883B(1) is met. There is no floored attic storage room either, which avoids a \u00a7 85-176 gross-floor-area argument.\n- **New building or alteration.** The roof replacement covers only the centre block. The exterior walls, slab and other roofs (structure included) stay, so the work should be treated as an alteration, not a new building. Get the Building Division's confirmation in writing at pre-application.\n- **Gas removal.** It is voluntary, since the All-Electric Buildings Act applies to new buildings only.\n- **Permit filing.** Drawings sealed by a NY RA or PE, 4 surveys (\u00a7 85-13), and an asbestos survey filed with the application. A CO is issued on completion.\n- **Optional detached shop.** It must be at least 7.5 ft from all lot lines, at least 60 ft from the street, no more than 12 ft high under the shed rule (or 18 ft as an accessory building), and no more than 25% of the required rear yard."
+ },
+ "cost": {
+  "items": [
+   {
+    "item": "Pre-construction: NYS asbestos survey (ICR 56), lead XRF, slab moisture test, test pits at the two post locations, level-2 chimney inspection",
+    "low": 2500,
+    "high": 5000,
+    "qty": "1 lot",
+    "unit_cost": "asbestos survey $600-1,500",
+    "basis": "costs research"
+   },
+   {
+    "item": "Asbestos abatement allowance: floor tile and mastic under about 2,000 sf of replaced flooring, attic duct wrap, joint compound in demolished areas",
+    "low": 8000,
+    "high": 30000,
+    "qty": "allowance",
+    "unit_cost": "$5-20/sf affected",
+    "basis": "costs research; trade-level"
+   },
+   {
+    "item": "Selective demolition and haul-off: centre-block roof and ceilings, porch roofs, right-wing partitions, Bedroom 1/entry partitions, old ducts (no slab or garage-roof removal)",
+    "low": 10000,
+    "high": 20000,
+    "qty": "about 1,300 sf affected + 4-5 dumpsters",
+    "unit_cost": "$5-12/sf + $750-1,000/haul",
+    "basis": "costs research, LI-adjusted; trade-level"
+   },
+   {
+    "item": "Foundation: 2-3 post footings cut into the slab; trenches for hall-bath, island-sink and laundry-sink drains; 1.5 in curbless-shower recess",
+    "low": 7000,
+    "high": 16000,
+    "qty": "3 footings + about 80 lf trench",
+    "unit_cost": "",
+    "basis": "engineer-designed pads; perimeter untouched; trade-level"
+   },
+   {
+    "item": "Framing: new 5:12 centre roof (glulam ridge beam on posts, 2x12 rafters, two insulated vault end kneewalls); California overframe for the cross-gable over the Living Room (the wing's trusses stay intact); two mono-pitch porch roofs on ledgers designed for sliding snow; garage-corner cricket; sistering of drift-loaded connecting-roof rafters if the PE requires; right-wing partitions; STC 50 living/bedroom wall; LVL headers at the kitchen slider, dining slider and kitchen-living opening",
+    "low": 46000,
+    "high": 86000,
+    "qty": "about 480 sf vault + 265 sf overframe + 90 sf porch roofs + about 180 lf partitions",
+    "unit_cost": "",
+    "basis": "vault $25-35k (Fixr, turnkey) scaled for a full new roof; overframe about $6k less than a reframe; porch +$2-4k; drift sistering +$1.5-3k. Girder-truss fallback +$8-15k not included. Turnkey, no O&P added"
+   },
+   {
+    "item": "Roofing: new centre/cross-gable roof and two low-slope membrane porch roofs (about 10 squares) plus tear-off and re-roof of kept garage, west and right-wing roofs (about 24 squares) before solar; valley, sidewall and cricket flashing; snow guards",
+    "low": 28000,
+    "high": 49000,
+    "qty": "about 34 squares",
+    "unit_cost": "$700-1,250/square",
+    "basis": "Cost vs Value NY asphalt about $1,245/sq; turnkey"
+   },
+   {
+    "item": "Gutters and leaders at the vault eaves, porch eaves, valleys and garage corner",
+    "low": 3000,
+    "high": 6000,
+    "qty": "about 200 lf",
+    "unit_cost": "$15-30/lf",
+    "basis": "allowance; trade-level"
+   },
+   {
+    "item": "Chimney: extend about 3.5 ft for the 2-10 rule, cricket, flashing, cap, liner allowance, fireplace glass doors and outdoor combustion-air kit",
+    "low": 6000,
+    "high": 14000,
+    "qty": "1",
+    "unit_cost": "",
+    "basis": "mason allowance; trade-level"
+   },
+   {
+    "item": "Skylights: four 2x4 ft curb-mount venting skylights with rain sensors and shades on the ESE slope (three over the kitchen, one over the dining table), plus a 10 in solar tube in the gallery",
+    "low": 10000,
+    "high": 18000,
+    "qty": "4 + 1 tube",
+    "unit_cost": "$2,500-4,500 ea",
+    "basis": "DOE 5-15% of floor area; turnkey"
+   },
+   {
+    "item": "Exterior: siding at the new west gable and changed openings, cedar pergola over the courtyard (about 70 sf), front-door canopy fascia, straight lit walk and path lighting",
+    "low": 15000,
+    "high": 30000,
+    "qty": "lot",
+    "unit_cost": "fibre-cement patch $12-21/sf wall",
+    "basis": "costs research; trade-level"
+   },
+   {
+    "item": "Windows: about 13 new windows in reworked rooms (egress casements in all bedrooms and the exercise room), U-0.27",
+    "low": 13000,
+    "high": 32500,
+    "qty": "13",
+    "unit_cost": "$1,000-2,500 ea",
+    "basis": "Cost vs Value NY $2,400/vinyl; turnkey"
+   },
+   {
+    "item": "Doors: 6 ft kitchen slider, 6 ft dining slider, front door with transom, half-glazed mudroom-to-porch door, 20-min self-closing garage-to-mudroom door, garage side door, two insulated sealed garage doors",
+    "low": 18000,
+    "high": 34000,
+    "qty": "8 units",
+    "unit_cost": "sliders $4-7k; garage doors $2.5-4.5k ea",
+    "basis": "costs research; turnkey"
+   },
+   {
+    "item": "Kitchen: semi-custom cabinets, quartz, 4x7 island with sink, induction cooktop, convection wall oven + speed oven, 400 cfm or less wall hood ducted out, pantry wall",
+    "low": 60000,
+    "high": 95000,
+    "qty": "about 230 sf",
+    "unit_cost": "",
+    "basis": "planning numbers mid $60-95k; turnkey"
+   },
+   {
+    "item": "Primary bath: double vanity, linen tower, 4x6 curbless shower with linear drain, WC area, heated floor",
+    "low": 45000,
+    "high": 85000,
+    "qty": "about 95 sf",
+    "unit_cost": "",
+    "basis": "Cost vs Value upscale bath NY $90.7k; turnkey"
+   },
+   {
+    "item": "Hall bath in new location (former living-room corner)",
+    "low": 30000,
+    "high": 50000,
+    "qty": "about 55 sf",
+    "unit_cost": "",
+    "basis": "new bath in existing space; turnkey"
+   },
+   {
+    "item": "Guest bath (Bath 1) refresh, fixtures re-laid, pocket door to the Hearth Dining room",
+    "low": 16000,
+    "high": 27000,
+    "qty": "about 40 sf",
+    "unit_cost": "",
+    "basis": "hall-bath range $21-40k; turnkey"
+   },
+   {
+    "item": "Mudroom lockers and bench, laundry cabinets, folding counter and laundry sink",
+    "low": 10000,
+    "high": 22000,
+    "qty": "lot",
+    "unit_cost": "",
+    "basis": "millwork allowance; trade-level"
+   },
+   {
+    "item": "Closet and storage fit-out: walk-in system, bedroom closets, garage wall cabinets, 4-6 overhead garage racks",
+    "low": 7000,
+    "high": 14000,
+    "qty": "lot",
+    "unit_cost": "",
+    "basis": "allowance; trade-level"
+   },
+   {
+    "item": "Plumbing: new drain/vent for hall bath, island sink and laundry sink; water-heater lines and condensate pump in the garage; gas line capped",
+    "low": 6000,
+    "high": 10000,
+    "qty": "3 new fixture groups",
+    "unit_cost": "",
+    "basis": "trade-level"
+   },
+   {
+    "item": "[Common systems] Whole-house PEX repipe through the attic with a manifold",
+    "low": 10000,
+    "high": 20000,
+    "qty": "3 baths + kitchen + laundry",
+    "unit_cost": "repipe $10-20k LI",
+    "basis": "costs research; trade-level"
+   },
+   {
+    "item": "[Common systems] HVAC: cold-climate heat pumps in three zones (two ducted air handlers plus a concealed slim-duct great-room unit on a multi-zone outdoor unit), new sealed R-8 ducts, soffit over the tall wall",
+    "low": 27000,
+    "high": 46000,
+    "qty": "about 4.5 tons",
+    "unit_cost": "$5-6k/ton installed + $3-6k slim-duct unit",
+    "basis": "Urban Green Council; contractor price, no O&P added; before $4,000 PSEG rebate"
+   },
+   {
+    "item": "Radiant: electric floor-heating mats in three baths and the mudroom",
+    "low": 4000,
+    "high": 8000,
+    "qty": "about 250 sf",
+    "unit_cost": "",
+    "basis": "allowance; trade-level"
+   },
+   {
+    "item": "[Common systems] Heat pump water heater 65-80 gal in the garage, with bollard (no duct kit needed)",
+    "low": 3000,
+    "high": 5000,
+    "qty": "1",
+    "unit_cost": "",
+    "basis": "before up to $1,200 PSEG rebate; turnkey"
+   },
+   {
+    "item": "[Common systems] 200 A service and panel upgrade",
+    "low": 4000,
+    "high": 7000,
+    "qty": "1",
+    "unit_cost": "$3-6.5k",
+    "basis": "costs research; turnkey"
+   },
+   {
+    "item": "Electrical: rewire reworked rooms, LED lighting, induction/oven/hood/water-heater circuits, 60 A workshop subpanel, interconnected smoke/CO alarms",
+    "low": 24000,
+    "high": 41000,
+    "qty": "house",
+    "unit_cost": "",
+    "basis": "trade-level"
+   },
+   {
+    "item": "[Common systems] EV charger: 48 A Level 2 with load management",
+    "low": 1500,
+    "high": 3000,
+    "qty": "1",
+    "unit_cost": "",
+    "basis": "PSEG $100 rebate; turnkey"
+   },
+   {
+    "item": "Insulation and air sealing: attic air-seal + R-49 blown over kept attics; unvented vault with 4 in polyiso above the deck + R-30 mineral wool (about R-53); insulated, air-sealed vault end kneewalls; blower-door and duct-leakage tests",
+    "low": 17000,
+    "high": 32000,
+    "qty": "about 2,000 sf attic + 530 sf vault (sloped) + 2 kneewalls",
+    "unit_cost": "$3-5/sf attic",
+    "basis": "costs research; trade-level"
+   },
+   {
+    "item": "Finished garage: 1/2 in gypsum walls/ceiling, sealed slab edge and sill, epoxy floor, door seals",
+    "low": 10000,
+    "high": 20000,
+    "qty": "about 600 sf",
+    "unit_cost": "",
+    "basis": "allowance; trade-level"
+   },
+   {
+    "item": "Interior finishes: drywall, LVP/engineered flooring (about 2,000 sf), about 16 interior doors including four pocket doors, trim, paint",
+    "low": 51000,
+    "high": 97000,
+    "qty": "about 2,200 sf",
+    "unit_cost": "drywall $6-15/sf floor; flooring $8-15/sf",
+    "basis": "costs research; trade-level"
+   },
+   {
+    "item": "[Common systems] Solar PV about 9.5 kW on the SW-facing right-wing and garage slopes, supply-side connection",
+    "low": 25300,
+    "high": 29500,
+    "qty": "9.5 kW",
+    "unit_cost": "$2.66-3.10/W",
+    "basis": "EnergySage Stony Brook Dec 2026; before $5,000 NY credit"
+   },
+   {
+    "item": "GC overhead and profit, 15-25% on trade-level lines only ($188k-380k); turnkey lines (framing, roofing, HVAC, kitchen, baths, windows, doors, skylights, HPWH, service, EV, solar) carry none",
+    "low": 28200,
+    "high": 95000,
+    "basis": "Angi/HomeGuide O&P"
+   },
+   {
+    "item": "Temporary housing and storage, 2-4 weeks while the centre roof is open and floors are finished",
+    "low": 5000,
+    "high": 12000,
+    "basis": "allowance"
+   },
+   {
+    "item": "Phasing premium for living in the house (temporary walls, dust control, temporary kitchen)",
+    "low": 16400,
+    "high": 52400,
+    "basis": "3-5% of the work (LI builders: +10-15% on labour)"
+   },
+   {
+    "item": "Soft costs: architect (sealed drawings), structural engineer, survey update, energy compliance, Town permits",
+    "low": 68000,
+    "high": 200100,
+    "basis": "12-18% of construction"
+   },
+   {
+    "item": "Contingent: BZA side-yard variance to legalize the rear-left extension, only if it is not on the CO and no certificate of existing use is available (radius map, three surveys, notice, fees, attorney or expediter)",
+    "low": 0,
+    "high": 8000,
+    "basis": "\u00a7 85-55/85-57; Benitez ZBA $500-1,500 plus surveys and notice; adds 3-6 months"
+   },
+   {
+    "item": "Contingency (1968 slab house, hidden conditions)",
+    "low": 95200,
+    "high": 237500,
+    "basis": "15-18% of construction + soft costs"
+   }
+  ],
+  "total_low": 730100,
+  "total_high": 1557000,
+  "duration_months": "A-lite first: about $0.92-1.0M all-in. It keeps the existing shingles on the garage, west and right-wing roofs where sound (only the centre, overframe and porch areas are roofed); uses mid-grade kitchen and primary-bath finishes; gives the guest bath only its new pocket door; lays new flooring only in reworked rooms; and drops the pergola (the porch roof is simply cut back). That saves about $120-160k all-in.\n\nFull scheme: most likely about $1.08M (range $1.03-1.12M) before credits. The $1.56M high stacks the top of every range; a realistic high is about $1.25M. At about $1.08M for about 2,200 sq ft reworked and no area added, A costs about $490 per improved sq ft; compare it with B per added or improved sq ft.\n\nCommon systems package (PEX repipe, heat pumps, heat pump water heater, 200 A service, EV charger, 9.5 kW solar): $71k-111k direct, about $95-155k with soft costs and contingency. Every scheme carries it, so compare the four schemes net of it: A without it is most likely about $0.95M, and A-lite about $0.8-0.85M.\n\nOptional detached 12x20 shop/storage building: +$45-80k.\n\nCredits not deducted above: PSEG heat pump $4,000, heat pump water heater up to $1,200, NY solar credit $5,000, EV $100 (about $10,300).\n\nSchedule: 3-5 months of CO research, design, surveys and permits (6-9 months if a side-yard variance is needed), then 9-11 months of phased construction, about 12-16 months in all.",
+  "live_in_during_work": "Yes, in phases:\n- Phase 1: service, garage (with the water heater) and the right wing's rear half (Bedroom 2, hall bath, Mechanical 2 with the PEX manifold), while the family uses the old front bedrooms and kitchen.\n- Phase 2: the right wing's front half (primary suite, Bedroom 3, gallery); the family sleeps in the new Bedroom 2, the old Bedroom 1 and the old dining room.\n- Phase 3: the centre block, with a temporary kitchen in the new Living Room.\n- Phase 4: the west wing (mudroom, gym, guest bath door, laundry, Mechanical), last, once the extension's CO status is settled.\n- Plan to move out for 2-4 weeks, budgeted above, while the centre roof is open and the floors are finished across the house."
+ },
+ "code_notes": "**Egress (RCNYS R319):** every sleeping room has an operable escape opening of at least 5.7 sq ft net (5.0 sq ft at grade floor), at least 24 in high and 20 in wide, with the sill no more than 44 in above the floor:\n- primary bedroom: street-side casement pair;\n- Bedroom 2: rear casement pair;\n- Bedroom 3: east casement pair;\n- exercise/guest room: west casement pair, on the exterior part of the wall.\nNone of these is under a deck or porch roof. The building is single-storey, so no PV sits below an escape opening.\n\n**Exits and halls (R318):**\n- Exit doors: the front door (36 in, side-hinged) onto the entry porch, the mudroom door to the courtyard porch, the laundry back door and the two sliders. The porch roofs leave about 7.3 ft under their outer beams, above the 78 in clear height of the egress door. No required exit passes through the garage.\n- Halls: the gallery is 42 in clear (36 in required; also the CAPS aging-in-place width). The primary vestibule is 42 in clear with no cabinets in it. Bedroom 3 and the primary vestibule each have a 4 ft frontage for a 34 in door.\n- Stairs: none.\n\n**Garage separation (R302.5/R302.6):**\n- 1/2 in gypsum on the garage side of every wall shared with the mudroom, the exercise nook and the workshop alcove, and on the garage ceiling (no habitable room above).\n- The mudroom door is solid-core 1-3/8 in or thicker (or 20-minute rated), self-closing and self-latching.\n- No door from the garage into the exercise room, which may be used for sleeping.\n- Ducts through the separation are 26-gauge steel with no openings into the garage; the water-heater pipe penetrations are fire-caulked.\n- The heat pump water heater in the garage is electric (no ignition source) and protected by a bollard.\n\n**Chimney and fireplace (R1001, R1003, R1006):**\n- The chimney is within 10 ft horizontally of the new ridge, so it is extended until the flue terminates at least 2 ft above it (2-10 rule, R1003.9). Expect about 3.5 ft of new masonry or a listed chimney extension.\n- A cricket on the uphill side (chimney 7.4 ft wide, over 30 in; R1003.20).\n- 2 in clearance from rafters and the glulam to the masonry (R1003.18).\n- Hearth extension (16-20 in, R1001.9) kept clear of the table and chairs.\n- Tight-fitting glass doors and outdoor combustion air (R1006).\n- Level-2 inspection and liner as needed.\n- Alternative: decommission the flue and fit a sealed electric insert, which allows a shorter chimney.\n\n**Roof assembly, moisture and energy (R806.5; ECCCNYS R402.2.2):** the vault is about 480 sq ft in plan and about 530 sq ft along the slope. The 'ceiling without attic' allowance is the smaller of 500 sq ft and 20% of the insulated ceiling (about 450 sq ft), so the vault is designed to R-49: 4 in polyiso above the deck (about R-23, well above the R-15 air-impermeable minimum for condensation control in Climate Zone 4A) plus R-30 mineral wool in the 2x12 cavity, about R-53. Both vault end walls above the 8 ft plate face vented attics, so they are built as envelope kneewalls: R-20 cavity plus R-5 continuous, with sheathing on the attic side and a continuous air barrier taped to the roof deck foam.\n\n**Snow (R301.2.3):** the PE checks the drift on the kept west connecting roof below the vault step, and sliding snow onto both porch roofs; snow guards on the vault's front slope.\n\n**Kitchen exhaust (M1503):** the wall hood is 400 cfm or less, so no makeup-air interlock is required. It is ducted through the rear wall, clear of the skylights.\n\n**Alarms:**\n- Smoke alarms (R310.2.2, triggered by the permit) go in each sleeping room including the exercise/guest room, in the gallery, outside the west sleeping area and in the great room at least 10 ft from the cooktop. They are hard-wired, interconnected and have battery backup.\n- CO alarms (R311 / FCNYS 915) are required by the attached garage and the wood fireplace.\n- No new attached garage is created, so the R310.2.3 heat detector is not triggered; one is recommended anyway.\n- No sprinklers: the house stays one storey.\n\n**Mechanical access (M1305.1):** the Mechanical closet is about 3.4 x 4.9 ft clear with the air handler on the rear wall and about 38 in of working space in front. Mechanical 2 is about 3.5 x 4.7 ft clear and is serviced through a 32 in door; the PEX manifold is on its side wall.\n\n**Ceilings and rooms (R312/R313):** habitable rooms are 8 ft, the vault is 8-11 ft, and baths and laundry are 8 ft. Every habitable room is over 70 sq ft and at least 7 ft in each dimension.\n\n**Bath clearances (R327):** at least 15 in from each WC centreline to a wall or shower (18 in designed where space allows), at least 21 in (30 in designed) in front of each WC and lavatory, a 48x72 in curbless shower in the primary bath, a 36x48 in shower in the guest bath, and nonabsorbent shower walls to 6 ft.\n\n**Energy (2025 ECCCNYS, alteration path):**\n- Kept attics R-49 blown.\n- New windows U-0.27 or better; skylights to code.\n- Ducts left in attics sealed at R-8 and leakage-tested.\n- Opened exterior wall cavities filled to R-20 where possible.\n- Blower-door test.\n\n**Hazardous materials:** a NYS-certified asbestos survey (ICR 56) is filed with the permit, and RRP lead-safe practices are used (house built before 1978).\n\n**Structure:** the ridge beam, posts, footings, overframe, porch ledgers, drift check and headers are sealed by a NY PE under Appendix BO, as an alteration with no vertical addition.",
+ "risks": [
+  "CO status of the rear-left extension (Bedroom 1, Bath 1, laundry). The owner reports it was added later, and it is the part at the nonconforming 17.4 ft side yard. The assessor lists 3 bed / 2 bath / 2,229 sq ft. If it is not on the CO and does not qualify for a \u00a7 85-16 certificate of existing use, legalizing it may need a 2.6 ft side-yard variance ($3-8k, 3-6 months, outcome not certain). The FOIL comes first, and the west-wing work is phased last so the rest of the project is not held up.",
+  "The real roof framing and junctions are unknown. The scheme assumes what the project's existing model shows: the west wing's rear is under a low connecting roof with its ridge along x, and the connecting roof already runs into the right wing as a cross-gable. If the attic look shows a west-wing ridge along y, the west end of the new roof needs a hip or saddle onto that roof (about +$5-10k).",
+  "If the right wing is trussed and the PE will not accept the California overframe, a girder truss at x about 61 is needed (+$8-15k). If any right-wing partition carries stick-framed ceiling joists or truss bracing, flush beams are needed (+$5-15k).",
+  "Snow: the kept 1968 connecting-roof rafters next to the taller vault may need sistering for the drift (+$1.5-3k, included at the high end of framing).",
+  "Slab unknowns: thickness, missing vapour barrier, and footing depth under the new posts. Trenching for three new drains and the shower recess may hit old in-slab copper or Levitt radiant remnants. Test pits and a moisture test come before design.",
+  "The chimney may need more than a 3.5 ft extension: a liner, or rebuilding of a deteriorated crown, found in the level-2 inspection. The electric-insert alternative caps this.",
+  "Asbestos in 9x9 floor tile, mastic, joint compound and attic duct wrap is likely. The allowance now runs to $30k, but whole-house mastic-bonded tile could exceed it.",
+  "The family room as a separate room is gone. The house has one living room (on the rear side) plus an open kitchen/dining room; the exercise room can act as a den.",
+  "The primary bedroom is 14.7 x 14.2 ft, not the 14 x 16 ft target, because the bath stays on the existing drains. Bedroom 3 stays about today's size.",
+  "The workshop is small (7x7 alcove + bench) and bulk storage is limited to garage racks. Both wishes are fully met only with the optional detached 12x20 shop (+$45-80k, within coverage), which needs its own permit.",
+  "The heat pump water heater in the unheated garage loses efficiency in the coldest weeks and falls back on its resistance element then; it also takes about 2.5 ft of depth in front of the west parking bay.",
+  "The laundry keeps only about 28 in in front of front-loaders with doors closed; a stacked pair is the alternative if that feels tight.",
+  "Whether an open pergola is excluded from 'building area' is unverified; if the Town counts it, coverage is still only about 17.5%.",
+  "Value: about $1.08M most likely buys no new area and gives up the family room and the 4th legal bedroom. A-lite ($0.92-1.0M) is the honest comparison point. The cost spread is wide because the Long Island sources are contractor marketing pages; get 2-3 itemised design-build bids, and compare schemes net of the common systems package.",
+  "Distinctness: if Scheme B reuses this ground floor, A reads as 'B without the upstairs'. A is meant as the no-new-floor-area, no-relief baseline, and B's cost should be shown as A plus its upper floor.",
+  "The ESE skylights overlook the courtyard and get morning sun. Specify low-e glass, venting units with rain sensors and shades. The kitchen slider faces WNW afternoon sun, so use low-SHGC glass."
+ ],
+ "sequence_of_work": [
+  "0 (months -5 to 0, or -9 to 0 with a variance): FIRST, FOIL the CO and permit history to settle the rear-left extension's status; if needed, a \u00a7 85-16 certificate of existing use or a BZA side-yard variance application filed in parallel with design. Then: new survey; asbestos and lead surveys; test pits at the post locations; attic look (trusses or rafters, heel heights, roof junctions); level-2 chimney inspection; slab moisture test; Manual J; architect and PE drawings; Building Division pre-application on \u00a7 85-883B, the overframe and pergola coverage; permit, with the west-wing work as a separately released phase if legalization is pending.",
+  "1 (months 1-3): 200 A service and panel. Garage: re-roof, finish, seal, insulated doors, racks, EV circuit, workshop subpanel, heat pump water heater. Right-wing rear: the living room becomes Bedroom 2 with its entry and closet; new hall bath (trenched drain); Mechanical 2 with air handler 2 and the PEX manifold; start of the repipe. The family lives in the old front bedrooms and uses the old kitchen.",
+  "2 (months 3-5): right-wing front: demolish the partitions, then build the primary bath on the old wet wall with the shower recess, the vestibule, primary bedroom and walk-in, Bedroom 3 with its closet, and the gallery with its solar tube. The family sleeps in Bedroom 2, the old Bedroom 1 and a temporary room in the old dining room.",
+  "3 (months 5-8): centre block. Temporary kitchen in the new Living Room; seal off the wings with temporary walls; cut the post footings and the island-drain trench; remove the roof, ceiling and porch roofs; set the ridge beam, rafters, end kneewalls and the cross-gable overframe; extend the chimney with its cricket; dry in within about 1 week; skylights; new sliders and the living-room opening; unvented roof insulation; great-room slim-duct unit in its soffit; kitchen fit-out; mono-pitch porch roofs, pergola, entry canopy and gutters. Family away about 1-2 weeks during roof-off.",
+  "4 (months 8-10): west wing, once the CO question is settled: mudroom, gym, guest bath with the pocket door to the dining room, laundry with sink and counter, Mechanical with air handler 1, drift sistering of the connecting roof if required.",
+  "5 (months 10-11): re-roof the kept roofs; solar on the SW slopes; whole-house flooring (1-2 weeks out of the house); paint; lit walk; blower-door and duct-leakage tests; final inspections; CO; PSEG heat pump, water heater and solar paperwork."
+ ]
+}

@@ -1,0 +1,118 @@
+{
+ "ranking": [
+  {
+   "id": "A",
+   "rank": 1,
+   "score": 77,
+   "verdict": "Scores: wish list 17/25, livability 19/25, buildability 20 \u2192 18/20, cost-effectiveness 14/20, honesty 9/10. This is the safest scheme and the only one that can be permitted without a ruling on the rear yard. It is honest about what it gives up. The kitchen ideas are good: the centre vault on a ridge beam with ESE skylights, a pergola in place of the porch roof in front of the kitchen window, and the overframed cross-gable that leaves the wing trusses uncut. The primary bath goes from 39 to 95 sq ft clear, and the gallery and vestibule plan is sound. It has the best phasing story: the family stays home except for 2-4 weeks. Weak points: no area is added, the house drops to 3 legal bedrooms plus a gym that can double as a guest room, the workshop is a 7x7 alcove, there is little bulk storage and no second floor. About $1.08M most likely ($0.92-1.0M for A-lite) for about 2,200 sq ft reworked works out to about $490/sq ft with nothing added, which is expensive for what the owner gets. That is why it is not much further ahead.",
+   "best_for": "An owner who wants the wish list mostly met with the least zoning and structural risk, can stay home during the work, and is willing to give up the 4th legal bedroom. It is also the fallback if the Building Division refuses vertical additions over the rear wall.",
+   "remaining_concerns": "- The CO status of the rear-left (west) extension controls the whole permit path. A west-side variance may be needed to legalize it.\n- The attic look has to confirm the roof framing assumptions: the overframed valley at x 48 and a ridge along x on the connecting roof.\n- The most likely figure ($1.03-1.12M) is narrow compared with the stated range ($0.73-1.56M). Bids are needed.\n- The primary bedroom (14.7 x 14.2 ft) is still short of the 14 x 16 ft norm.\n- The family room is gone and the house has only one living space plus the open kitchen.\n- The workshop and bulk storage really need the optional detached shop (+$45-80k)."
+  },
+  {
+   "id": "B",
+   "rank": 2,
+   "score": 73,
+   "verdict": "Scores: wish list 21/25, livability 18/25, buildability 13/20, cost-effectiveness 14/20, honesty 7/10. This covers the wish list best for the money: 4 bedrooms and 4 baths in about 3,000 sq ft, a 144 sq ft primary bath, a real 19 x 6.6 ft mudroom, a gym on the slab, a 77 sq ft storage room plus a decked conditioned attic, and a scissor vault with four skylights over the kitchen. It keeps the street front and the porch. It at about $1.39M most likely ($1.25-1.3M with the listed cost-downs). Main problems:\n- Zoning is understated. The upstairs primary bedroom and Bedroom 4 sit almost entirely inside B1's 60 ft rear yard (the required-yard line is near y = 15). That is the same open \u00a7 85-883B question as C, yet the zoning section says 'none expected'. The fallback, setting the upper rear wall in by the shortfall, would cut about 14 ft off a 31 ft deep upper floor, which wipes out the primary bedroom; the scheme calls it 'costs bedroom depth'.\n- The primary suite is upstairs, against the aging-in-place guidance in the research. Bedroom 3 plus the shared bath is a weak future ground-floor primary.\n- The family is out of the house for 9-12 months because the scope is effectively a whole-house gut.\n- The 320/400 A service is probably more than needed; 200 A with EV load management would likely do, as in A, C and D.\n- The halls are at the 36 in minimum.",
+   "best_for": "Getting the most of the wish list per dollar with two floors (4 bed / 4 bath, real storage, gym, mudroom, vaulted skylit kitchen), provided the Building Division confirms in writing that a second storey over the existing rear wall is allowed.",
+   "remaining_concerns": "- The rear-yard determination should be a formal go/no-go gate, as C does, not 'none expected'. A conforming fallback also needs to be drawn honestly.\n- Footing and stud adequacy of the wing walls (BO106.3), the new continuous footing on x 47.7, and anchoring for lateral loads at the slab edge.\n- 9-12 months out of the house.\n- The 29.5 ft 8:12 gable may draw neighbour objections if a BZA hearing is needed.\n- The kitchen vault reaches only about 10.4 ft unless the +$45-55k plate raise is added.\n- With the primary suite upstairs and every bedroom on the wing, the house has weaker aging-in-place options."
+  },
+  {
+   "id": "D",
+   "rank": 3,
+   "score": 70,
+   "verdict": "Scores: wish list 18/25, livability 17/25, buildability 15/20, cost-effectiveness 11/20, honesty 9/10. This is the best piece of planning in the set:\n- It fixes the courtyard front-door problem with a visible door on the courtyard axis and a real foyer.\n- No route to a bedroom passes through the kitchen.\n- The kitchen moves to the right wing and is vaulted to about 12.5 ft with skylights.\n- It is the only two-storey scheme that plans to avoid a variance: if the Building Division says no, it builds a drawn, conforming 260 sq ft fallback.\n- It is candid about cost: the upper floor costs about $650-1,150 per clear sq ft.\nWeak points:\n- That upper floor is poor value: about $190-330k for a 190 sq ft gym and 95 sq ft of storage.\n- The primary bath (78 sq ft) and primary bedroom (202 sq ft) are only modestly bigger.\n- It is still 3 bedrooms plus a den.\n- The family room loses light and the wood fire.\n- The foyer and mudroom ceiling is low, about 7 ft 5 in.\n- The internal box gutters along both wing walls are a real leak and ice-dam risk on Long Island.\n- The stated most likely cost ($1.30-1.50M) sits below the midpoint of its own range ($1.54M).",
+   "best_for": "An owner whose priority is the arrival experience and circulation (visible front door, foyer, mudroom, a kitchen off the bedroom route) and who wants a gym and storage upstairs without betting the project on a zoning ruling.",
+   "remaining_concerns": "- Internal box gutters and drift loads at the infill roof.\n- The post at (27.16, 20.55) collects four loads; its pad and footing need sizing.\n- The upper floor's cost per useful sq ft is high; drop it or swap it for a detached shop.\n- Fireplace decommissioned.\n- Family room daylight is about 10.5% of floor area, on one wall.\n- The primary suite is at the low end of the norms.\n- In the zoning fallback, a two-storey mass sits about 55 ft from the street."
+  },
+  {
+   "id": "C",
+   "rank": 4,
+   "score": 68,
+   "verdict": "Scores: wish list 22/25, livability 19/25, buildability 11/20, cost-effectiveness 9/20, honesty 7/10. This gives the most house and the best bedrooms: about 3,330 sq ft, a 14.3 x 18.3 ft primary, three secondary bedrooms of 140-155 sq ft, a 205 sq ft true workshop, a 265 sq ft gym, 9 ft ceilings downstairs through the pony wall, and an accessible guest bath beside an office that can serve as a bedroom. It is honest about the zoning gate and correctly makes it a formal go/no-go point with no partial fallback. Problems:\n- Cost is about $1.6-1.7M most likely, up to $2.16M. That is inside or above the new-build range, which makes it the weakest value.\n- Its contingency (10-12.5%) and soft costs (10-12%) are lower than the other schemes use, even though this is the riskiest structural scope. At the others' rates the most likely figure is about $1.75M.\n- The kitchen, the owner's first ceiling and light wish, gets 9 ft with no vault and no skylights.\n- The chimney is removed.\n- Every family bedroom is upstairs and the laundry is about 70 ft from the stair.\n- Pony-walling and re-sheathing every kept wall raises the risk that the Town treats the work as a new building.",
+   "best_for": "An owner who needs the most floor area and bedroom size (a growing family, or a 5-bedroom need), has a budget around $1.7M+, and has a favourable written \u00a7 85-883B determination in hand.",
+   "remaining_concerns": "- No partial fallback if the rear-yard ruling goes against it; the scheme then switches to A or B.\n- Underpinning (up to $45k) is likely, given the two-storey load on 190 lf of 1968 footings.\n- Contingency and soft costs need to be restated on the same basis as the other schemes.\n- Kitchen daylight is weak.\n- Laundry distance from the bedrooms.\n- Risk that the Town calls it a new building because of the pony walls and full re-sheathing.\n- Possible neighbour objection at a hearing."
+  }
+ ],
+ "cross_pollination": [
+  "Every scheme should share one Phase 0: FOIL the CO and permit history, commission a new survey that dimensions both rear corners and both side yards, get the Building Division's written \u00a7 85-883B reading, dig test pits, inspect the attic, do the asbestos survey and get an electrician's load calculation. The result of that phase picks the scheme.",
+  "B should borrow D's discipline: draw a conforming fallback in advance (upper floor kept forward of y = 15), so a 'no' from the Building Division does not wipe out the primary bedroom. Then label the gate as go/no-go, as C does.",
+  "B should borrow A's pergola idea: open the porch roof in front of the kitchen's 6 ft courtyard window so it gets sky light. Also cut B's 320/400 A service down to 200 A with EV load management, as A, C and D do.",
+  "A, B and C should borrow D's front-door move: a small gabled porch on the courtyard axis so the entry can be seen from the street. It costs little and solves the known problem with courtyard entries.",
+  "A and D should add the detached 12x20 shop/storage building offered in A. It meets the workshop and bulk-storage wishes for about $45-80k, inside the coverage limit. That is far cheaper per useful sq ft than D's upper floor.",
+  "D: replace the 408 sq ft upper floor with A's ground-floor moves plus the detached shop. That removes the rear-yard question and about $190-330k, and keeps D's foyer, gallery and relocated vaulted kitchen.",
+  "B should borrow C's aging-in-place package: a curbless, accessible ground-floor bath with a 60 in turning circle next to a room with an egress window (B's Bedroom 3 or living room), so a ground-floor primary is a real option later.",
+  "C should borrow B's kitchen light: if the go-ahead comes, a raised clerestory or a skylit single-storey kitchen zone would meet wish 8, which C currently meets only in part.",
+  "A and B: consider C's 12 in pony wall only where the new storey is built anyway (B's wing). It is a cheap way to 9 ft ceilings, but check the height and new-building risk first.",
+  "All schemes: put the heat pump water heater in the finished garage, as A does. It frees the laundry and dehumidifies the garage (wish 15).",
+  "All schemes: compare costs on one basis, net of the common systems package (about $95-155k), with contingency at 15% and soft costs at 12-15%. C's current percentages make it look about $0.1M cheaper than it is.",
+  "B and C: use storage trusses and a decked attic (B's conditioned attic, C's garage attic) for bulk storage, since a basement is out."
+ ],
+ "recommendation": "Step 1: spend about $10-20k on Phase 0 before any design fees. Without its results the choice cannot be made honestly.\n- FOIL the CO. The assessor's 3 bed / 2 bath against the 4/3 actually built is the first fork, because \u00a7 85-883B protects only a house with a CO or equivalent.\n- Commission a new survey that dimensions the rear yard at x 22.9, x 47.7 and x 74.9.\n- Ask the Building Division for a written determination on a second storey over the nonconforming rear wall, and on what counts toward coverage.\n- Dig test pits at the perimeter and the bearing lines.\n- Inspect the attic.\n- Get the asbestos survey.\n- Get an electrician's load calculation.\n\nStep 2: choose the scheme from the results.\n- If the determination is favourable and the budget reaches about $1.3-1.4M, build B, changed as follows: draw a conforming fallback in advance; borrow A's pergola over the kitchen window and D's axial front porch; use 200 A with load management; plan an accessible ground-floor bath so a ground-floor primary is possible later. B gives the owner the most of the wish list per dollar (bigger bedrooms and baths, 4/4, storage, gym, mudroom, a vaulted skylit kitchen, two floors).\n- If the determination is negative, or the CO problem needs a variance, or the budget is nearer $1.0M, build A (A-lite first). Add the detached 12x20 shop for the workshop and bulk storage.\n- Build C only if the owner truly needs about 3,300 sq ft and accepts costs close to a new build.\n- Build D only after dropping its upper floor, keeping its entry and kitchen relocation, and adding the shop.\n\nThe ranges come from contractor marketing pages. Get 2-3 itemized bids from Long Island design-build firms on the chosen scope before committing.",
+ "professionals": [
+  {
+   "role": "Town of Brookhaven Building Division and Town Clerk (FOIL); possibly a land-use attorney or permit expediter",
+   "what": "Provide the CO and permit history. Give the written \u00a7 85-883B determination on vertical additions over the rear wall, the definition of building area for coverage, and any special yards on the Strathmore Sec. 25 map. The attorney or expediter handles any \u00a7 85-16 or \u00a7 85-17 legalization or BZA filing.",
+   "when": "Phase 0, months 0-2, before paying design fees; BZA, if needed, runs in parallel with design"
+  },
+  {
+   "role": "NY-licensed land surveyor",
+   "what": "New survey that dimensions all yards, including both rear corners and the side yards on the same cross-section. Provides the four copies the permit needs (\u00a7 85-13) and the three surveys a BZA application needs.",
+   "when": "Phase 0, month 0-1"
+  },
+  {
+   "role": "NYS-certified asbestos inspector and EPA lead (XRF) inspector; later a licensed abatement contractor and an RRP-certified renovator",
+   "what": "Run the ICR 56 survey, which is filed with the permit, and the lead survey. Later, carry out abatement and lead-safe work.",
+   "when": "Survey in Phase 0; abatement just before demolition"
+  },
+  {
+   "role": "NY structural engineer (PE)",
+   "what": "Test pits, slab and footing assessment, and the BO106.3 check of the existing structure under a new storey. Designs beams, posts, pads, any underpinning or helical piers, the braced-wall plan and anchorage, truss or overframe review, and the snow-drift check. Seals the structural drawings.",
+   "when": "Phase 0 investigation; design during months 2-6; site inspections during framing"
+  },
+  {
+   "role": "NY-registered architect (RA)",
+   "what": "Schematic design through sealed permit drawings (required by Education Law \u00a7 7307). Handles the zoning analysis, the survey-based site plan, code compliance (egress, stair, garage separation), energy compliance coordination, bid documents and construction administration.",
+   "when": "Engaged at the end of Phase 0; schematic design only after the zoning gate; construction administration through the CO"
+  },
+  {
+   "role": "Licensed electrician",
+   "what": "NEC 220.83 load calculation with real nameplates. Decides 200 A with EV load management against 320/400 A. Coordinates the service upgrade with PSEG LI, the workshop subpanel, the EV charger and the solar interconnection.",
+   "when": "Load calculation in Phase 0; work at service changeover and rough-in"
+  },
+  {
+   "role": "PSEG LI-participating HVAC contractor (Manual J/D)",
+   "what": "Sizes the cold-climate heat pumps to 100-120% of the heating load for the $4,000 rebate, designs ducts inside conditioned space, the ERV and the heat pump water heater, and files the rebates.",
+   "when": "Manual J during design; install at rough-in; commissioning at close-out"
+  },
+  {
+   "role": "Licensed plumber",
+   "what": "Camera-scopes the under-slab drains, confirms whether the fuel is gas or propane and caps it, does the PEX repipe, new drain/waste/vent lines and slab trenching.",
+   "when": "Scope in Phase 0 or design; rough-in after foundation work"
+  },
+  {
+   "role": "HERS rater or energy consultant",
+   "what": "REScheck/HERS documentation for the 2025 ECCCNYS, plus blower-door and duct-leakage tests.",
+   "when": "During design; tests before drywall and at close-out"
+  },
+  {
+   "role": "CSIA-certified chimney sweep or mason",
+   "what": "Level-2 chimney inspection. Extension or liner (A, B), or decommissioning and capping (D), or removal (C).",
+   "when": "Phase 0; work during roofing"
+  },
+  {
+   "role": "Solar installer",
+   "what": "Lays out the array on the SW and ESE slopes with the R329.6 pathways, handles the PSEG interconnection (supply-side connection if needed) and the NY credit paperwork.",
+   "when": "Bid during design; install after re-roof"
+  },
+  {
+   "role": "2-3 Long Island design-build general contractors",
+   "what": "Itemized fixed-scope bids, phasing or live-in plan, schedule. One is selected to build.",
+   "when": "Rough bids after schematic design; final bids on the permit set"
+  },
+  {
+   "role": "Truss manufacturer (through the GC)",
+   "what": "Engineered floor trusses, scissor or raised-heel trusses, and girder trusses with sealed truss drawings.",
+   "when": "After the permit set; long-lead order before framing"
+  }
+ ]
+}

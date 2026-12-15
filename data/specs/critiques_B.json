@@ -1,0 +1,219 @@
+[
+ {
+  "id": "B",
+  "verdict": "Scheme B can be built and is worth developing. No geometry blocker survived checking. All 20 ground-floor and 9 upper-floor rects tile with no overlaps or gaps. Every level-1 rect sits on the footprint. Every listed opening is between rooms that share an edge. The recomputed numbers match the scheme: footprint 2,855.5 sq ft (16.15%), 17.06% with the porch, about 17.5% with the shed, ground living area 2,200 sq ft and upper floor 854 sq ft. Four problems must be fixed before the round-2 version:\n(1) The kitchen is 12.7 ft gross by 19.4 ft and has an opening in every wall, so the island with 42 in aisles does not fit.\n(2) The kitchen's courtyard clerestory has only about 1 ft of height available, because the 10 ft plate sits just above the porch roof.\n(3) The new west bearing line at x 47.7 for y 1.2-20.6 carries roof, wall and floor (about 850-1,050 plf). It needs a continuous footing, not the pads that are budgeted.\n(4) The cost sits 30-50% above the research benchmarks. GC markup is added a second time on job prices that already include it, and every high-end figure is stacked together.\nThe rear-yard question (\u00a7 85-883B) is acknowledged correctly. It also needs a check of the \"conformed when built\" condition and a survey of the rear distance at this wing. The scheme is distinct from A, C and D, and it is not \"crazy\". However, its scope has grown into a whole-house gut, which works against the owner's wish to keep costs down.",
+  "issues": [
+   {
+    "severity": "major",
+    "area": "livability",
+    "issue": "The kitchen (x 35-47.7, 12.7 ft gross, about 12.0 ft clear) cannot hold the island that is promised. Two cabinet runs (2 ft each) plus a 3 ft island plus two 42 in aisles need about 14 ft. One run plus an island needs 2 + 3.5 + 3 + 3.5 = 12 ft, which leaves no room on the opposite wall. Every wall also has an opening: an 8 ft opening to the family room at x 35, an 8 ft opening to the dining room at x 47.7, a 6 ft slider on the rear and a 6 ft sink window on the porch side. That leaves about 11 ft of usable wall on each long side for the fridge, wall-oven tower, full-height pantry, cooktop with hood, and sink.",
+    "fix": "Choose one layout and draw it to NKBA clearances. Option (a): close the x 35 opening, make the x 47.7 opening the only connection (to the dining room), and run a one-wall kitchen (tall pantry, oven tower and fridge) on x 35 with a 3x7 ft island and 42 in aisles. Option (b): move the partition to x 33.5 (kitchen 14.2 ft) and shrink the family room to suit. Option (c): replace the island with a peninsula. Show the cabinet runs in the notes."
+   },
+   {
+    "severity": "major",
+    "area": "livability",
+    "issue": "The family room shrinks to 12.4 ft gross (about 11.9 ft clear), down from 14.9 ft. Its brick fireplace (centre x 30.6, about 1.8 ft off the room centre) sits on the short rear wall, and the room carries five openings: a 6 ft slider, the mudroom door, the gym door and an 8 ft opening to the kitchen. The mudroom-to-kitchen grocery route and the gym-to-bath route both cross it, so it works as a corridor with a fireplace and leaves no quiet seating group.",
+    "fix": "Restore the family room to at least 14 ft by taking width from the dining room instead of the kitchen (see the kitchen fix). Give the gym its own route: add a door from the gym to the mudroom bath, which share the y 12.1 edge at x 8-14, so the gym reaches its shower without crossing the family room. Move the mudroom-to-family door to the far west end at x 22.6-25 so traffic hugs the wall."
+   },
+   {
+    "severity": "major",
+    "area": "geometry",
+    "issue": "The kitchen clerestory band cannot be built at this height. The centre roof's courtyard face (y 20.6) is an eave wall with a 10 ft plate. The porch shed roof (3:12 over a 7.8 ft depth) drops about 2 ft. To keep at least 7 ft clear at the porch beam, its high side must meet the wall at about 9.0-9.2 ft. That leaves roughly 0.8 ft for the clerestory between the porch flashing and the header under the 10 ft plate, which is not enough for usable glass. The 'light on two sides' claim then rests on a sink window that sits under the porch roof.",
+    "fix": "Choose one option. (a) Drop the clerestory and size the skylights to about 10-15% of the kitchen floor: three or four 2x4 units, or two 2x6 units (24-48 sq ft against the 16 sq ft now shown). The DOE allows up to 15% for a room with few windows. (b) Make the centre roof asymmetric, with a 12 ft plate on the courtyard side and a shed or gable rising toward the rear, so a 2 ft clerestory clears the porch roof. Change the wish-list item 8 description to match."
+   },
+   {
+    "severity": "major",
+    "area": "structure",
+    "issue": "The upper storey's west wall over y 1.2-20.6 (x 47.7) has no foundation. On that stretch x 47.7 is an interior kitchen/dining partition on a plain 1968 slab, not the wing's exterior wall. The existing partition is actually at x 48.0-48.5, so the wall also moves about 0.5 ft. The line carries:\n- half the 27.2 ft clear-span roof (13.6 ft tributary at about 35-40 psf, roughly 480-540 plf)\n- the upper wall (about 100-150 plf)\n- half the floor bay (6.75 ft at about 42-52 psf, roughly 285-350 plf)\nThe total is about 850-1,050 plf over 19.4 ft, or roughly 17-20 kips, with about 7 kips at each jamb of the 8 ft opening. The scheme budgets only isolated pads at the posts.",
+    "fix": "Add a continuous saw-cut-and-pour footing along x 47.7 for y 1.2-20.6, about 24 in wide and 12 in deep, with thickened pads under the header jambs. Show it in the structure text and raise the foundation line by about $4-7k. Alternatively, let the roof trusses bear on a girder at the upper floor level so the line carries less. Either way the engineer sizes it after the test pits."
+   },
+   {
+    "severity": "major",
+    "area": "structure",
+    "issue": "The scheme does not address lateral bracing or slab anchorage of the existing ground-storey walls under a new second storey. The wing's rear wall (27.2 ft) loses bracing length to the 7 ft dining window and the 6 ft living window. The x 47.7 line under the upper exterior wall becomes interior and is cut by an 8 ft opening. Sill anchorage in a 1968 Levitt slab is unknown and probably sparse. Building on the existing walls under BO106.3 means bringing the ground storey up to two-storey wind bracing for Suffolk (about 130-140 mph ultimate design wind speed).",
+    "fix": "Add to the structure text: new structural sheathing on the wing's ground-storey walls (exterior side, during the re-siding), epoxy or wedge anchors at about 4 ft on centre into the slab edge, hold-downs at the corners and at the ends of each braced panel, and a braced-wall plan for the x 47.7 and y 32.6 lines. Add about $6-12k to framing."
+   },
+   {
+    "severity": "major",
+    "area": "zoning",
+    "issue": "The rear-yard risk is identified, but two points are missing. (a) \u00a7 85-883B(3) protects additions only to buildings that 'conformed to zoning when built'. If the 60 ft B1 rear yard applied in 1968, the 45 ft rear wall never conformed and B(3) would not help. The lot is on a 1967 filed map and may have been laid out under B (50 ft rear) or another rule. (b) The 45 ft figure is scaled and its location is unknown. The house is rotated about 14 degrees to the lot lines and the rear line has two segments, so the rear distance at the right-wing corner (x 74.9, y 0) may differ from the house minimum.",
+    "fix": "Add both points to the due-diligence step: (a) ask the Town under which zoning the Strathmore Sec. 25 lots were approved, and whether the 1968 house conformed when built; (b) have the new survey give the rear yard at both corners of the wing. If a variance turns out to be needed, the fallback is to set the upper rear wall in by the extra depth the Town requires. Keep a BZA allowance of 3-6 months and $3-6k in the cost table."
+   },
+   {
+    "severity": "major",
+    "area": "cost",
+    "issue": "The cost is overstated against the research. The arithmetic checks: trade items sum to $737.5k-1,139.5k, and the totals reproduce $1,055,300-1,842,500. Two problems remain:\n- **Markup counted twice:** GC overhead and profit of 15-20% is applied to items already priced as installed job costs, which include contractor margin. These are the kitchen (Cost vs Value), the baths (Cost vs Value or Sweeten), roofing (CvV), siding (CvV), windows (installed per unit) and solar (EnergySage installed $/W). Together they are $333k-482k, so the markup on them is $50k-96k, or about $65k-125k once contingency and soft costs compound on it.\n- **Stacked high ends:** the high total takes the top of every range at once, including 20% O&P, 15% contingency and 15% soft costs, which puts architect fees on top of contingency.\nThe research benchmarks give about $0.75-1.2M all-in: a gut of 2,200 sq ft at $225-325 per sq ft including kitchen and baths ($0.50-0.72M), plus an 854 sq ft add-a-level at $235-375 per sq ft ($0.20-0.32M), plus 10-15% soft costs. The scheme's midpoint of $1.45M is about 30-50% higher. At $1.84M it equals the research's all-in new-build figure for 3,000-3,500 sq ft, which undermines the 'keep the house' rationale.",
+    "fix": "Apply O&P only to trade-level lines: demolition, foundation, framing, insulation, plumbing, HVAC, electrical, finishes, stair, garage and site work. Contingency stays 15%. Base soft costs on construction cost before contingency. Report a most-likely figure alongside the range, roughly $1.0-1.35M. Then show the cost-down options as line deltas:\n- skip the centre-block raise\n- refresh the left wing instead of gutting it\n- two baths refreshed instead of rebuilt"
+   },
+   {
+    "severity": "major",
+    "area": "cost",
+    "issue": "Temporary housing is underestimated. The scheme guts the entire house, including the left wing and the centre block, and removes the wing and centre roofs. Construction runs 10-13 months, and mechanical, electrical and plumbing work, insulation and drywall cover the whole house. Five to seven months away from home ($20-42k) is therefore optimistic, because the ground-floor bedrooms cannot be used until the house-wide rough-in inspections and drywall are done. Moving and storage of the contents are also missing.",
+    "fix": "Budget 9-12 months of temporary housing at $4-6k per month ($36-72k) plus $4-8k for moving and storage. Alternatively, stage the work so the front band (bedrooms 2 and 3, under the kept roof) and the shared bath are finished first, and say which month the family moves back in."
+   },
+   {
+    "severity": "minor",
+    "area": "code",
+    "issue": "The stair rect is 3.5 ft gross to wall centrelines. With 0.5 ft partitions on both sides the clear width is about 36 in, and about 31.5 in at a 4.5 in handrail. That meets the R318.7.1 minimum, but the notes claim a 42 in stair and the design research recommends 42 in.",
+    "fix": "Widen the stair rect to 4.0 ft (x 54.2-58.2) and take 0.5 ft from the redundant ground hall strip at x 57.7-61.2, or else change the note to say a 36 in clear stair."
+   },
+   {
+    "severity": "minor",
+    "area": "structure",
+    "issue": "At ground level there is no wall under the upper front gable wall (y 32.6) for x 64.7-74.9, because the bedroom 3 walk-in spans y 27.1-36.1. The tall gable wall (8.5 ft wall plus a gable rising about 9 ft) sits there on the LVL rim alone. In addition, interior partitions are removed under the roofs that are kept (the old hall and closet walls under the front band, the bedroom-1 wing partitions). If the attic is stick-framed, those partitions may support ceiling joists or the ridge.",
+    "fix": "Divide the walk-in at y 32.6 with a partition (a 5.5 ft linen or storage closet at y 27.1-32.6 and a 3.5 ft-deep walk-in plus closet below it), so the gable line has a wall under it. Inspect the attic framing under each kept roof before any partition comes out, and add 'verify the kept-roof bearing' to step 1."
+   },
+   {
+    "severity": "minor",
+    "area": "geometry",
+    "issue": "The bedroom 2 closet is 2.0 ft gross deep (x 59.2-61.2), about 1.5-1.75 ft clear. That is short of the 24 in hanging depth. Bedroom 2 is 11.5 x 13 ft gross (about 134 sq ft clear), no larger than the old bedroom_3, so the 'bigger bedrooms' claim does not hold for this room.",
+    "fix": "Make the closet 2.5 ft gross by moving bedroom 2's east edge to x 58.7, or take the hall strip at y 32.6-36.1 x 47.7-54.2 as a 6.5 x 3.5 ft reach-in. In the wish list, state that bedroom 2 stays about the size of the old bedroom 3."
+   },
+   {
+    "severity": "minor",
+    "area": "livability",
+    "issue": "The ground hall strip at x 57.7-61.2 y 20.6-32.6 (42 sq ft) runs parallel to the 6.5 ft foyer and the stair. Together they make two corridors side by side. That area would be better used as storage or a powder room.",
+    "fix": "Remove the strip. Enter the shared bath and the mechanical closet from the y 32.6-36.1 hall, and give the freed area to a coat closet off the foyer, a wider stair and a deeper mechanical closet. The current closet is 3.5 x 5.5 ft gross, which is tight for a 3-3.5 ton air handler with a return and service clearance."
+   },
+   {
+    "severity": "minor",
+    "area": "code",
+    "issue": "The systems section says no fuel-burning appliance is left after the gas is capped. The wood-burning fireplace is kept, and it is a fuel-burning appliance under FCNYS 915 and RCNYS R311. The scheme also leaves out a combustion-air and backdraft check against the new 3 ACH50 envelope, the ERV and a ducted induction hood.",
+    "fix": "Change the wording: CO alarms are required both for the fireplace and for the attached garage. Add a sealed, gasketed fireplace door with an outside combustion-air kit, or convert to an electric or sealed insert. Add makeup air for the hood if its exhaust exceeds 400 cfm."
+   },
+   {
+    "severity": "minor",
+    "area": "systems",
+    "issue": "The solar output is overstated. The SW slope of the upper roof is about 16.3 ft along the slope by 31.4 ft. After the 18 in ridge setback, a 36 in pathway and the eave, it holds about 14-15 panels (about 6 kW), not 18. The 9 kW total depends on the garage SW slope (and the front band), which the scheme does not spell out.",
+    "fix": "Show the panel count per roof plane: about 14 on the upper SW slope, about 10 on the garage SW slope and 0-4 on the front band SW slope. State the expected kWh per plane: about 1,320 kWh per kW at an 8:12 SW slope and about 1,290 at a 4:12 SW slope."
+   },
+   {
+    "severity": "minor",
+    "area": "aesthetics",
+    "issue": "The upper volume sits flush with the wing's rear, east and west walls. That leaves a sheer two-storey gable 27.2 ft wide toward the rear yard and the recharge basin, and a sheer two-storey wall 31.4 ft long toward the east neighbour. The design research recommends setting the upper walls back or keeping a skirt of the old roof. The street side alone gets the 16.5 ft band.",
+    "fix": "At low cost, keep the walls on the bearing lines and break up the massing: add a 1.5-2 ft eave and rake overhang, a band or skirt roof at the floor line on the rear and east faces, and a contrasting cladding course on the upper storey. Consider a hip in place of the rear gable; the egress windows still fit in the 8.5 ft-high rear wall."
+   },
+   {
+    "severity": "minor",
+    "area": "code",
+    "issue": "The heat pump water heater sits in an interior laundry of about 73 sq ft (about 580 cu ft). Manufacturers typically require 700-1,000 cu ft of air, or ducting. On the energy side, a scissor-truss ceiling at 3:12 has little depth at the heel for R-49.",
+    "fix": "Give the laundry door a louvre or undercut opening onto the 127 sq ft mudroom, or duct the HPWH intake and exhaust. Specify raised-heel scissor trusses (at least 14 in at the heel) or spray foam at the deck, so R-49 holds at the eaves."
+   },
+   {
+    "severity": "minor",
+    "area": "wishlist",
+    "issue": "Item 8 (kitchen light) is marked 'yes' but relies on the clerestory, which cannot be built at this height. The sink window now opens under the porch roof. The upper-floor living area of 854 sq ft includes the 42 sq ft stair void.",
+    "fix": "Mark item 8 'yes' only after the skylights are upsized or the asymmetric roof is adopted. Report upper living area as about 812 sq ft plus 42 sq ft of stair."
+   }
+  ],
+  "strengths": [
+   "The geometry is correct as given: no overlaps, no gaps, every upper-floor room sits on the footprint, and every opening is between rooms that share an edge. The footprint, coverage and living-area numbers reproduce exactly.",
+   "No coverage is added, and the second storey avoids the nonconforming 17.4 ft west side yard. Only the rear-yard question remains, and the scheme states it plainly.",
+   "Keeping the 16.5 ft front band of the 4:12 roof keeps the original ranch street elevation. The ridge, at about 29 ft, is well under the 35 ft limit.",
+   "The bearing strategy is sound. Clear-span roof trusses leave the upstairs partitions non-bearing, and the floor trusses span about 13.5 ft between three bearing lines and carry the ground-floor ducts inside conditioned space.",
+   "The primary bath stacks over the shared bath. The gym is on the slab, far from the bedrooms. The mudroom, laundry and bath form a sensible utility zone off the garage.",
+   "The stair meets the code, with 15 risers of 7.6 in and 14 treads of 10 in in an 11.7 ft run inside a 12 ft rect. Its landings are in the halls and its void gives full headroom.",
+   "The scheme is honest about the 'partly' items (radiant, workshop, bulk storage). It also carries pre-construction investigations, abatement, temporary housing and rebates in the cost table.",
+   "The scheme is distinct from A (one storey), C (full add-a-level) and D (bonus room over the family room)."
+  ]
+ },
+ {
+  "id": "B",
+  "verdict": "Round 2 fixes every round-1 problem. The kitchen now has room for its island with a 48 in cook aisle and 44 in at each end. The clerestory has been replaced by 32 sq ft of skylights. The x 47.7 wall has a continuous footing, the lateral bracing plan is written up, the 42 in stair fits its 4 ft rect, and the markup is no longer counted twice. I recomputed the geometry on a 0.1 ft grid. The 22 ground-floor rects and 9 upper-floor rects have no overlaps. The right wing has no gaps. All 854 sq ft of the upper floor sits on the footprint. The footprint is 2,855 sq ft (16.15% coverage), and the ground-floor living area is 2,199 sq ft, matching the scheme. Upper rooms total 806 sq ft plus a 48 sq ft stair opening. The cost lines add up: trade lines $412k-679k, construction $819k-1,316k and all-in $1.07M-1.79M, matching the stated totals. The construction midpoint of about $1.07M is about 23% above the research benchmark of a gut renovation plus a second storey (about $0.87M). That is within the 30% threshold, and the extra scope (re-roof, re-siding, solar, raised centre block) accounts for it. The ridge is about 29.5-30 ft, under the 35 ft limit. The scheme can be built and is honest about its risks. Several room-level details still do not work as drawn. The shared bath's door does not fit its 3 ft connection to the hall. A beam post lands in the mechanical-room doorway. The gym door opens straight into the mudroom-bath shower. The laundry wall is shorter than the equipment listed for it. The only way from the west half of the house to the east half runs through the kitchen, between the island and the fridge. The rear-yard zoning determination (\u00a7 85-883B) and the footing test pits are still the deciding unknowns, and the scheme says so. None of the remaining issues is a blocker. All can be fixed by moving a wall or a door.",
+  "issues": [
+   {
+    "severity": "major",
+    "area": "geometry",
+    "issue": "The shared bath (x 64.2-74.9, y 25.1-32.6) touches the hall (x 50.2-67.2, y 32.6-36.1) only along x 64.2-67.2. That is 3.0 ft between wall centrelines, or about 2.5 ft clear between the mechanical-room/bath partition and the bedroom-3 closet wall. The 2.67 ft (32 in) door listed there needs about a 34-35 in rough opening plus jambs. It cannot be built. This bath is also the only bath for bedrooms 2 and 3 and for guests in the east half.",
+    "fix": "Move the bedroom-3 closet's west edge from x 67.2 to x 68.5 (closet 6.4 ft wide, still a usable reach-in) and extend the hall to x 68.5. That gives a 4.3 ft shared edge for a 32 in door. Alternatively, move the mechanical room's east wall to x 63.2 and the bath's west edge to x 63.2."
+   },
+   {
+    "severity": "major",
+    "area": "structure",
+    "issue": "The x 61.2 beam post at y 32.6 lands inside the mechanical-room door. That door is centred at 0.5 of the x 57.7-64.2 edge, so it spans x 59.45-62.45. The post at x 61.2 also carries the 12 ft beam span and the end of the doubled LVL rim under the upper gable wall, so it is one of the most heavily loaded points in the house.",
+    "fix": "Move the mechanical door to at=0.2 (about x 58.0-61.0) with the post at the east jamb, or set the door east of the post at x 61.5-64.0. Show the 3 x 3 ft pad footing at (61.2, 32.6) clear of the hall's drain trench."
+   },
+   {
+    "severity": "major",
+    "area": "livability",
+    "issue": "The mudroom bath is 5.5 x 8.5 ft gross but only about 4.4 x 8.0 ft clear (0.84 ft exterior wall on the west), not the 5 x 8 ft the notes give. It has doors at both short ends: the mudroom at y 20.6 and the gym pocket door at y 12.1, x 9.4-12.1. The notes put the 3 x 5 ft shower across the rear (y 12.1) end, so the gym door opens straight into the shower. A 3 ft shower along the long side would leave about 1.4 ft of aisle.",
+    "fix": "Drop the gym-to-bath door; the gym reaches the bath through the laundry and mudroom, about 15 ft. Put the shower across the y 12.1 end (4.4 x 3 ft) with the toilet and vanity along the west wall. Alternatively, move the bath/laundry partition to x 14.5 (bath 6.5 ft gross, about 5.4 ft clear) and keep both doors with the shower in the north-east corner."
+   },
+   {
+    "severity": "major",
+    "area": "livability",
+    "issue": "The kitchen is the only indoor link between the west half of the house (garage, mudroom, gym, laundry, hearth room) and the east half (family room, living room, foyer, stair, all four bedrooms). The hearth-room opening (y 9.8-17.8) and the family-room opening (y 6.9-12.9) both sit at island height. Everyone crossing the house therefore walks between the island stools (y 11.5) and the fridge/pantry run (y 17.8-19.8). That aisle is about 6.3 ft clear, about 4.3 ft once stools are pulled out. The path crosses the sink-to-fridge leg of the work triangle, and groceries from the mudroom arrive by the same route. The aisle is also wider than a working aisle needs: the fridge is about 75 in from the island.",
+    "fix": "Move the island about 1.5 ft toward the courtyard. Put the stools on the family-room end (x 43.8-47.4) or the hearth-room end, not on the courtyard side. Move the fridge and pantry tower to the west end of the courtyard run, next to the hearth-room opening, so groceries reach them without entering the work zone. Move the kitchen-family opening to y 13-19 so the through-route runs along the courtyard wall, outside the triangle. Correct the notes: the courtyard run is at y 17.8-19.8, not 18.2-20.2, because the exterior wall's inner face is at y 19.76."
+   },
+   {
+    "severity": "minor",
+    "area": "geometry",
+    "issue": "The laundry's west wall is about 8.0 ft clear (y 12.35-20.35). The notes put the washer (27 in), dryer (27 in), laundry sink (about 24 in) and the HPWH (about 24 in diameter plus clearance) along that wall, about 102 in, plus a folding counter. The 2.5 ft depth is also short for a washer and dryer with hoses and a vent, which need 30-33 in.",
+    "fix": "Stack the washer and dryer, or put them on the north (y 20.6) wall beside the louvred door. Move the HPWH to the south-west corner on its own pad. Make the west run 2.75 ft deep, which still leaves about 5.6 ft of walkway."
+   },
+   {
+    "severity": "minor",
+    "area": "geometry",
+    "issue": "The upper hall bath (x 47.7-53.7) is about 4.9 ft clear wide (59 in) because the 0.84 ft exterior wall sits on the west side. A standard 60 in tub/shower does not fit across it.",
+    "fix": "Use a 60 x 32 in shower in place of the tub, or a 54 in tub, across the y 32.6 end. Alternatively, run the tub along the 11.5 ft length and put the vanity and toilet opposite."
+   },
+   {
+    "severity": "minor",
+    "area": "structure",
+    "issue": "The upper floor bears on the 1968 wing walls, which are probably 2x4. RCNYS Table R602.3(5) lets a 2x4 bearing wall carry a floor plus a roof only at 16 in on centre or closer. At 24 in on centre it may carry only a roof and ceiling. Levitt economy framing may be at 24 in. The structure text checks footings and anchorage but not stud spacing.",
+    "fix": "Add 'measure stud size and spacing in the east and west wing walls' to the step-1 attic and wall probes. If the studs are at 24 in, add studs at 16 in during re-sheathing, about $2-4k, and carry this in the framing line."
+   },
+   {
+    "severity": "minor",
+    "area": "systems",
+    "issue": "Bedrooms 2 and 3 and the shared bath's front portion are under the kept front-band roof (y 36.1-49.1), not under the new floor trusses. Contrary to the systems text, their supply ducts cannot run 'through the floor trusses'. They would have to run in the unconditioned front-band attic.",
+    "fix": "State that bedrooms 2 and 3 are fed by short sealed, R-8 runs in the front-band attic, which is allowed for altered existing space, or by high-sidewall registers in the hall/bedroom walls taken from the trusses at y 32.6. Include them in the duct-leakage test."
+   },
+   {
+    "severity": "minor",
+    "area": "systems",
+    "issue": "The primary bath (y 16.6-30.1) overlaps the shared bath below only for y 25.1-30.1. The rest sits over the bulk-storage room and the living room. The 'stacked wet wall' claim is therefore partly true. A curbless 4 x 6 ft shower over 16 in open-web trusses also needs a recessed or dropped deck that the trusses must be designed for.",
+    "fix": "Put the WC and shower in the y 25-30 band over the shared bath, with the vanity toward the bedroom. Specify trusses with a dropped top chord or a recessed panel under the shower, and drain lines in the truss webs to a stack in the shared-bath wall."
+   },
+   {
+    "severity": "minor",
+    "area": "code",
+    "issue": "Electric radiant mats are laid directly on the uninsulated 1968 slab in the kitchen, mudroom and ground-floor baths, so much of their heat goes into the ground. The slab probably has no vapour barrier either. The scheme also puts the upstairs air handler in the attic, reached by a pull-down stair, without stating the access path required by RCNYS M1305.1.3.",
+    "fix": "Specify a thermal break under the mats (for example 1/2 in cork or an insulated underlayment) after a slab moisture test. For the attic air handler, call for a 22 x 30 in opening large enough to remove the unit, a floored passage of at least 22 in, and a light and receptacle."
+   },
+   {
+    "severity": "minor",
+    "area": "livability",
+    "issue": "The family room (262 sq ft gross) has only one exterior wall: the 13.5 ft rear wall with a 6 ft WNW slider. Its other three sides have openings to the kitchen (6 ft), the living room (8 ft) and the foyer (5 ft). It is the hub between foyer, kitchen and living room, and the room is 19.4 ft deep, so the planned seating 'against the rear and east walls' runs into the slider and the 8 ft opening.",
+    "fix": "Narrow the living opening to 6 ft at the rear end (y 2-8) so the east wall can take a sofa. Add a 2 x 4 ft skylight or a light tube at the front of the room (y 15-20) through the upper hall/closet zone, or a transom over the foyer opening."
+   },
+   {
+    "severity": "minor",
+    "area": "distinctness",
+    "issue": "The ground floor of B is now almost the same as scheme A: a vaulted, skylit kitchen in the centre block, dining at the hearth, a mudroom, gym and laundry in the left wing, and a finished garage. It also overlaps C, which also puts a second storey over the rear of the right wing. B's distinct feature is only its upstairs suite plus the kept front band.",
+    "fix": "Keep B's identity as the 'least-change two-storey' option. Consider dropping the centre-block raise from B's base scope, so B differs from A by putting its investment upstairs. That is already listed as a cost-down option of about $50-60k. Alternatively, state in the summary how B differs from C: about 806 sq ft of upper rooms, the centre block kept at one storey, and no stair hall in the courtyard."
+   },
+   {
+    "severity": "minor",
+    "area": "wishlist",
+    "issue": "Some descriptive claims are larger than the drawing. The mudroom's '19 ft locker wall' loses about 3 ft to the garage door at x 20.9-23.9, so it is about 12-15 ft. The gym is 13.5 x 9.8 ft clear (about 132 sq ft), not 14.6 x 10.9. The primary bedroom is about 14.1 x 14.3 ft clear (about 202 sq ft); 234 sq ft is gross.",
+    "fix": "Give clear dimensions in the room notes and wish list: about 13-15 ft of lockers, a gym of about 13.5 x 9.8 ft, and a primary bedroom of about 14 x 14.3 ft clear (still about 10% larger than the existing 183 sq ft clear)."
+   },
+   {
+    "severity": "minor",
+    "area": "geometry",
+    "issue": "Small viewer-data mismatches:\n- The foyer-to-hall cased opening is 3.5 ft wide on a 3.5 ft gross shared edge (about 3.0 ft clear).\n- The porch lists a single 8 ft open side, but its whole 20.5 ft front (y 28.4) is open.\n- The garage roof rect (y 19.7-49.1, x 0-27.2) overlaps the centre roof rect over x 22.6-27.2, y 19.7-20.6.",
+    "fix": "Set the foyer-to-hall opening to 3.0 ft. List the porch front as an opening of about 19 ft (or several cased openings between posts). Start the garage roof at y 20.6 for x > 22.6, or end the centre roof at x 27.2 in that strip."
+   }
+  ],
+  "strengths": [
+   "The geometry checks out on a 0.1 ft grid. Neither floor has overlaps, the right wing has no gaps, and the whole upper floor is supported. The footprint is 2,855 sq ft (16.15%), the ground-floor living area 2,199 sq ft and the upper floor 806 + 48 sq ft, all matching the stated figures.",
+   "All round-1 fixes are in place. The kitchen is drawn to NKBA clearances: the rear run of 153 in fits the 12.8 ft clear wall exactly, the cook aisle is 48 in and each island end has 44 in. The skylights are 32 sq ft, about 14% of the clear floor. The x 47.7 wall has a continuous footing, the braced-wall and anchorage plan is written up, the stair is 42 in clear, the bedroom-2 closet is 24 in deep, the HPWH gets a louvred door, and the fireplace gets combustion air and CO alarms.",
+   "No ground footprint is added, the 17.4 ft west side yard gets no added height, and the risks of \u00a7 85-883B ('conformed when built') and of the rear-corner survey are stated with a fallback (set the upper rear wall in). The ridge is about 29.5-30 ft against the 35 ft limit, and the house stays under the sprinkler trigger.",
+   "The cost is now realistic. Markup is applied only to trade lines, soft costs are calculated before contingency, and a most-likely figure with itemised cost-down deltas is reported. Temporary housing (9-12 months, with a staged option) and pre-construction investigations are carried.",
+   "The bearing strategy is sound. Clear-span 8:12 roof trusses leave the upstairs partitions non-bearing. Open-web floor trusses span about 13.5 ft between three bearing lines and carry the ground-floor ducts inside conditioned space. The kept 16.5 ft front band preserves the street elevation.",
+   "The stair is code-compliant: 15 risers of about 7.6 in and 14 treads of 10 in, an 11.7 ft run in a 12 ft rect, a 36 in landing in the hall at the bottom and the upper hall at the top. The void gives full headroom and a high gable window lights it.",
+   "Solar is now stated per roof plane (about 14 panels at 6.0 kW on the upper SW slope and about 10 at 4.3 kW on the garage SW slope, about 13,000 kWh/yr). Panel layouts fit the R329.6 ridge setbacks and pathways on both planes, and no panel sits below an egress window."
+  ]
+ }
+]

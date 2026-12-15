@@ -1,6 +1,10 @@
 import * as THREE from './vendor/three.module.js';
 import { OrbitControls } from './vendor/OrbitControls.js';
 import { RoomEnvironment } from './vendor/RoomEnvironment.js';
+import { EffectComposer } from './vendor/postprocessing/EffectComposer.js';
+import { RenderPass } from './vendor/postprocessing/RenderPass.js';
+import { GTAOPass } from './vendor/postprocessing/GTAOPass.js';
+import { OutputPass } from './vendor/postprocessing/OutputPass.js';
 import { MaterialLib, PALETTES } from './materials.js';
 import { buildHouse, buildSite, roomAt, floorAt } from './builder.js';
 import { WalkControls } from './walk.js';
@@ -22,22 +26,32 @@ const canvas = $('gl');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.VSMShadowMap;
-renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.9;
 const scene = new THREE.Scene();
 // image-based lighting from a neutral room environment: gives materials reflections and soft fill
 scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
-scene.environmentIntensity = 0.35;
+scene.environmentIntensity = 0.3;
 scene.background = new THREE.Color('#bcd4ea');
 scene.fog = new THREE.Fog('#bcd4ea', 250, 600);
 const camera = new THREE.PerspectiveCamera(58, 1, 0.1, 1000);
 
-const hemi = new THREE.HemisphereLight('#eef3f8', '#9a948c', 0.8); scene.add(hemi);
-const sun = new THREE.DirectionalLight('#fff4e0', 2.2);
+const hemi = new THREE.HemisphereLight('#dfe8f2', '#6f6a63', 0.45); scene.add(hemi);
+const sun = new THREE.DirectionalLight('#fff4e0', 2.0);
 sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096);
 const sc = sun.shadow.camera; sc.left = -90; sc.right = 90; sc.top = 90; sc.bottom = -90; sc.near = 1; sc.far = 400; sun.shadow.bias = -0.0002; sun.shadow.normalBias = 0.02; sun.shadow.radius = 3;
 scene.add(sun, sun.target);
-const fill = new THREE.AmbientLight('#fff8f0', 0.25); scene.add(fill);
+const fill = new THREE.AmbientLight('#fff8f0', 0.12); scene.add(fill);
 
+// post-processing: render, ground-truth ambient occlusion (corners and contact shadows), tone-mapped output
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const gtao = new GTAOPass(scene, camera, 1, 1);
+gtao.updateGtaoMaterial({ radius: 2.0, distanceExponent: 1.0, thickness: 1.0, scale: 1.2, samples: 12, distanceFallOff: 1.0, screenSpaceRadius: false });
+gtao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 4, radiusExponent: 1, rings: 2, samples: 12 });
+gtao.blendIntensity = 1.0;
+composer.addPass(gtao);
+composer.addPass(new OutputPass());
+let aoOn = true;
 const lib = new MaterialLib();
 const site = buildSite(schemes[0].data, cfg, lib, terrain); scene.add(site);
 
@@ -108,6 +122,7 @@ function setMode(m) {
 function resize() {
   const w = window.innerWidth, h = window.innerHeight;
   renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+  composer.setSize(w, h); gtao.setSize(w, h);
   const pc = $('plan'); pc.width = w; pc.height = h; pc.style.width = w + 'px'; pc.style.height = h + 'px';
   if (mode === 'plan') plan.draw();
 }
@@ -123,7 +138,7 @@ function updateSun() {
   sun.intensity = 2.4 * Math.min(1, up * 3); sun.visible = altitude > 0;
   hemi.intensity = 0.5 + 0.7 * Math.min(1, up * 2 + 0.1);
   const warm = Math.min(1, up * 4); sun.color.setRGB(1, 0.85 + 0.12 * warm, 0.6 + 0.35 * warm);
-  scene.background.setHSL(0.58, 0.45, 0.45 + 0.35 * Math.min(1, up * 3)); scene.fog.color.copy(scene.background);
+  scene.background.setHSL(0.58, 0.5, 0.35 + 0.3 * Math.min(1, up * 3)); scene.fog.color.copy(scene.background);
   const hh = Math.floor(hour), mm = Math.round((hour - hh) * 60);
   $('hour-v').textContent = `${hh}:${mm.toString().padStart(2, '0')}`;
   $('month-v').textContent = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][month - 1];
@@ -226,6 +241,9 @@ function applyParams() {
   if (params.get('furniture') === '0') furnitureOn = false;
   if (params.get('ceil') === '0') ceilOn = false;
   if (params.get('solid') === '0') solidWalls = false;
+  if (params.get('upper') === '0') upperOn = false;
+  if (params.get('ao') === '0') aoOn = false;
+  $('ao').onclick = () => { aoOn = !aoOn; $('ao').classList.toggle('on', aoOn); };
   if (params.get('eye')) { cfg.eye_height = +params.get('eye'); $('eye').value = cfg.eye_height; $('eye-v').textContent = ftIn(cfg.eye_height); }
   if (params.get('hour')) $('hour').value = params.get('hour');
   if (params.get('month')) $('month').value = params.get('month');
@@ -237,6 +255,7 @@ function applyParams() {
     else { camera.position.set(c[0], c[1], c[2]); orbit.target.set(l[0], l[1], l[2]); orbit.update(); }
   }
   if (params.get('room')) goToRoom(params.get('room'), +(params.get('corner') || 0));
+  if (params.get('plan_level')) { plan.level = +params.get('plan_level'); plan.draw(); }
   if (params.get('fov')) { camera.fov = +params.get('fov'); camera.updateProjectionMatrix(); }
   if (params.get('elev')) {
     // orthographic-style elevation: far camera with a narrow field of view
@@ -263,7 +282,7 @@ function animate(now) {
     else if (d.kind === 'lift') { const target = near ? 1 : 0; d.t += (target - d.t) * Math.min(1, dt * 1.5); d.mesh.position.y = d.home + d.lift * d.t; d.collider.open = d.t > 0.8; }
     else { const target = near ? 1 : 0; d.t += (target - d.t) * Math.min(1, dt * 4); d.mesh.position.x = d.home + d.slideDist * d.t; }
   }
-  if (mode !== 'plan') renderer.render(scene, camera);
+  if (mode !== 'plan') { if (aoOn) composer.render(); else renderer.render(scene, camera); }
   if (params.get('ui') !== '0') $('hud').style.display = mode === 'walk' ? 'block' : 'none';
   if (mode === 'walk') {
     const lvl = walkLevel();
@@ -276,7 +295,7 @@ function animate(now) {
   } else $('status').textContent = `${current.label} · ${mode}`;
   frames++; if (frames === 5) window.__ready = true;
 }
-function renderIfNeeded() { if (mode !== 'plan') renderer.render(scene, camera); }
+function renderIfNeeded() { if (mode !== 'plan') { if (aoOn) composer.render(); else renderer.render(scene, camera); } }
 
 document.title = cfg.title + ' — house model'; $('panel-title').textContent = cfg.title;
 resize(); setScheme(current.id); updateSun();

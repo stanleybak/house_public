@@ -1,0 +1,196 @@
+[
+ {
+  "id": "D",
+  "verdict": "REVISE. The plan is geometrically clean. I checked it in a script: 27 level-0 rects, no overlaps, no gaps inside the existing four blocks, 3,061 sf enclosed plus a 70 sf porch, and an infill of exactly 205.4 sf. Coverage is 3,275 sf (18.5%), which holds. The concept suits Brookhaven: infill held inside the U, every existing wall line kept, and a 23.5 ft ridge. The scheme has six real problems. (1) The stair and upper landing are under 36 in clear once the upper exterior wall is measured to its outside face. (2) The infill roof creates two dead-level valleys between eaves. (3) Every route from the front door to the bedrooms, office and powder room passes through the kitchen. (4) The courtyard infill turns the family room into a dim, 9 ft wide pass-through, and the house loses its living room to the office. (5) About 180 of the 254 sf upper room sits inside the required 60 ft rear yard, and that room is the main thing setting D apart from A. Spending about $130-200k of upper-floor cost, plus that zoning risk, on roughly 150 sf of clear gym space is poor value. (6) The cost estimate understates GC markup and contingency, double-counts finishes, and leaves out temporary housing and site work. Fix these and D is a strong, distinct, buildable scheme.",
+  "issues": [
+   {
+    "severity": "blocker",
+    "area": "code",
+    "issue": "Stair, landing and upper storage are too narrow at level 1. The rects are 3.5 ft gross, measured to the outside face of the new upper west exterior wall at x=22.88. Clear width there is 3.5 - 0.84 (exterior wall) - 0.25 (half the gym partition) = about 2.4 ft (29 in). From the upper floor up (9.25 ft above the lower floor), that wall intrudes into the top half of the run at shoulder height. R318.7.1 needs 36 in clear above handrail height, and the landing must be at least as wide as the stair. Level 0 gives only about 36.0 in clear between wall centrelines (3.5 - 0.25 - 0.25), with no tolerance. The storage closet works out to about 2.4 x 2.4 ft clear, which is barely a closet.",
+    "fix": "Widen stair_void, upper_landing and upper_storage to x 22.88-27.1 (4.2 ft gross), giving at least 36 in clear between the inside face of the upper exterior wall (x 23.72) and the gym partition. Move the gym's west edge to x 27.1. Better still, combine this with the enlarged upper room (see the cost/value issue) so the gym does not shrink below about 8 ft clear."
+   },
+   {
+    "severity": "major",
+    "area": "structure",
+    "issue": "The infill roof drains into dead-flat valleys. entry_infill is a 4:12 gable with its ridge on y and eaves at x=27.16 and x=47.7, both at the 8 ft plate. Those lines are exactly the existing garage east eave and the right-wing west eave, also at 8 ft. Two roofs that slope toward each other and meet eave to eave form a valley that runs horizontally (along y, 10 ft long, zero slope) on both sides. The rear end is worse. The entry ridge, about 11.4 ft at x 37.4, meets the dining_block roof's 8 ft eave at y=20.55. The ridge either has to run back over the 3:12 dining roof to about y 6.9, or end in a gable wall above an eave. This is a classic leak and ice-dam detail on Long Island.",
+    "fix": "Roof the 10 ft deep infill with a low-slope membrane roof (about 1/4 in/ft of tapered insulation). Set it just below the wing eaves, drain it forward to a gutter or scupper at y=30.55, and keep the 4:12 porch gable in front as the street marker. A second option is a single 2:12 shed falling toward the street from a cricketed headwall. Either way, show the drainage and the crickets on the roof plan and drop the 'small valleys' note."
+   },
+   {
+    "severity": "major",
+    "area": "livability",
+    "issue": "The bedroom wing, office and powder room can only be reached through the kitchen. The only connection from foyer or dining to the hall at x=63 is the kitchen-to-hall opening on the shared edge x=63, y 16.5-21. Guests going to the powder room, family going to bed and kids going to bedroom 3 all cross a roughly 14.2 ft clear kitchen diagonally, from the 8 ft dining opening (y 5-13) to the hall. The scheme admits this risk but does not solve it. Clear kitchen width is about 14.2 ft. Cabinets, two 42 in aisles and an island need about 14.5 ft, so a 42-48 in through-path cannot also be kept clear.",
+    "fix": "Add a 3.5 ft gallery at y 21-24.5 from the foyer nib (shared edge x=47.7, y 21-23) east to the hall at x=63. Shift primary_bath and primary_closet to y 24.5-32.5, which makes the bath about 9.5 x 8 gross. Win back bath area by moving the WC into the closet strip or by taking 1.5 ft from the 16.6 ft deep primary bedroom. A second option: trim the kitchen to y 1.21-17.5 (15.3 x 16.3 gross, still about 230 sf clear) and run the gallery at y 17.5-21 from the pantry/foyer to the hall."
+   },
+   {
+    "severity": "major",
+    "area": "livability",
+    "issue": "The family room and dining room become dark single-aspect rooms, and the house loses its living room. The infill removes all courtyard glazing from the centre block. The family room drops from about 262 sf clear to an L of about 170 sf clear. Its main part is 9.1 ft wide next to the stair and it has four openings (5.5 + 6 + 3 ft, plus the stair wall), so it works as a corridor from the mudroom to the dining room. Its only daylight is the rear wall, and the chimney (x 26.9-34.3) takes 7.4 of the 13.1 ft there. The new 2 ft window at x 33.9-35.9 overlaps the chimney by 0.4 ft, and the 4 ft window at x 22.9-26.9 has no jamb return at the x=22.88 corner. The old living room becomes the office, so the only sitting room is this dim pass-through. The dining room loses its courtyard light as well.",
+    "fix": "Move the family/dining partition from x 36 to about x 38.5. The upper floor joists span on y, so the x=36 gable wall stays on its rim beam and the partition below can move. That gives a family room about 12 ft clear, and the dining room at 9 x 13 clear still seats 6. Add two 2x4 skylights or a light tube in the dining_block's 3:12 roof (x 36-47.7, which keeps its attic). Put a glazed transom or a glass door in the 3 ft mudroom-family opening. Drop the 2 ft window east of the chimney, or move it to x 34.8-35.8. Label the office 'den/office' so the plan keeps a second sitting room."
+   },
+   {
+    "severity": "major",
+    "area": "zoning",
+    "issue": "The upper room is the scheme's defining move, and most of it sits in the required rear yard. With the rear line at about y=-45 and B1's 60 ft rear yard, the required yard reaches about y=+15. That puts y 1.21-15 of the upper room (about 13.1 x 13.8 = 181 of 254 sf) inside it. \u00a7 85-883B(3) only covers additions to buildings that conformed when built, and B(1) says 'no increase in floor area'. The scheme rates this 'none expected'. In practice the outcome is uncertain, and if the Town refuses, the fallback (gym into the office) turns D into a weaker copy of scheme A.",
+    "fix": "Present the upper room as contingent, with the variance ($5-15k with attorney and radius map) carried in the soft costs or contingency. Also develop a conforming alternative: put the upper room over y 15-30.55. It would bear on the old courtyard wall at y 20.55, the new infill front footing at y 30.55, and a new beam on two posts with footings at y 15. That needs no variance. Get the Building Division's written determination before schematic design, as already proposed."
+   },
+   {
+    "severity": "major",
+    "area": "cost",
+    "issue": "The upper room is poor value for its cost and risk. It is 254 sf gross, but its clear dimensions are about 8.5 x 17.7 ft (150 sf), not the 9 x 18.6 claimed, because both gable walls and the rear and front walls are exterior walls measured to the outside face. Its direct costs are $95-142k for the shell, $9-16k for the stair, $6-30k for footings, and $10-18k for the chimney extension it forces: about $120-206k, or $800-1,400 per clear sf. An 8.5 ft width is too narrow for a 7.2 ft barbell with safe side clearance. Research says the gym belongs on the slab.",
+    "fix": "Run the upper room the full centre-block width, x 22.88-47.7, on the same two bearing walls and the same 19.3 ft I-joist span, for about 480 sf gross. That gives a 12 x 17.7 ft clear gym plus a real bulk-storage room (wish-list item 12) or a bonus room. Fixed costs (stair, crane, roof tie-ins, chimney) are shared, the cost per sf drops to about $300-400, and coverage does not change. Vault the gym ceiling with raised ties under the ridge for about 11-12 ft overhead. If the room is kept small, say plainly in the summary that it is a premium of about $150k for a 150 sf room."
+   },
+   {
+    "severity": "major",
+    "area": "code",
+    "issue": "Chimney clearance from the new roof. The chimney's back face is at y=1.21 and the upper ridge at about y=10.9, which is 9.7 ft away horizontally. So R1003.9 (2 ft above any part of the building within 10 ft) puts the chimney top at about 25.5 ft above grade, an extension of 11-12 ft, not the 'about 10 ft' stated. The framed upper rear wall sits directly against the masonry, but an exterior masonry chimney needs 1 in of airspace to combustibles (R1003.18) with fireblocking. The stack above the firebox will block at least part of the gym's rear window at x 27.8-30.8.",
+    "fix": "Choose either (a) decommission and cap the fireplace, which saves $10-18k, frees the gym's rear wall for windows and removes a 25 ft stack from the rear elevation, or (b) keep it with a listed liner and a chase, show the 1 in clearance and the fireblocking, and move the gym's rear windows clear of the stack after the attic or roof survey locates the flue. Correct the extension height to about 12 ft."
+   },
+   {
+    "severity": "major",
+    "area": "livability",
+    "issue": "The mudroom is a six-way traffic knot. It is about 10.1 x 6.6 ft clear, with the stair foot (x 22.9-26.4) on the north edge, the garage door (x 22.9-25.9) directly opposite on the south edge, the bedroom-1 door on the west wall at y\u224823.8, a 3 ft opening to the family room, a 4 ft opening to the foyer, and a 6 ft locker front. The 36 in landing at the stair foot plus the 3 ft swing of the self-closing garage door uses up the 6.6 ft depth, and the bedroom-1 door swings into that same zone. No wall is left for the bench. Bedroom 1 becomes a guest room that opens off the garage entry and stair foot and shares the x=8.4 wall with a table-saw bay.",
+    "fix": "Move the garage door east to the x 27.16 wall of the lockers zone, or put it at the far end of the 4.28 ft wall with the door swinging into the garage (allowed if it is self-closing and self-latching). Move the lockers and bench to the mudroom's east wall and open the foyer link at the south end. Line the workshop/bedroom-1 wall at x=8.4 with an STC 50+ assembly (staggered studs, two layers of 5/8 in board) as well as the 1/2 in separation layer. Another option is to put bedroom 1's door off a short vestibule rather than straight off the mudroom."
+   },
+   {
+    "severity": "major",
+    "area": "cost",
+    "issue": "GC markup and contingency are under the research ranges, items are double-counted, and items are missing. (a) GC fee is $37-78k, which is 5-6% of the $740k-1.29M hard cost. Research gives 15-25% O&P on trade-priced items (about half the hard cost), or $55-160k. (b) Contingency is $78k at the low end, 10% of construction, against 15-20% recommended for a 1968 renovation. (c) Interior finishes at '2,400 sf x $20-40' include about 900 sf already priced turnkey (kitchen 303, three baths about 230, infill 205, laundry/bath 1, closet). Windows, roofing and siding for the upper room and infill are also inside their $/sf turnkey prices. Together that is about $25-45k of double counting. (d) Missing: 4-5 months of temporary housing plus moving and storage ($18-30k); front walk, courtyard hardscape and entry lighting ($8-20k); CO legalization (\u00a7 85-16/17 drawings and expediter, $2-8k); the variance contingency ($5-15k); the 10-15% labour premium for living in during phase 1; and PSEG utility-side service charges.",
+    "fix": "Re-run the estimate: GC 15-20% on trade-priced lines, contingency 15-20%, finishes area reduced to about 1,500 sf ($30-60k), the upper-room and infill exterior work removed from the whole-house window, roof and siding lines, and the missing lines added. The expected range is then about $1.03-1.8M, with a most-likely figure of about $1.25-1.4M. State that the high end reaches the $1.2-1.9M teardown/new-build range, and list the deferrable items (siding, full window replacement, solar, garage finish: about $120-200k) as a 'base scope' column."
+   },
+   {
+    "severity": "major",
+    "area": "livability",
+    "issue": "The laundry cannot hold its brief. The gross depth of 6 ft gives about 4.9 ft clear (0.84 ft rear exterior wall plus half of a 0.5 ft partition). Washer and dryer at about 2.7 ft deep leave about 26 in of aisle, and the room also has three doors (back door, family room, mechanical). The scheme also puts an 80 gal heat pump water heater there. That unit needs about 700+ cu ft of air or ducting, and the room has about 440 cu ft. Its condensate and cold exhaust air would land in a 4.9 ft room.",
+    "fix": "Move the heat pump water heater into the garage's rear-left workshop corner (the finished garage gives it a tempered space and frees laundry wall length) or duct it from the mechanical closet. Line up washer, dryer and laundry sink on the south wall (y=7.21) and keep the north wall clear for the back door, to hold about a 30 in aisle. Alternatively, stack the washer and dryer."
+   },
+   {
+    "severity": "minor",
+    "area": "structure",
+    "issue": "Point loads and lateral bracing at the upper room. The stair opening runs full length to the y=20.55 wall. Its trimmers at x=22.88 and x=26.38 deliver point loads onto a former interior partition (the old family/entry wall, y about 19.7-20.2), which probably has no footing. The x=36 gable wall stands on an LVL rim over a line that is 11.5 of 19.3 ft open below (the 5.5 ft and 6 ft cased openings), so the upper braced wall panels on that line have little support. A 14 in I-joist at 16 in o.c. spanning 19.3 ft is fine for 40 psf but lively for a gym with dropped weights.",
+    "fix": "Add pad footings under the stair trimmers at y 20.55 and specify hold-downs and braced panels on the x=22.88 and x=36 gable lines with a matching wall segment below, or an engineered alternate. Specify 16 in I-joists at 12 in o.c. (L/720) under the gym, plus a 3/4 in rubber-on-plywood floating platform in the lifting zone."
+   },
+   {
+    "severity": "minor",
+    "area": "wishlist",
+    "issue": "Some wish-list ratings are generous. 'Bigger bedrooms: yes' \u2014 bedroom 2 is removed, bedroom 1 is unchanged, and bedroom 3 grows only about 9 sf clear. 'Bulk storage: yes' \u2014 the upstairs closet is about 2.4 x 2.4 ft clear and the 144 sf shed is the only real bulk storage. 'Exercise room: yes' \u2014 8.5 ft clear wide and over a living space, against the research advice to put it on the slab. The stated clear sizes are gross. The kitchen is about 14.2 x 18.7 (266 sf) clear, not 300; the primary bath is about 8.4 x 11 (92 sf), not 9 x 11; the gym is about 8.5 x 17.7, not 9 x 18.6.",
+    "fix": "Re-rate 'bigger bedrooms' and 'bulk storage' as 'partly' (or 'yes' only if the upper room is enlarged into a storage room as proposed). Restate all clear dimensions net of the 0.84 ft exterior and 0.5 ft interior walls."
+   },
+   {
+    "severity": "minor",
+    "area": "livability",
+    "issue": "Several closets and the linen closet do not work well. The linen closet is 8.42 ft deep with a 2.5 ft door on its 2.8 ft end, a tunnel closet roughly 2.3 x 7.9 ft clear. The pantry's two doors are on adjacent walls (south and east), so the walking path cuts across both shelving walls. The primary-bedroom door has only 3.0 ft of shared hall edge (y 32.5-35.5) for a 2.67 ft door, which leaves no room for casing. The hall is about 3.0 ft clear, which meets code but not aging-in-place guidance.",
+    "fix": "Turn the linen closet to open on its long side, either from the hall bath or as a 2 ft deep hall cabinet. Put the pantry doors on opposite walls, or make it a single-door reach-in with shelving on three sides. Extend the hall to y 36 or shift the primary door onto the hall's end wall. Widen the hall to 4 ft gross (x 63-67) by narrowing the east-side rooms 0.5 ft, which gives about 42 in clear."
+   },
+   {
+    "severity": "minor",
+    "area": "aesthetics",
+    "issue": "The street view shows four roof forms of three different pitches. There are two 4:12 wing gables, a 4:12 entry gable with its peak at x 37.4, a porch gable with its peak at x 39.35 (2 ft off the entry gable's peak, because the porch is centred on x 33.5-45.2 rather than the courtyard), and a 6:12 side-gabled pop-up off to the left (x 22.9-36) behind them. Research advises matching the existing low pitch and avoiding new valleys. The SW-facing kitchen skylights (24 sf at 4:12) will bring strong afternoon heat gain.",
+    "fix": "Centre the porch and front door on the courtyard axis (x about 37.4). Use a 4:12 pitch on the upper room (the ridge drops about 1.6 ft to about 21.9 ft). If the room is enlarged to x 22.88-47.7, it is centred over the courtyard as well. Specify low-SHGC glazing (0.25 or lower) or integral blinds on the SW skylights. Check whether NY's R-30 allowance for small ceilings without attics (up to 500 sf, verify in ECCCNYS 2025) lets the kitchen vault avoid deep R-49 rafters."
+   },
+   {
+    "severity": "minor",
+    "area": "code",
+    "issue": "Mechanical and electrical details. The air handler is at the far west end (x 8-11.5), about 50 ft from the main loads (kitchen, primary suite, bedroom 3), so trunks are long and must stay inside conditioned space through the new soffit. PEX supply in the vented attics must sit under the insulation, on the warm side. The NEC 220.83 estimate of about 150 A leaves out about 4 kW of electric radiant, the 1-ton mini-split and the shop subpanel. Those push it to roughly 165-175 A, which still works on 200 A only with EV load management.",
+    "fix": "Move the air handler to the right wing, for example a 3x3 closet carved from the linen and bedroom-3 closet zone, or add a second small ducted unit there. Detail the PEX runs under the ceiling insulation. Update the load calculation and make EV energy management mandatory rather than optional."
+   },
+   {
+    "severity": "minor",
+    "area": "distinctness",
+    "issue": "Without the upper room, D overlaps heavily with A (vaulted skylit kitchen, primary suite, mudroom, gym, finished garage). What makes D distinct is the courtyard infill and front door, the kitchen moved to the right wing, and the small upper room. The last of these depends on the zoning ruling and is the weakest value item.",
+    "fix": "Lean into the distinct moves: the infill entry, the kitchen moved east, and an upper floor over the centre block enlarged to about 480 sf as a gym and storage loft. Do not let the fallback be 'gym into the office', which reproduces A. Make the fallback the conforming upper room over y 15-30.55 described in the zoning issue."
+   }
+  ],
+  "strengths": [
+   "The geometry is clean. A script check of all 27 level-0 rects found no overlaps and no gaps inside the existing blocks. The infill is exactly 20.54 x 10.0 = 205 sf, and the footprint and coverage figures (3,061 + 70 porch + 144 shed = 3,275 sf, 18.5%) reproduce.",
+   "The infill sits wholly inside the U and reuses the garage east wall and the right-wing west wall, so the only new foundation is one 20 ft front footing. That is cheap and has no setback effect. The porch at y 36.55 is about 55 ft from the street line, so front-yard averaging is unaffected.",
+   "Every existing exterior wall line and the slab are kept, so the house stays an alteration with \u00a7 85-883B protection and outside the All-Electric Act's new-building rule. The upper floor joists span the two existing exterior bearing walls, which leaves the interior partitions unloaded.",
+   "Giving the front door a real foyer and a street-visible porch gable answers the research on courtyard entries that are hard to find. The garage-mudroom-foyer-pantry-kitchen grocery path is coherent.",
+   "The kitchen vault uses the right wing's existing 4:12 roof, with a ridge beam on two posts with new footings. Skylights come to about 8% of floor area, inside the 5-15% guide.",
+   "The primary bath reuses both old bath drain locations. The scheme also honestly says no to whole-house radiant over the uninsulated slab and to a west workshop wing (25 ft available against a 20 ft side yard).",
+   "The garage separation (20-minute self-closing door, 1/2 in gypsum on the bedroom-1 and locker walls, no ducts into the garage), the egress windows and the height calculation (23.5 ft measured to the highest point) are all correct.",
+   "The risk register and sequence are candid and useful: CO legalization, the vertical-nonconformity determination, test pits, an attic truss check and slab moisture testing are all scheduled before design is fixed."
+  ]
+ },
+ {
+  "id": "D",
+  "verdict": "APPROVE WITH REVISIONS. Round 2 fixes most of the round-1 problems. I re-ran the geometry in a script: the 33 level-0 rects have no overlaps, and the only uncovered areas are outside the house (the notch west of bedroom 1 at x<7.98, y<19.7, and the open front courtyard). The enclosed area is 3,061 sf. With the 72 sf porch and the 144 sf shed, coverage is 3,277 sf (18.5%), so it holds. The infill is 205.4 sf. All level-1 rects sit over level-0 rooms. The stair is 15 x 7.57 in risers and 14 x 10 in treads, which is 11.67 ft in a 12 ft rect, with 37 in clear (4.2 ft gross less the 0.85 ft old wall and a 0.25 ft half-partition). Both landings are at least 36 in. The 42 in gallery takes all bedroom traffic out of the kitchen. The upper floor is now a usable 190 sf gym plus storage. The decommissioned chimney removes the R1003.9 problem. The cost totals reproduce exactly ($996,000 to $1,940,100), and the contingency and GC markup now match the research. Three real problems remain. (1) The upper floor's south-west bay (x 22.88-27.16, the landing over the back hall) has no exterior bearing wall at y 20.55. The wall there is the old family/entry partition, which now has a 3.5 ft opening in it. Several loads also gather at the (27.16, 20.55) corner, and the rear-wall bearing crosses the chimney. (2) The membrane infill roof cannot sit below the wing eaves if the foyer ceiling is 7 ft 8 in, so the drainage the drawings rely on does not exist. (3) The rear-yard variance is weak because the scheme itself shows a conforming alternative, and that alternative has its own roof problem. All of these can be fixed without changing what makes D distinct.",
+  "issues": [
+   {
+    "severity": "major",
+    "area": "structure",
+    "issue": "The upper floor's south-west bay has no bearing line or footing. The structure note says the floor and the scissor trusses bear on 'the old courtyard wall (y 20.55)'. That exterior wall only runs from x 27.16 to 47.7. Between x 22.88 and 27.16, existing.json shows family_room clear ending at y 19.68 and the entry passage starting at y 20.18. The wall there is a 0.5 ft interior partition, probably with no frost footing, and the scheme puts a 3.5 ft cased opening (back hall to mudroom) in its 4.28 ft length. So the I-joists, the upper landing's south wall and the truss reactions over x 22.88-27.16 have nothing to land on. Four loads also meet at the corner (27.16, 20.55): the 12 ft LVL stair header's trimmer, the upper south wall and truss line, the new header over the 7 ft opening cut in the garage east wall (x 26.4-27.2, y 20.55-27.6), and the garage rafters. The rear-wall bearing also crosses the fireplace and chimney at x 26.9-34.3. Joists cannot bear on the masonry (RCNYS R1003), so a header must span about 8 ft with posts at about x 26.6 and 34.6 that keep the 1 in airspace. None of these three conditions appears on the structure list or in the footing allowance.",
+    "fix": "Add a flush LVL header at y 20.55 from x 22.88 to 27.16 over the back-hall opening. Carry it on a post and new pad footing at (22.88, 20.55) and on a built-up post and pad at (27.16, 20.55). The second post also takes the stair trimmer and the mudroom-opening header. At the rear wall, add an LVL header over the chimney with posts on the existing rear footing, held 1 in clear of the masonry. Add both pads and the chimney header to the test-pit list. Add $5-10k to the footing allowance (about $6-13k after markups)."
+   },
+   {
+    "severity": "major",
+    "area": "structure",
+    "issue": "The infill membrane roof cannot be lower than the wing eaves that are meant to drain onto it. Infill section: 7.7 ft ceiling + 2x10 joists (0.77 ft) + deck + tapered insulation (about 0.1-0.3 ft) puts the membrane at about 8.6 ft above the floor at the front and about 8.9 ft at the back. The existing 4:12 wing roofs (8 ft plate, 2x6 rafters) reach about 8.5-8.6 ft at the outside face of the wall, and their 12-16 in overhangs already reach over the infill zone down to about 8.0-8.2 ft. So the garage east slope (about 136 sf over y 20.55-30.55), the right-wing west slope (about 136 sf) and the 3:12 dining-strip eave at the back (x 44-47.7, y 20.55) all meet the membrane at or below its surface. Shingles cannot lap over it, and the result is the dead valley that round 1 tried to remove. The pocket is also walled on three sides, with a two-storey wall at the back, so the drawings must show a leeward snow-drift surcharge (ASCE 7) and ponding. Raising the roof to R-49 makes the clash worse (see the energy issue).",
+    "fix": "Draw a section through x 27.16 and x 47.7. Either (a) cut the wing overhangs back to the wall line and form internal box gutters about 12 in wide along both sides, sloped at 1/4 in/ft to the front, with ice-and-water membrane at least 24 in up under the shingles and a cricket at the dining-strip eave; or (b) drop the infill roof below the eaves: 2x8 joists hung on ledgers, a ceiling of about 7 ft 3 in (still at least 7 ft, R313), and the insulation on the warm side so the deck sits at least 3 in below the shingle edge. Option (a) is better. Size the joists for drift load and put a 1 ft high crisp curb at the upper wall. Budget about $4-8k extra."
+   },
+   {
+    "severity": "major",
+    "area": "zoning",
+    "issue": "About 291 sf of the upper floor lies in the B1 60 ft rear yard (x 22.88-44, y 1.21-15). The fallback is weak twice over. First, a BZA area variance is judged on \u00a7 85-57B factor (b), whether the benefit can be achieved another way, and the scheme itself documents a conforming alternative (the upper floor over y 15-30.6). The Board can point to that and deny, so the $5-15k and 3-6 months buy a low-odds hearing. Second, the fallback is not drawn and has a roof problem. Its side walls would rise on the wing walls at x 27.16 and 47.7, and the wing slopes fall toward those walls, so each eave would drain into a wall. It also turns the infill into a two-storey box 55 ft from the street. The rear-yard depth itself is only scaled (about 45 ft), and the rear line is two angled segments, so the 291 sf could be larger or smaller.",
+    "fix": "Before schematic design: (1) get the survey that dimensions the rear yard at x 22.9 and x 44; (2) get the Building Division's written \u00a7 85-883B reading; (3) if a variance is needed, file the fallback instead of a weak variance. Draw the fallback now, inset to about x 29-45.7 with beams at y 20.55 and on posts at y 15, so the wing eaves stay free. Give it its own cost (+$25-40k) and its own risk entry. Mark the wish-list exercise-room rating 'yes, conditional on zoning'."
+   },
+   {
+    "severity": "minor",
+    "area": "energy",
+    "issue": "The R-49 and R-30 assumptions do not hold. (a) Scissor trusses at 4:12 top and 2:12 bottom chord with a 0.75 ft heel leave about 9 in at the plate. R-38 or R-49 blown insulation cannot reach full depth over the wall, and the R402.2.1 eave allowance needs full height there. (b) The 'R-30 for ceilings without attics' allowance (R402.2.2) is capped at 500 sf or 20% of the insulated ceiling area, whichever is less. The kitchen vault (about 296 sf) plus the infill (205 sf) is 501 sf. If the infill is treated as an addition, 20% of its own 205 sf is only 41 sf. (c) The kitchen vault keeps existing 2x6 rafters, which have room for about R-30 of closed-cell foam at most.",
+    "fix": "Specify raised-heel scissor trusses (14-16 in heel; ridge rises about 0.5 ft to about 22.7 ft, still far under 35 ft). Insulate the infill to R-49: about 7.5 in of closed-cell foam in the 2x10 bays, or polyiso above the deck, which then forces option (a) of the roof issue. For the kitchen, add R-15 to R-20 of polyiso above the deck at the re-roof or fur the rafters down 2 in. Add about $4-8k."
+   },
+   {
+    "severity": "minor",
+    "area": "livability",
+    "issue": "The primary dressing hall loses half its hanging length. Clear space is 4.8 x 8.75 ft. The two through-doors (gallery and bedroom, both 'at 0.5') are centred at x 60.35 and span x 59.0-61.7. The 24 in hanging zone on the east wall runs x 60.75-62.75, so it collides with both door openings, and the rod has to stop about 2 ft short at each end: about 4.75 ft of hanging for the only primary closet. The bath door also sits on the opposite wall. The primary bedroom can only be reached through this closet.",
+    "fix": "Move both through-doors to the west side of the hall (at about 0.3, x 58.1-60.8). Hanging then runs the full 8.75 ft on the east wall, with drawers between the bath door and the bedroom door. Or flip the hall so the hanging is on the west wall and give the bath a pocket door."
+   },
+   {
+    "severity": "minor",
+    "area": "livability",
+    "issue": "The garage rear-right corner is overloaded. In 'at 0.52' on the 4.28 ft edge at y 27.6, the 36 in rated door to the mudroom spans x 23.6-26.6 and swings into the garage. The 80 gal heat pump water heater and the 200 A panel (which needs 30 x 36 in of working space) are both put in the same rear-right corner. The right bay already loses about 3 ft of the 20.3 ft clear depth to the door swing, which leaves about 17 ft for a car. That is tight for an SUV, with the EV charger at the front of the same bay. The opening is also only about 3.2 ft clear (4.28 - 0.25 - 0.84) for a 36 in door plus jambs, about 38 in for a rough opening that needs about 38.5 in.",
+    "fix": "Put the water heater and the panel on the garage rear wall at x 12-20, between the workshop bay and the left-bay door swing, with a duct or louvre to the garage air. Use a 34 in door (32 in clear still meets R318) or shift the bedroom-1/mudroom partition 0.2 ft west. Show the car outlines in both bays."
+   },
+   {
+    "severity": "minor",
+    "area": "geometry",
+    "issue": "Several openings do not fit their walls. (a) The mudroom-to-foyer door at 0.82 of the x 33.5 edge spans y 27.25-30.25, but the clear wall ends at about y 29.9 at the new front wall. (b) The gym door at 0.5 of the landing's 4.28 ft edge spans x 23.6-26.4, which runs into the upper west wall (inside face about x 23.5-23.7). (c) In the back hall, two 3.5 ft cased openings sit on walls about 3.78 ft clear, which leaves about 1.5 in for casing, and the vestibule has four openings and no wall. (d) The dining slider (7.2 ft at 0.664) ends exactly at x 47.7, the face of the old right-wing wall, with no jamb return. (e) The pantry is 3.45 x 3.1 ft clear. With 14 in shelves on three sides the standing space is about 9 in deep, so it is a cupboard, not a pantry.",
+    "fix": "(a) Set 'at' to about 0.72. (b) Set 'at' to about 0.6 (x 24.0-26.8). (c) Narrow both openings to 3.0 ft. (d) Set 'at' to about 0.62 (x 40.0-47.2). (e) Call it a reach-in pantry with 16 in shelves on the back wall only, or add a 24 in deep floor-to-ceiling pantry cabinet run on the kitchen's east wall beside the oven tower."
+   },
+   {
+    "severity": "minor",
+    "area": "livability",
+    "issue": "The family room is now an interior room with daylight on one wall. Its only glass is 4.5 ft of window on the WNW rear wall, half of which is taken by the chimney mass. At about 4 ft tall that is roughly 18 sf, or 9.4% of 191 sf, which barely meets the 8% natural-light rule. The full-height stair wall at y 16.35 blocks the light from the two new clerestories.",
+    "fix": "Make the family-room side of the stair an open guard (a 36 in rail with balusters or glass from the 5th riser up). The clerestory light then falls through the void into the family room. Add a glazed door in the back-hall opening as already noted. State the glazing ratio on the plan."
+   },
+   {
+    "severity": "minor",
+    "area": "structure",
+    "issue": "Upper-storey lateral bracing on the east gable is not continuous. The x 44 gable sits on a rim over the open dining room for y 1.21-16.35. The only wall below on that line is the 4.2 ft stair-hall/pantry partition, which has a door bearing near it. The x 22.88 line below is a long interior partition with an unknown footing. It may be the original 1968 centre-block wall, or it may date from the 1976 conversion.",
+    "fix": "Treat x 47.7 as the braced wall line, 3.7 ft offset, within the R602.10.1.2 limit of 4 ft. Check that the x 47.7 wall still has enough bracing next to the 8 ft dining opening and the 3.5 ft foyer opening (portal frame if needed). Add a test pit at the x 22.88 wall."
+   },
+   {
+    "severity": "minor",
+    "area": "cost",
+    "issue": "The cost totals reproduce and the markups now match the research, but some value points are not stated. The most likely all-in figure of $1.25-1.45M for about 2,818 sf of living area is about $445-515 per sf. New-build research gives $325-450 per sf, which for a 2,800 sf house is about $1.08-1.74M all-in including demolition and soft costs. D keeps the slab, setbacks and shell, but it guts about 90% of the interior. Some items are missing or low: the SW-corner and chimney headers and pads (structure issue, $5-10k); the infill box gutters and R-49 roof ($8-16k); refrigerator and dishwasher, which the kitchen line does not list; a crane for the trusses ($1-3k). Finishes in the gutted right wing at $20-40 per sf are at the low end, because every wall there is new drywall.",
+    "fix": "Add a base-scope total line: without siding, full window replacement, solar and garage finish, about $1.03-1.2M most likely. Add the missing items, about $15-30k more. Put one sentence in the summary comparing the cost per sf with a new build of the same size, and give the reasons to renovate anyway: the 17.4 ft and 45 ft setbacks are kept, the All-Electric Act does not apply, the house can be phased, and the family can live in it during phase 1."
+   },
+   {
+    "severity": "minor",
+    "area": "aesthetics",
+    "issue": "From the street, the upper storey shows a full 8 ft plate wall, about 18 ft to the eave, above a flat infill roof at about 9.5 ft. That is roughly 9 ft of bare two-storey wall. Its centre (x 33.4) is 4 ft west of the porch gable and courtyard axis (x 37.4), so the porch peak and the box behind it do not line up. The research advises low, set-back massing on ranch add-a-levels.",
+    "fix": "Drop the upper plate to about 7 ft 4 in. The scissor trusses still give about 9 ft at the gym centre, and the eave and ridge both drop about 0.7 ft. Or hip the two upper ends so the box reads as a roof. Set the clerestories as one band on the porch axis, centred at about x 37.4 instead of x 30.8 and 35.6."
+   }
+  ],
+  "strengths": [
+   "The geometry is clean and reproduces. I re-ran it in a script: no overlaps among the 33 level-0 rects, no interior gaps, enclosed area 3,061 sf, infill 205.4 sf. Coverage is 3,277 sf (18.5%) with the porch and the new shed, under the 3,536 sf cap.",
+   "Every round-1 blocker and circulation fault is fixed. The stair is 37 in clear with landings of at least 36 in, and its 11.67 ft run fits the 12 ft rect. The 42 in gallery reuses the old front-door opening at x 47.7, so no one walks through the kitchen to reach the bedrooms, office or powder room. The front door sits exactly on the courtyard axis (x 37.43), with a matching porch gable.",
+   "The I-joists span the existing rear wall and courtyard wall for x 27.16-44, both of which have perimeter footings. The stair opening runs parallel to the joists, with trimmers that bear on those walls. Moving the kitchen east lets the vault use the right wing's real ridge line (x 61.3) with a beam on two posts.",
+   "Decommissioning the chimney and capping it below the upper floor removes the 12 ft extension, the liner cost and the clearance conflict, and frees the gym's rear wall.",
+   "The mudroom works. The lockers sit on a wall with no doors and about 53 in clear in front. The rated, self-closing door swings into the garage. Bedroom 1's door moves off the garage entry into a back hall.",
+   "The garage separation, egress windows (including the future-bedroom window in the office), smoke and CO alarms, and the two-storey no-sprinkler logic are correct. Both air handlers sit inside conditioned space, and EV load management is mandatory on 200 A.",
+   "The cost estimate is now internally consistent. GC markup is 15-20% on trade lines only, contingency is 15-20% on construction, and temporary housing, the live-in premium, the variance, CO legalization and site work are all included. The deferrable base scope and the overlap with new-build costs are stated plainly.",
+   "The wish-list ratings are honest: higher ceilings, radiant, workshop, bigger bedrooms and two floors are all rated 'partly', and the bedroom count drops to 3 plus a den. The design stays distinct from A, B and C through the courtyard infill entry, the kitchen moved east and the small upper floor over the centre block."
+  ]
+ }
+]

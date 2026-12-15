@@ -57,7 +57,8 @@ function fitModel(src, w, d, spec, lib, type) {
   const sx = w / sz.x, sz2 = d / sz.z, s = Math.min(sx, sz2);
   const scale = spec.stretch ? new THREE.Vector3(sx, s, sz2) : new THREE.Vector3(s, s, s);
   const c = new THREE.Vector3(); b.getCenter(c);
-  obj.position.set(-c.x * scale.x, -b.min.y * scale.y, -c.z * scale.z);
+  // centre across, bottom on the floor, and the BACK (-z, the wall side) flush with the footprint's back edge
+  obj.position.set(-c.x * scale.x, -b.min.y * scale.y, -b.min.z * scale.z - d / 2);
   wrap.scale.copy(scale);
   return wrap;
 }

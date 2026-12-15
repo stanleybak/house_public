@@ -316,17 +316,17 @@ function buildLevel(data, cfg, lib, level, ctx) {
   // island, recessed cans elsewhere; one modest point light per main room so interiors are not flat
   const lightGroup = new THREE.Group(); lightGroup.name = 'lights';
   const lamp = (x, y, z, intensity, dist) => { const l = new THREE.PointLight('#fff1dc', intensity, dist, 1.7); l.position.set(x, y, z); lightGroup.add(l); return l; };
-  const can = (x, z) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.04, 16), lib.m.lightOn); m.position.set(x, H - 0.02, z); lightGroup.add(m); lamp(x, H - 0.35, z, 2.2, 14); };
+  const can = (x, z) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.04, 16), lib.m.lightOn); m.position.set(x, H - 0.02, z); lightGroup.add(m); lamp(x, H - 0.35, z, 1.6, 14); };
   const fan = (x, z) => {
     const g = new THREE.Group(); g.position.set(x, H, z);
     const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.8, 8), lib.m.bronze); rod.position.y = -0.4; g.add(rod);
     const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.35, 0.3, 16), lib.m.bronze); hub.position.y = -0.9; g.add(hub);
     const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.3, 12, 8), lib.m.lightOn); bulb.position.y = -1.2; g.add(bulb);
-    lamp(x, H - 1.4, z, 5, 18);
+    lamp(x, H - 1.4, z, 3.5, 18);
     for (let i = 0; i < 5; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.03, 0.45), lib.m.darkWood); b.position.set(Math.cos(i * 1.2566) * 1.2, -0.9, Math.sin(i * 1.2566) * 1.2); b.rotation.y = -i * 1.2566; b.rotation.z = 0.15; g.add(b); }
     lightGroup.add(g);
   };
-  const pendant = (x, z, drop = 2.5) => { const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, drop, 6), lib.m.black); rod.position.set(x, H - drop / 2, z); lightGroup.add(rod); const sh = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.5, 0.6, 16, 1, true), new THREE.MeshStandardMaterial({ color: '#333', side: THREE.DoubleSide })); sh.position.set(x, H - drop, z); lightGroup.add(sh); const b = new THREE.Mesh(new THREE.SphereGeometry(0.15, 8, 6), lib.m.lightOn); b.position.set(x, H - drop - 0.1, z); lightGroup.add(b); lamp(x, H - drop - 0.3, z, 2.5, 12); };
+  const pendant = (x, z, drop = 2.5) => { const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, drop, 6), lib.m.black); rod.position.set(x, H - drop / 2, z); lightGroup.add(rod); const sh = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.5, 0.6, 16, 1, true), new THREE.MeshStandardMaterial({ color: '#333', side: THREE.DoubleSide })); sh.position.set(x, H - drop, z); lightGroup.add(sh); const b = new THREE.Mesh(new THREE.SphereGeometry(0.15, 8, 6), lib.m.lightOn); b.position.set(x, H - drop - 0.1, z); lightGroup.add(b); lamp(x, H - drop - 0.3, z, 1.8, 12); };
   const point = () => {}; // room-centre lights replaced by per-fixture lamps
   for (const room of data.rooms) {
     if (/closet/.test(room.name) || /closet|stair_void|porch/.test(room.type || '')) continue;

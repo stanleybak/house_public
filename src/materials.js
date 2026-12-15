@@ -24,7 +24,7 @@ function noise(g, size, alpha) {
 }
 
 export const textures = {
-  brick: () => canvasTexture(256, (g, s) => {
+  brick: () => canvasTexture(512, (g, s) => {
     // tile covers 4 ft x 4 ft: 6 bricks wide (8 in), 18 courses (2.67 in)
     g.fillStyle = '#b9b2a6'; g.fillRect(0, 0, s, s);
     const cols = 6, rows = 18, bw = s / cols, bh = s / rows, m = 2;
@@ -38,7 +38,7 @@ export const textures = {
     }
     noise(g, s, 0.08);
   }, 4),
-  siding: () => canvasTexture(256, (g, s) => {
+  siding: () => canvasTexture(512, (g, s) => {
     // horizontal lap siding, 6 in exposure; tile covers 4 ft
     const rows = 8, h = s / rows;
     for (let r = 0; r < rows; r++) {
@@ -48,7 +48,7 @@ export const textures = {
     }
     noise(g, s, 0.04);
   }, 4),
-  shake: () => canvasTexture(256, (g, s) => {
+  shake: () => canvasTexture(512, (g, s) => {
     g.fillStyle = '#8a8f93'; g.fillRect(0, 0, s, s);
     const rows = 6, h = s / rows;
     for (let r = 0; r < rows; r++) {
@@ -63,7 +63,7 @@ export const textures = {
       g.fillStyle = 'rgba(0,0,0,0.35)'; g.fillRect(0, (r + 1) * h - 3, s, 3);
     }
   }, 4),
-  shingle: () => canvasTexture(256, (g, s) => {
+  shingle: () => canvasTexture(512, (g, s) => {
     g.fillStyle = '#5c5e60'; g.fillRect(0, 0, s, s);
     const rows = 10, h = s / rows;
     for (let r = 0; r < rows; r++) {
@@ -77,7 +77,7 @@ export const textures = {
       g.fillStyle = 'rgba(0,0,0,0.4)'; g.fillRect(0, (r + 1) * h - 2, s, 2);
     }
   }, 5),
-  woodFloor: () => canvasTexture(512, (g, s) => {
+  woodFloor: () => canvasTexture(1024, (g, s) => {
     // 7 in planks, tile 6 ft
     g.fillStyle = '#9a6b42'; g.fillRect(0, 0, s, s);
     const rows = 10, h = s / rows;
@@ -92,7 +92,7 @@ export const textures = {
     }
     noise(g, s, 0.05);
   }, 6),
-  tile: () => canvasTexture(256, (g, s) => {
+  tile: () => canvasTexture(512, (g, s) => {
     g.fillStyle = '#c9c6c0'; g.fillRect(0, 0, s, s);
     const n = 4, t = s / n;
     for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
@@ -163,6 +163,10 @@ export const textures = {
     g.fillStyle = '#2d3e55'; g.fillRect(0, 0, s, s); g.fillStyle = '#e8c070'; g.beginPath(); g.arc(s * 0.6, s * 0.4, s * 0.25, 0, 7); g.fill();
     g.fillStyle = '#c9d6df'; g.fillRect(s * 0.15, s * 0.6, s * 0.7, s * 0.08);
   }, 1),
+  paint: () => canvasTexture(512, (g, s) => {  // very subtle roller texture so walls catch light
+    g.fillStyle = '#ffffff'; g.fillRect(0, 0, s, s); noise(g, s, 0.01);
+    g.globalAlpha = 0.01; for (let i = 0; i < 400; i++) { g.fillStyle = Math.random() > 0.5 ? '#000' : '#fff'; g.beginPath(); g.ellipse(Math.random() * s, Math.random() * s, 10 + Math.random() * 30, 3 + Math.random() * 8, Math.random() * 3, 0, 7); g.fill(); } g.globalAlpha = 1;
+  }, 3),
   granite: () => canvasTexture(256, (g, s) => {
     g.fillStyle = '#6b6a66'; g.fillRect(0, 0, s, s);
     for (let i = 0; i < 4000; i++) {
@@ -181,34 +185,35 @@ export class MaterialLib {
     this.build();
   }
   // Standard material wrapper that sets texture repeat per face size at mesh build time.
-  std(texKey, opts = {}) {
+  std(texKey, opts = {}, bump = 0) {
     const m = new THREE.MeshStandardMaterial({ map: texKey ? this.tex[texKey] : null, roughness: 0.9, metalness: 0.0, ...opts });
+    if (bump && texKey) { m.bumpMap = this.tex[texKey]; m.bumpScale = bump; }
     m.userData.texKey = texKey;
     return m;
   }
   build() {
     const P = PALETTES[this.palette];
     this.m = {
-      brick: this.std('brick'),
-      siding: this.std('siding'),
-      shake: this.std('shake'),
-      shingle: this.std('shingle'),
-      paint: new THREE.MeshStandardMaterial({ color: P.wall, roughness: 0.95 }),
-      bathPaint: new THREE.MeshStandardMaterial({ color: P.bathWall, roughness: 0.95 }),
+      brick: this.std('brick', {}, 0.035),
+      siding: this.std('siding', {}, 0.03),
+      shake: this.std('shake', {}, 0.03),
+      shingle: this.std('shingle', {}, 0.03),
+      paint: new THREE.MeshStandardMaterial({ color: P.wall, roughness: 0.92, map: this.tex.paint, bumpMap: this.tex.paint, bumpScale: 0.002 }),
+      bathPaint: new THREE.MeshStandardMaterial({ color: P.bathWall, roughness: 0.92, map: this.tex.paint, bumpMap: this.tex.paint, bumpScale: 0.002 }),
       garageWall: new THREE.MeshStandardMaterial({ color: '#d8d6d0', roughness: 0.95 }),
       ceiling: new THREE.MeshStandardMaterial({ color: '#f4f3ef', roughness: 1.0, side: THREE.DoubleSide }),
       trim: new THREE.MeshStandardMaterial({ color: '#f7f7f5', roughness: 0.6 }),
       door: new THREE.MeshStandardMaterial({ color: '#f7f7f5', roughness: 0.6 }),
-      glass: new THREE.MeshPhysicalMaterial({ color: '#cfe3f0', transparent: true, opacity: 0.35, roughness: 0.05, metalness: 0.1, side: THREE.DoubleSide }),
-      wood: this.std('woodFloor', { roughness: 0.6 }),
-      tile: this.std('tile', { roughness: 0.4 }),
+      glass: new THREE.MeshPhysicalMaterial({ color: '#b9cfdd', transparent: true, opacity: 0.45, roughness: 0.05, metalness: 0.2, side: THREE.DoubleSide }),
+      wood: this.std('woodFloor', { roughness: 0.55 }, 0.012),
+      tile: this.std('tile', { roughness: 0.35 }, 0.01),
       concrete: this.std('concrete'),
       asphalt: this.std('asphalt'),
       grass: this.std('grass'),
       paver: this.std('paver'),
       garageDoor: this.std('garageDoor', { roughness: 0.5 }),
       granite: this.std('granite', { roughness: 0.3 }),
-      paintedBrick: this.std('paintedBrick', { roughness: 0.9 }),
+      paintedBrick: this.std('paintedBrick', { roughness: 0.9 }, 0.03),
       art_a: this.std('art_a', { roughness: 0.8 }), art_b: this.std('art_b', { roughness: 0.8 }), art_c: this.std('art_c', { roughness: 0.8 }),
       lightOn: new THREE.MeshStandardMaterial({ color: '#fff6e0', emissive: '#fff2d0', emissiveIntensity: 1.2, roughness: 0.5 }),
       woodStep: new THREE.MeshStandardMaterial({ color: '#6a4a2e', roughness: 0.6 }),

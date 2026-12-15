@@ -1,0 +1,225 @@
+[
+ {
+  "id": "A",
+  "verdict": "Scheme A is a credible, zoning-safe baseline and should stay in the set, but it needs revision before round 2. I recomputed the plan: the rectangles do not overlap; the footprint union is 2,852 sq ft (16.1%), and 3,092 sq ft (17.5%) with the porch and shed; the ridge heights are 14-16 ft. The zoning claims hold. The weak points are elsewhere. (1) The new 6:12 centre roof cannot have gable ends at x=22.88 and x=47.7, because both wing eaves land on those lines and its ridge sits above both wing ridges. (2) Three doors off the gallery do not physically fit their 3.0-3.5 ft frontages. (3) The only ground-floor bath on the public side can be reached only through the gym/4th bedroom. (4) The main route through the house runs between the kitchen island and the sink run. (5) The new garage roof buys about half the storage claimed and makes the garage the tallest thing on the street. (6) Several code and cost items triggered by the new roof are missing: the chimney 2-10 rule and cricket, unvented-roof condensation control, and vault duct routing. The cost total adds up and is roughly right for what is effectively a whole-house gut (most likely about $0.9-1.05M). That weakens A's role as the low-cost scheme, so it should show a value-engineered version.",
+  "issues": [
+   {
+    "severity": "major",
+    "area": "structure",
+    "issue": "The centre-roof geometry is not buildable as drawn. A 6:12 roof over the 19.34 ft deep centre block rises about 4.84 ft above the plate. The right-wing 4:12 ridge rises about 4.54 ft (27.2 ft span) and the west-wing 4:12 ridge only about 2.48 ft (14.9 ft span). Both wing ridges run along y, so their eaves lie exactly on x=22.88 and x=47.7. The JSON puts sided gable ends on those same lines. Each gable wall would rise 4-5 ft straight up from a wing eave, which would trap the wing runoff against it in two dead valleys about 19 ft long. At x=47.7 the gable would also cut through the right wing's roof plane. The same eave-against-gable conflict occurs where the porch roof (ridge along x) meets the garage's east eave at x=27.16 and the centre wall at y=20.55. The new gable at x=47.7 also shades the lower right-wing SW slope intended for PV.",
+    "fix": "Redraw the roof intersections. Drop the centre pitch to about 5.5:12 so the new ridge (rise about 4.5 ft) meets the right-wing ridge at equal height. Run it through as a cross-gable with two valleys on the wing's courtyard slope (reframe about 13x19 ft of that slope). At the west end, carry the centre roof over the west wing's east slope with valleys, or hip it down onto a saddle; delete the 'gable_material: siding' ends at x=22.88 and x=47.7. Make the porch a shed roof tucked under the new rafter tails. Add about $10-18k of framing and roofing, and move the PV to the wing slope at y>20.55 (about 28 ft x 12 ft usable still holds about 6 kW)."
+   },
+   {
+    "severity": "major",
+    "area": "geometry",
+    "issue": "Doors off the gallery do not fit their frontages (rects are measured to wall centrelines, so a 3.0 ft frontage is about 30 in between wall faces):\n- Bedroom 3 meets the gallery only along x 63.5-66.5 (3.0 ft gross), yet gets a 2.83 ft (34 in) door.\n- Mechanical 2 has the same 3.0 ft frontage and gets a 2.5 ft door.\n- The primary-suite vestibule has 3.5 ft gross (about 36 in clear), yet the scheme calls for a 36 in door.\n- The 'front door with sidelight' sits in the 3.75 ft gallery end wall at x=47.7.\nNone of these can be framed with jambs.",
+    "fix": "Move the hall-bath west wall from x=66.5 to x=67.5 for its full height (y 15.4-24.3). The gallery then runs to x=67.5, giving Bedroom 3 a 4.0 ft frontage for a 34 in door, and Mechanical 2 becomes 4.0 ft wide, which also fixes air-handler service clearance. The hall bath stays about 6.3x8.4 ft clear. Use a 34 in door or a 3 ft cased opening at the vestibule, or widen the vestibule to 4 ft by taking 0.5 ft from the primary bath. Drop the sidelight and use a transom, or a sidelight on the porch side wall."
+   },
+   {
+    "severity": "major",
+    "area": "livability",
+    "issue": "The guest bath (Bath 1, x 13.22-22.88, y 7.2-12.11) has only one door, from the Exercise Room. The kitchen, family room, mudroom and back door therefore have no toilet except by walking through the gym/4th bedroom, or through the dining room and gallery to the hall bath about 45 ft away. When the flex room is used as a guest bedroom, the public half of the house has no bath at all.",
+    "fix": "Add a 2'8\" door from the Family Room on the x=22.88 wall (the bath has 4.9 ft of shared edge there). Close the door to the Exercise Room, or keep it as a second door, which makes a jack-and-jill bath. Re-lay the fixtures so the WC is not on the axis of the family-room door. Cost is about +$1.5-3k."
+   },
+   {
+    "severity": "major",
+    "area": "livability",
+    "issue": "Kitchen circulation and layout:\n- The only route from the front door and bedrooms to the family room, mudroom and laundry is gallery, then dining, then the 8 ft dining-kitchen opening at y 11.7-19.7, then along the courtyard side of the kitchen. That puts the main spine between the island and the sink run.\n- The 'tall wall' on x=48 is cut by that 8 ft opening, which leaves only about 10 ft (y 1.5-11.7) for the fridge, two ovens and pantry. That run then butts into the 9 ft slider, which fills the rear-east corner (x 37.6-46.6).\n- The wall oven's 15 in landing and the fridge landing do not fit against the slider jamb.",
+    "fix": "Rotate the work zone. Put the sink run and dishwasher on the rear wall, moving the slider west into the family-room end. Place the island parallel to it at a 42-48 in aisle, and put the tall wall (oven, speed oven, fridge, pantry) on x=48 from y 1.2 to y 11. Then the dining opening and the spine run along the courtyard side of the island, outside the work triangle. Narrow the dining opening to 5-6 ft so the tall wall gets at least 11 ft."
+   },
+   {
+    "severity": "major",
+    "area": "livability",
+    "issue": "The 'dining room doubles as sitting room' claim does not hold up. The dining room is about 11.5x18.5 ft clear and is also the corridor from the gallery to the kitchen. A table for 6 needs about 11x13 ft, which leaves no space for seating. The house loses its only quiet living room, while the family room (about 11.6 ft clear width) is crossed by both the mudroom and laundry paths.",
+    "fix": "Put the dining table in the vaulted family-room end beside the fireplace (dining by the hearth, under the vault). Make the old dining room the living/sitting room, with a 5-6 ft opening to the kitchen and the 8 ft opening to the gallery kept, so it reads as a front parlour off the entry. Update the room names and furniture plan, and state that the house has one living room plus an open kitchen/dining room."
+   },
+   {
+    "severity": "major",
+    "area": "wishlist",
+    "issue": "The garage attic storage is overstated and costly. A 6:12 roof over a 27.16 ft span rises only about 6.8 ft above the plate. After the floor chord and deck (about 0.75 ft) and the top chord (about 0.6 ft vertical), the peak headroom is about 5.4 ft. A '10 ft wide x 5.5 ft high' room is therefore geometrically impossible. Space at 4 ft headroom or more is about 5.8 ft x 21 ft, or about 120 sq ft, not 250. The new roof also gives the street a 27 ft wide, about 16 ft high front gable that outranks the 13.5 ft right-wing ridge, making the garage the dominant element on the facade. Framing plus roofing for it costs about $30-50k.",
+    "fix": "Keep and re-roof the existing garage roof. Use storage trusses only if the attic look shows existing trusses can be sistered, plus about 4-6 overhead garage racks (about 130 sq ft). For bulk storage and the workshop, add an alternate: replace the 8x10 shed with a 12x20 ft (240 sq ft) detached shop/storage building in the rear or west yard. Keep it at least 7.5 ft from all lines and no more than 12 ft high (shed rule), or 18 ft as an accessory building. Coverage becomes 3,092 - 80 + 240 = 3,252 sq ft (18.4%), under 3,536. Cost about $45-80k; it fixes wishes 9 and 12 together. Change wish 12 to 'partly' unless the alternate is taken."
+   },
+   {
+    "severity": "major",
+    "area": "code",
+    "issue": "The chimney is not addressed under the new roof. The brick chimney is at x 26.9-34.3 on the rear wall. The new ridge (y=10.88) is about 9.7 ft from the chimney's inner face and about 4.8 ft above the plate. Under the 2-10 rule (RCNYS R1003.9) the flue must top out at least 2 ft above the ridge, so the chimney probably has to be extended about 1.5-3 ft. The chimney is 7.4 ft wide, so the new roof needs a cricket (R1003.20). The new rafters and glulam need 2 in clearance to the masonry (R1003.18). A wood fireplace in a house sealed to 5 ACH50 or better needs tight-fitting doors and outdoor combustion air (R1006 / energy code). None of this is in the code notes or the cost.",
+    "fix": "Add a chimney line item: extension, cap, cricket, flashing, plus a level-2 chimney inspection and liner if needed, about $4-10k. Add the 2-10 rule, the cricket, combustion air and the masonry clearance to the code notes. Alternatively, decommission the flue and convert to an electric or sealed insert, which allows a lower chimney and fits the all-electric plan."
+   },
+   {
+    "severity": "major",
+    "area": "code",
+    "issue": "The vault insulation assembly fails condensation control. '2x12 rafters with 2 in polyiso above the deck' is an unvented cathedral roof. In Climate Zone 4A, RCNYS R806.5 requires at least R-15 of air-impermeable insulation above the deck; 2 in polyiso is about R-12-13, which gives a condensation risk at the roof sheathing.",
+    "fix": "Specify 3 in polyiso above the deck (about R-17-19) plus R-30 mineral wool in the 2x12 cavity, unvented. Alternatively, a vented assembly with baffles and R-30. Note that the vault (about 480 sq ft) falls under the energy code's 500 sq ft 'ceiling without attic' allowance, so R-30 total meets the energy code; the R-15 above the deck is still needed for moisture. Cost about +$1.5-3k."
+   },
+   {
+    "severity": "major",
+    "area": "code",
+    "issue": "The vault's duct routing does not work. The systems text supplies the great room with 'high-sidewall supplies through the x = 22.88 wall' from the west-wing attic and through the x = 48 wall from the right-wing attic. Both lines are wing eave lines on a 4:12 roof, so there is almost no attic height there (a few inches over the plate). A high sidewall register in the vault (9-11 ft) would sit outdoors above the wing roofs.",
+    "fix": "Feed the vault from a dropped soffit of about 12 in over the tall cabinet wall on x=48, run from Mechanical 2, or from a soffit along the courtyard wall y=20.55. Alternatively, add a ducted slim-duct or ductless wall unit for the great room on the same outdoor unit (about +$3-6k). Show the soffit in section, and keep the returns low."
+   },
+   {
+    "severity": "minor",
+    "area": "code",
+    "issue": "Mechanical closet (x 7.98-12.5, y 1.21-7.2) is about 3.4 x 5.0 ft clear and holds a vertical air handler, a 65-80 gal heat pump water heater (about 25 in diameter) and the PEX manifold. With the units along the 5 ft wall, only about 1.3 ft remains in front, short of the 30x30 in working space M1305.1 requires. The heat pump water heater also needs about 700 cu ft of air, or ducting.",
+    "fix": "Enlarge it to about 5x6 ft clear by moving the Mechanical/Laundry line from x=12.5 to x=13.8 and borrowing from the Flex Closet. Or put the heat pump water heater in the finished garage beside the mudroom wall, where it gives free dehumidification, and keep the closet for the air handler and manifold. Keep the louvered door."
+   },
+   {
+    "severity": "minor",
+    "area": "livability",
+    "issue": "The kitchen's 6 ft sink window (y=20.55, x 35-48) and the family room's 7.4 ft double window both look out under the 7.8 ft deep courtyard porch roof (x 27.16-47.7). The 'more natural light in the kitchen: yes' claim rests almost entirely on the three skylights.",
+    "fix": "Cut the porch roof back over x 35-47.7 to an open pergola or a glazed roof, keeping it solid over the front-door end. This also frees about 100 sq ft of coverage. Alternatively, add a clerestory in the courtyard-side vault above the porch roof line."
+   },
+   {
+    "severity": "minor",
+    "area": "cost",
+    "issue": "The cost lines add up correctly (low $699.7k, high $1,456.6k), but:\n- (a) The 15-25% GC overhead and profit is applied to the HVAC line ($5-6k per ton is already an installed contractor price) and the framing line (based on Fixr turnkey vault costs), which double-counts about $10-30k.\n- (b) Chimney work ($4-10k) and 2-4 weeks of temporary housing and storage ($5-12k) are missing.\n- (c) The roof-intersection reframing ($10-18k) is missing.\n- (d) The high end stacks every top-of-range input. A realistic high is about $1.2-1.25M.\nAt a most-likely $0.9-1.05M, A is no longer clearly the low-cost scheme. Much of that money is a 'common systems package' (heat pumps, solar, repipe, 200 A service, EV, about $125-180k) that every scheme carries.",
+    "fix": "Take overhead and profit off the HVAC and framing lines, and add the chimney, temporary-housing and reframing lines. Split out a 'common systems package' subtotal so the four schemes compare like for like. Add a value-engineered A that keeps the garage roof, re-roofs the wings only if needed, and keeps the existing hall bath location: about -$60-110k, so a probable cost of about $0.8-0.9M."
+   },
+   {
+    "severity": "minor",
+    "area": "wishlist",
+    "issue": "Some areas are overstated:\n- Bedroom 2 is '~190 sf usable', but the main room is about 13.8x10.7 ft = 148 sf clear. The rest is a 3 ft x 7.3 ft entry tunnel (x 60-63.5, y 13-20.55) and a 5.9x2.4 ft alcove.\n- The Bedroom 3 closet is 2.2 ft gross (about 23 in clear), under the 24 in hanging depth.\n- Bedroom 3 stays at 129 sq ft, below the 130-160 sq ft target.",
+    "fix": "Report Bedroom 2 as about 150 sq ft plus entry. Make the Bedroom 3 closet 2.5 ft gross (y 37.3-39.8), taking 0.3 ft from the walk-in (still about 10.7x8.6 ft). Mark 'Bigger bedrooms' as met for the primary and Bedroom 2 only."
+   },
+   {
+    "severity": "minor",
+    "area": "code",
+    "issue": "The ducted hood over an induction island in a 12 ft vault is unspecified. A hood over 400 cfm requires interlocked makeup air (RCNYS M1503.6), which matters more once the house is air-sealed with a wood fireplace present.",
+    "fix": "Specify a hood of 400 cfm or less, or a motorized makeup-air damper interlocked with the hood, and route the hood duct through the rear (WNW) slope, clear of the skylights."
+   },
+   {
+    "severity": "minor",
+    "area": "zoning",
+    "issue": "There are two pre-application risks. First, the 'storage room' with a floor deck in room-in-attic trusses could be read as above-grade floor area under the \u00a7 85-176 GFA definition, against \u00a7 85-883B(1)'s 'no increase in floor area'. Second, calling the gym a '4th legal bedroom' makes it necessary to legalize Bedroom 1 when the assessor lists 3 bedrooms.",
+    "fix": "Label the garage space 'unfinished attic storage, pull-down access' (or drop it, per the storage fix). Label Bedroom 1 'Exercise Room' on the permit set; it keeps its egress window so it can be used as a guest room. Legalize only Bath 1 and the laundry if they are not on the CO."
+   },
+   {
+    "severity": "minor",
+    "area": "geometry",
+    "issue": "There are small data errors that the viewer will render:\n- The Workshop starts at y=19.99, but the existing garage rear wall is at y=19.68, which leaves a 0.31 x 7.98 ft gap in the footprint.\n- The Exercise Room's west window (6 ft, at=0.5) is located along the whole x=7.98 edge (y 12.11-27.16). Its centre lands at y\u224819.6, straddling the workshop wall, but only y 12.11-19.68 is exterior.\n- The Family Room's south window has the same problem: only x 27.16-35 of its edge is exterior.\n- The curbless 4x6 shower on the slab needs a recessed slab and drain, which is not called out.",
+    "fix": "Set the Workshop to y=19.68, d=7.48. Give the egress and family windows an 'at' value that falls within the exterior span (exercise: centre at about y=15.9; family: centre at about x=31). Add 'slab recess about 1.5 in for the curbless shower' to the primary-bath notes and cost basis."
+   }
+  ],
+  "strengths": [
+   "Zoning-safe by construction. I recomputed the room union at 2,852 sq ft (16.1%), or 3,092 sq ft (17.5%) with the porch and shed, against 3,536 sq ft allowed. No wall moves into the nonconforming 17.4 ft west yard or the roughly 45 ft rear yard, and ridges of about 14-16 ft are far under 35 ft. It correctly uses the B1 values (20/45/60).",
+   "The room rectangles do not overlap, every opening is between rooms that share an edge, and every sleeping room has an exterior wall with an egress casement.",
+   "The ridge-beam design is realistic. The load is about 387 plf over a 24.8 ft span, giving M \u2248 30 kip-ft and fb \u2248 1.3 ksi for a 5-1/8 x 18 glulam. Each post carries about 5 kips, which a 3x3 ft pad on sand carries easily. The perimeter footings take no new load, and the garage trusses span between the side walls rather than over the door headers.",
+   "The primary bath gets a large gain (39 to about 101 sq ft clear) on the existing wet wall, with a 4x6 curbless shower, a WC room and a double vanity, all meeting R327.",
+   "The PV orientation is right: the -x slopes face 214 deg (98% of south output). The 40 A backfeed limit is recognized and a supply-side tie is specified.",
+   "The wish-list scoring is mostly honest (ceilings, radiant, workshop and bedrooms are marked 'partly'; two floors and the living room 'no'), and the radiant-over-uninsulated-slab trade-off is well argued.",
+   "The phasing plan is practical, and the soft costs, contingency, asbestos, lead, test pits and CO legalization are all included."
+  ]
+ },
+ {
+  "id": "A",
+  "verdict": "Keep Scheme A in the set as the no-relief, single-storey baseline. Round 2 fixed most round-1 problems, but six fixable major issues remain. I rebuilt the plan from the rects (shapely). No two rooms overlap and there are no gaps. The enclosed footprint is 2,855.7 sq ft (16.15%). The two roofed porch pieces add 90.1 sq ft, so with the 80 sq ft shed the total is about 3,026 sq ft (17.1%) against 3,536 sq ft allowed. Every opening is between rooms that share an edge. The 4 ft frontages off the gallery now take real doors. Every sleeping room, including the exercise/guest room, has an exterior egress casement pair. The cost lines add up exactly ($691,200 to $1,439,500). The O&P base is right: trade-level lines come to about $180-356k against the $178-351k stated. Soft costs (12-18%) and contingency (12-15%) are applied as described. The ridge beam checks out: about 387 plf, M about 30 kip-ft, fb about 1.3 ksi, and live-load deflection about L/790 for a 5-1/8 x 18 glulam.\n\nThe six major issues:\n1. The ridge-beam post at x=22.88 falls in the new guest-bath door.\n2. Both porch roofs are modelled as gables that drain into the house wall, and as shed roofs tucked under the new 8 ft eave they leave only about 6.5 ft of headroom.\n3. The cross-gable \"reframe\" of the right wing understates the work if that roof is trussed, and its LVL ridge has nothing to bear on.\n4. The Hearth Dining room has become the circulation hub: five doorways, with a toilet door opening onto the dining table.\n5. The laundry has shrunk to 8.1 x 4.9 ft clear with four openings.\n6. The zoning claim of \"no variance\" rests on the rear-left extension (Bedroom 1, Bath 1 and laundry, which the owner says was added later) having a CO. That wing is the part that sits at the nonconforming 17.4 ft side yard.\n\nThe roughly $1.0M most-likely cost (about $350 per sq ft of existing house) buys no new area and gives up the family room and the 4th legal bedroom. Present it honestly as a quality-not-quantity baseline, and show A-lite prominently.",
+  "issues": [
+   {
+    "severity": "major",
+    "area": "zoning",
+    "issue": "The 'Variances needed: none expected' claim depends on the CO. assumptions.md records that the owner confirmed the 4th bedroom and 3rd bath came from a later extension. That is the rear-left wing (Bedroom 1, Bath 1, laundry, x 7.98-22.88), which is the 17.4 ft nonconforming west side yard (B1 requires 20 ft). \u00a7 85-883B protects only a building with a CO, a certificate of existing use or an equivalent, and only additions that conformed when built. If the extension was never permitted, legalizing it may need a BZA side-yard area variance of about 2.6 ft, not just a \u00a7 85-17 letter of correction. Scheme A puts the mudroom, gym, guest-bath door, laundry sink and enlarged mechanical closet into exactly that wing. Relabelling Bedroom 1 as 'Exercise Room' does not legalize the habitable floor area itself.",
+    "fix": "Restate the zoning section: 'No variance if the rear-left extension is on the CO or qualifies for a \u00a7 85-16 certificate of existing use (pre-1984); otherwise a 2.6 ft side-yard variance may be needed.' Add a contingent line of $3-8k plus 3-6 months for the BZA (radius map, three surveys, notice). Put the FOIL first in phase 0, ahead of design spending. Move the west-wing work from phase 1 to after legalization."
+   },
+   {
+    "severity": "major",
+    "area": "geometry",
+    "issue": "The ridge beam runs at y = (1.21+20.55)/2 = 10.88. Its west post sits in the x=22.88 wall at about y 10.65-11.11. The new Guest Bath to Hearth Dining door is on that same wall at at=0.5 of y 7.2-12.11, so the door spans y 8.32-10.99 with jambs to about 11.1. The 5 kip post and its 3x3 ft footing land in the door opening. A 3x3 pad centred at y 10.88 also runs under the guest-bath and dining floors on both sides of the wall.",
+    "fix": "Move the guest-bath door to at=0.25 (y about 7.9-10.6 with jambs). That leaves about 0.6 ft of wall for a 3-ply 2x6 built-up post at y 10.65-11.1. Better still, shift the beam's west bearing to a post centred at y 10.88 in a 12 in pier between the door and the y=12.11 corner, and make the door a 30 in pocket door. Draw the 3x3 ft pad under the wall and note the floor-tile patch on both sides."
+   },
+   {
+    "severity": "major",
+    "area": "structure",
+    "issue": "The porch roofs do not work as drawn.\n- In the JSON, courtyard_porch and entry_canopy are gables with ridge_axis x on rects y 20.55-28.35. Half of each roof drains back into the y=20.55 wall: the dining slider and the kitchen window wall. That is a dead valley against the wall.\n- The text says each is a 2:12 shed tucked under the new vault eave. That cannot keep headroom. The vault plate is 8 ft, so the soffit is at about 8.0-8.3 ft. A 2:12 shed running 7.8 ft out drops 1.3 ft, so its top is about 6.7-7.0 ft at the outer beam, and the underside of the beam is about 6.0-6.2 ft above the house floor. That is about 6.7 ft above the porch slab, which sits about 8 in lower.\n- Headroom is under the 6'8\" door height and the 80 in egress-door clear height at the mudroom door and the 6 ft dining slider.\n- The vault's 5.5:12 slope also sheds sliding snow onto both low roofs.\n- The 1 ft vault overhang and the garage's east eave both land on the same 4.3 x 0.9 ft corner (x 22.88-27.16, y 19.68-20.55). There the vault's front slope drains against the garage's rear gable rake, which is about 1.0 ft higher.",
+    "fix": "Change both porch roofs to true shed (mono-pitch) entries in the data (ridge at y=20.55, single eave at y=28.35). Build them as 1/4:12 to 1/2:12 membrane roofs hung on a ledger just under the vault soffit, with an outer beam underside of 7'2\" or more. Alternatively, raise the vault plate locally with a 12 in kneewall over the courtyard wall. Add snow guards on the vault's front slope above both porches. Detail a cricket at x 22.88-27.16 behind the garage gable. Add about $2-4k."
+   },
+   {
+    "severity": "major",
+    "area": "structure",
+    "issue": "The cross-gable into the right wing is under-scoped.\n- The scheme reframes only about 13.6 x 19.3 ft of the wing's courtyard slope and runs a 'short LVL' to the right-wing ridge at x=61.3.\n- If the wing is trussed (likely for a 1968 tract house, and not yet checked), the trusses span the full 27.2 ft. Cutting their west top chords kills the whole truss, so the entire 27.2 x 19.3 ft rear part of the wing roof has to be rebuilt.\n- A trussed roof has no ridge member to carry the LVL. A post under it at x\u224861.3, y\u224810.88 lands 1.3 ft inside Bedroom 2.\n- In the data, the right_wing_rear rect (x 47.7-74.92) overlaps centre_cross_gable (x 47.7-61.31), so the viewer will draw two roofs in the same place.",
+    "fix": "Over the 8 ft Living Room ceiling, build the cross-gable as a California (overframed) valley on the existing wing sheathing, using valley sleepers and a ridge on blocking. The trusses stay intact and it costs about $6-10k less than reframing. If the attic look shows trusses and the overframe is not wanted, budget a girder truss at x\u224861 bearing on the exterior walls (+$8-15k) and keep posts out of Bedroom 2. In the data, trim right_wing_rear to x 61.31-74.92, or mark the cross-gable as an overframe. If overframed, the zone-2 vault supplies cannot use the 'attic under the cross-gable'. Route them in a 12 in soffit over the tall wall at x=48 instead."
+   },
+   {
+    "severity": "major",
+    "area": "livability",
+    "issue": "The Hearth Dining room (about 11.6 x 18.3 ft clear) is now the hub for the whole west half of the house:\n- the mudroom opening (y=20.55, about x 23.5-26.5);\n- the 6 ft porch slider;\n- the laundry door (x=22.88, y about 4.2);\n- the guest-bath door (x=22.88, y about 9.7), with a toilet opening onto the table;\n- two 8 ft openings to the kitchen;\n- the fireplace, with its required hearth extension of 16-20 in (R1001.9).\nThe only walls left free of an opening or the fireplace are the short pier and the rear window wall. Every trip between the garage, kitchen and laundry crosses the table zone. The room also has the least daylight in the great room: it has a 3 ft rear window, its slider is under the kept porch roof, and all three skylights are over the kitchen.",
+    "fix": "Put the guest-bath door at the rear end of the x=22.88 wall (at about 0.25, which also clears the post) as a pocket door, with the WC on the y=7.2 wall out of the line of sight. Place the table toward the kitchen (x 26-33, y 8-16) and keep a 42 in path along the y=20.55 wall from the mudroom to the kitchen. Add a fourth 2x4 skylight on the ESE slope at x 28-32 (about +$3-4k). Show a furnished plan that proves 36 in around the table chairs and the hearth."
+   },
+   {
+    "severity": "major",
+    "area": "livability",
+    "issue": "Enlarging the Mechanical closet shrank the laundry from 13.5 x 4.9 ft to 8.1 x 4.9 ft clear (8.58 x 5.99 ft gross, at x 14.3-22.88).\n- Four openings: the back door on the rear wall at x\u224817.7, a window over the sink at x\u224821.2, the louvered mechanical door on the west wall and the dining door on the east wall.\n- That leaves only the y=7.2 wall for the machines.\n- Front-loaders are 31-34 in deep with the door. In 58.8 in of clear depth that leaves 25-28 in in front, against the 36 in usually recommended.\n- The laundry sink is drawn under the rear window, opposite the machines, which leaves about 0.3-0.5 ft between the sink and the dryer. Sink and machines must therefore share one 8.1 ft wall.\n- The room is also the back-door passage to the dining room.\nThe 'Laundry sink: yes' rating is fragile.",
+    "fix": "Move the heat pump water heater to the finished garage against the mudroom wall. It is about $0.5-1k cheaper (no duct kit, and it dehumidifies the garage). Cut Mechanical back to about 3.8 x 4.9 ft clear (x 7.98-12.5) for the air handler and PEX manifold, which still gives 30 in of working space in front. Laundry then becomes about 9.9 ft clear: side-by-side machines (5.3 ft) plus a 25 in sink and 2.5 ft of counter, all on the y=7.2 wall under one folding counter. Move the back door to the west end, so the traffic line stays clear of the sink. Alternatively, specify a stacked pair to free counter space."
+   },
+   {
+    "severity": "minor",
+    "area": "structure",
+    "issue": "The ridge-height match is optimistic. The vault's 4.43 ft rise is measured to the plate, but the vault roof surface sits higher than the wing's:\n- a 2x12 heel at 5.5:12 is about 8 in, against about 4-5 in for a truss or 2x6 heel;\n- 3 in polyiso plus nail-base sheathing adds about 3.5-4 in.\nThe cross-gable ridge therefore lands about 6-8 in above the right-wing ridge, not '1 in'. It would show a step or a hump on the street-visible wing ridge. The same extra height pushes the chimney extension (2 ft above roof within 10 ft) to about 3-3.5 ft, not 2-3 ft.",
+    "fix": "Use 5:12 for the vault (rise 4.03 ft plus the extra heel and insulation comes to about 4.6 ft, equal to the wing ridge). The ceiling peak drops only about 5 in. Over the Living Room, fur the cross-gable plane up 3.5 in so it is flush with the vault's polyiso deck, or step it at x=48 with a flashed transition. Budget the chimney for about 3.5 ft of new masonry."
+   },
+   {
+    "severity": "minor",
+    "area": "code",
+    "issue": "Energy and envelope at the vault:\n- The plan area is 480 sq ft, but the area along the slope is about 528 sq ft (480 / cos 24.6\u00b0).\n- The R402.2.2 'ceiling without attic' allowance is the smaller of 500 sq ft and 20% of the total insulated ceiling (about 2,260 x 0.2 \u2248 450 sq ft). The vault therefore needs R-49, and the R-17 + R-30 assembly is about R-47.\n- At x=22.88 and x=48 the unvented vault meets vented attics (the west connecting roof and the cross-gable attic). Those gable walls above 8 ft are envelope walls and need R-20+5ci (or equivalent) and a continuous air barrier. They are not addressed.",
+    "fix": "Specify 4 in polyiso above the deck (about R-23, which also keeps the R-15 condensation-control ratio) plus R-30 mineral wool, about R-53. Detail both vault end walls above the plate as insulated, air-sealed attic kneewalls with sheathing on the attic side. Add about $2-4k."
+   },
+   {
+    "severity": "minor",
+    "area": "code",
+    "issue": "The Primary Vestibule is 4.0 ft gross, about 3.5 ft (42 in) clear. A linen cabinet 15-16 in deep on its east wall leaves about 26-27 in. That is below the 36 in hallway minimum (R318.6), and the path is the route from the gallery to the bedroom and bath. The vestibule also has three openings within 9.25 ft.",
+    "fix": "Recess the linen storage into the x=63.5 wall toward Bedroom 3 (a 12 in recessed cabinet, at the cost of about 1 ft of Bedroom 3 depth over 4 ft of length). Or move linen storage into the primary bath beside the vanity and keep the vestibule at 42 in clear."
+   },
+   {
+    "severity": "minor",
+    "area": "wishlist",
+    "issue": "The claim '8 ft at the walls, about 12 ft at the beam' is overstated. With 2x12 rafters hung flush with the top of a 5-1/8 x 18 glulam, the underside of the beam is at about 8 + 4.43 - 1.5 \u2248 10.9 ft, and the rafter soffits peak at about 11.4 ft. At 5:12 (see the ridge-height issue) the peak is about 11 ft. The average vault height is about 9.5-9.7 ft.",
+    "fix": "State '8 ft at the walls rising to about 11 ft, with the beam bottom at about 10.9 ft'. For more height at little cost, use a dropped-in (exposed) glulam with the rafters bearing on top so the ridge reads higher. Or accept a 10 ft plate on the rear wall only as a shed vault, with a cost and roofline note."
+   },
+   {
+    "severity": "minor",
+    "area": "livability",
+    "issue": "Arrival and circulation in the right wing:\n- The front door opens into the gallery facing east down a 19.8 ft x 42 in corridor. The view ends at the hall-bath door, centred on the x=67.5 end wall.\n- Guests arrive straight in the bedroom corridor, 12 ft from the primary-suite door.\n- The only route from the bedroom wing to the kitchen, mudroom and garage runs diagonally across the 'quiet' Living Room, from the 8 ft gallery opening at x 48.8-56.8 to the 5.5 ft kitchen opening at y 14.3-19.8.\n- The Living Room is on the rear wall (y 1.21-20.55), so calling it a 'front' sitting room is wrong.\n- The Living Room shares about 11.8 ft of wall with Bedroom 2 with no acoustic buffer.",
+    "fix": "Shift the gallery-to-living opening west (at about 0.2, x 48.4-54.4) so the through path hugs the x=48 wall and leaves a 10 x 12 ft seating zone. Rename the room 'Living Room (rear)'. Offset the hall-bath door to the gallery's side, or end the gallery axis with a niche or window. Specify an insulated wall at STC 50 or better between the Living Room and Bedroom 2."
+   },
+   {
+    "severity": "minor",
+    "area": "structure",
+    "issue": "Snow loads from the new roof are not checked:\n- The new 4.4 ft vault step over the kept 3:12 west connecting roof creates a leeward drift on that roof along x=22.88. At ground snow 25 psf, hd \u2248 1.3-1.5 ft and the surcharge is about 20-25 psf over about 5-6 ft.\n- The 5.5:12 vault sheds sliding snow onto the low porch roofs.\n- The existing 1968 low-roof framing (likely 2x6) is unchecked for either.",
+    "fix": "Have the PE check the existing connecting-roof rafters for the drift. Sister the first 6 ft of rafters next to x=22.88 if needed (+$1.5-3k). Design the porch roofs for sliding snow, and add snow guards on the vault eaves above them."
+   },
+   {
+    "severity": "minor",
+    "area": "cost",
+    "issue": "Four cost items look low or missing:\n- The cross-gable line assumes a partial reframe. A full rebuild of the 27.2 x 19.3 ft rear-wing roof if it is trussed costs +$8-15k, or about -$6k with an overframe.\n- The asbestos allowance ($5-15k) does not cover replacing about 2,000 sq ft of flooring across the house plus removing all the old attic ducts. Mastic and duct wrap there are likely: $5-20 per sq ft affected gives $15-35k.\n- Gutters and leaders are missing. The new valleys, porches and vault eaves need about 200 lf, about $3-6k.\n- The contingency low end (12%) is below the 15-20% the research recommends for a 1968 renovation.\nNet effect: the low total rises about $25-45k. The most likely figure moves to about $1.03-1.08M.",
+    "fix": "Add a gutters line ($3-6k). Raise the asbestos high to $30k. Put the cross-gable choice (overframe or girder truss) into the framing line explicitly. Set contingency to 15-18%. Put the A-lite total at the top of the cost section, since a $1.0M stay-in-footprint scheme adds no area and gives up a bedroom and the family room. Compare it per added or improved sq ft with B."
+   },
+   {
+    "severity": "minor",
+    "area": "systems",
+    "issue": "The open vaulted great room is split between two zones: zone 1 serves Hearth Dining and the west half of the kitchen, zone 2 the east half. Two thermostats in one air volume will fight each other. Both feeds also depend on attic height at the end walls: about 1.4-2.4 ft clear in the west connecting attic, and an attic under the cross-gable that disappears if it is overframed.",
+    "fix": "Serve the whole great room from one zone (zone 1, with its trunk in the west attic), and give zone 2 the bedroom wing plus the Living Room. As the base design, carry the slim-duct or ductless great-room head (+$3-6k) rather than only as a fallback, or run a 12 in soffit over the tall wall at x=48."
+   },
+   {
+    "severity": "minor",
+    "area": "geometry",
+    "issue": "A few smaller things do not match the plan:\n- The walk-in closet (about 10.3 x 7.2 ft clear) is double-sided hanging along its 10 ft walls, but one of those walls is the street wall with the 3.8 ft window. That loses about 3.8 ft of rod (about 20% of the hanging).\n- The mudroom clear width is about 10.7 ft (11.78 gross minus the 0.84 ft exterior wall and 0.25 ft partition), not 11.3 ft.\n- The guest bath is about 9.2 x 4.4 ft clear with a door on each of two walls. It fits only a shower, a WC and a 24 in vanity on the y=7.2 wall, so 'fixtures re-laid' should say which.",
+    "fix": "Move the walk-in window to the east wall only, or make the street opening a high transom above the rod. Correct the mudroom dimension. Draw the guest-bath fixtures: a 36x48 shower at the west end, then the WC with 15 in to centreline, then the vanity near the dining door."
+   },
+   {
+    "severity": "minor",
+    "area": "distinctness",
+    "issue": "B's tagline ('a high, skylit kitchen and hearth room downstairs') suggests its ground floor repeats A's centre block. If so, A and B differ only by the upstairs suite, and the owner may read A as 'B without the second floor'.",
+    "fix": "Keep A's identity explicit as the no-new-floor-area, no-relief baseline. Ask the B author to vary the ground floor (for example, keep the existing family room and put the primary bath downstairs differently), or say plainly that B = A + upper suite and show the cost difference."
+   }
+  ],
+  "strengths": [
+   "The geometry is clean. I recomputed the rects: no overlaps, no gaps, and the enclosed footprint is 2,855.7 sq ft (16.15%). With the 90 sq ft of porches and the 80 sq ft shed the total is 3,026 sq ft (17.1%), and the claims match.",
+   "Every round-1 geometry defect is fixed. The workshop now meets the garage at y=19.68. The gallery frontages are 4 ft for 34 in doors. Mechanical 2 is 4 ft wide. The Bedroom 3 closet is 2.5 ft gross. The window 'at' values fall on the exterior spans: the exercise egress is centred at y\u224816.3.",
+   "The zoning reasoning is correct. Under B1 (20/45/60, 20% coverage) no wall moves, the height of about 14 ft is far under 35 ft, coverage drops slightly because 9 ft of porch roof becomes a pergola, and the gas removal is correctly voluntary.",
+   "The ridge beam is realistic: 5-1/8 x 18 glulam over about 25 ft, about 387 plf, fb about 1.3 ksi, live-load deflection about L/790, and about 5 kip posts on 3x3 pads. The perimeter footings take no new load, which avoids underpinning.",
+   "The kitchen now works. The through-route runs on the courtyard side of the island. The cooktop is on the rear wall with a hood of 400 cfm or less, so no makeup-air interlock is needed. The tall wall holds both ovens and has about 10 ft. Aisles are 42-48 in. Daylight comes from three sides: the rear slider, the courtyard window under the pergola, and ESE skylights at about 10% of floor area.",
+   "The primary suite is a real gain on the existing drains: a bath of about 95 sq ft clear with a 4x6 curbless shower in a slab recess, a 209 sq ft bedroom, and a 75 sq ft walk-in.",
+   "The chimney 2-10 rule, the cricket, the 2 in masonry clearance and the combustion air are now covered. The unvented roof assembly meets the R806.5 condensation ratio.",
+   "The wish-list scoring is honest (partly for ceilings, radiant, workshop, storage and bedrooms; no for two floors). The cost now separates trade-level from turnkey lines for O&P, splits out a common-systems package and offers an A-lite."
+  ]
+ }
+]
