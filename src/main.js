@@ -1,20 +1,20 @@
-import * as THREE from './vendor/three.module.js';
-import { OrbitControls } from './vendor/OrbitControls.js';
-import { RoomEnvironment } from './vendor/RoomEnvironment.js';
-import { EffectComposer } from './vendor/postprocessing/EffectComposer.js';
-import { RenderPass } from './vendor/postprocessing/RenderPass.js';
-import { GTAOPass } from './vendor/postprocessing/GTAOPass.js';
-import { OutputPass } from './vendor/postprocessing/OutputPass.js';
-import { MaterialLib, PALETTES } from './materials.js';
-import { buildHouse, buildSite, roomAt, floorAt } from './builder.js';
-import { WalkControls } from './walk.js';
-import { Plan2D, ftIn } from './plan2d.js';
-import { sunDirection } from './sun.js';
+import * as THREE from './vendor/three.module.js?v=2702e2a';
+import { OrbitControls } from './vendor/OrbitControls.js?v=2702e2a';
+import { RoomEnvironment } from './vendor/RoomEnvironment.js?v=2702e2a';
+import { EffectComposer } from './vendor/postprocessing/EffectComposer.js?v=2702e2a';
+import { RenderPass } from './vendor/postprocessing/RenderPass.js?v=2702e2a';
+import { GTAOPass } from './vendor/postprocessing/GTAOPass.js?v=2702e2a';
+import { OutputPass } from './vendor/postprocessing/OutputPass.js?v=2702e2a';
+import { MaterialLib, PALETTES } from './materials.js?v=2702e2a';
+import { buildHouse, buildSite, roomAt, floorAt } from './builder.js?v=2702e2a';
+import { WalkControls } from './walk.js?v=2702e2a';
+import { Plan2D, ftIn } from './plan2d.js?v=2702e2a';
+import { sunDirection } from './sun.js?v=2702e2a';
 
 const params = new URLSearchParams(location.search + '&' + location.hash.replace(/^#/, ''));
 const $ = id => document.getElementById(id);
 
-async function loadJSON(p) { const r = await fetch(p); if (!r.ok) throw new Error(p); return r.json(); }
+async function loadJSON(p) { const r = await fetch(p + '?v=2702e2a'); if (!r.ok) throw new Error(p); return r.json(); }
 
 const cfg = await loadJSON('data/config.json');
 const schemes = await loadJSON('data/schemes.json');

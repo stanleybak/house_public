@@ -1,5 +1,5 @@
 // Procedural materials: every texture is drawn on a canvas so the app has no image dependencies.
-import * as THREE from './vendor/three.module.js';
+import * as THREE from './vendor/three.module.js?v=2702e2a';
 
 function canvasTexture(size, draw, repeatFt) {
   const c = document.createElement('canvas');
