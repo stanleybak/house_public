@@ -30,6 +30,21 @@ export function terrainAt(terrain, cfg, x, z, data = null) {
   }
   return h - slab;
 }
+// Height (world y) of the roof surface over (x, z): the highest roof whose rect covers the point, or null.
+export function roofHeightAt(roofs, cfg, x, z) {
+  const H = cfg.ceiling_height, FFH = cfg.floor_to_floor || 9.25;
+  let best = null;
+  for (const r of roofs || []) {
+    if (x < r.x0 - 0.01 || x > r.x1 + 0.01 || z < r.y0 - 0.01 || z > r.y1 + 0.01) continue;
+    const s = (r.pitch !== undefined ? r.pitch : cfg[r.pitch_key]) / 12;
+    const plate = (r.level || 0) * FFH + (r.plate_height || H) + 0.1;
+    const across = r.ridge_axis === 'y' ? x : z, a0 = r.ridge_axis === 'y' ? r.x0 : r.y0, a1 = r.ridge_axis === 'y' ? r.x1 : r.y1;
+    const half = (a1 - a0) / 2, c = (a0 + a1) / 2;
+    const h = plate + (half - Math.abs(across - c)) * s;
+    if (best === null || h > best) best = h;
+  }
+  return best;
+}
 // Height of the walkable surface under (x, z) for feet currently at feetY: the highest floor, stair tread or ground
 // that is at most one step (1.3 ft) above the feet. Rooms of type stair_void have no floor.
 export function floorAt(data, cfg, x, z, feetY, terrain = null) {
@@ -111,7 +126,7 @@ export function buildHouse(data, cfg, lib, options = {}) {
     const lvCeil = new THREE.Group(); lvCeil.position.y = lv * FFH; ceilingGroup.add(lvCeil);
     const lvFurn = new THREE.Group(); lvFurn.position.y = lv * FFH; furnitureGroup.add(lvFurn);
     const n0 = colliders.length, d0 = doors.length;
-    const lg = buildLevel(sub, cfg, lib, lv, { roofGroup, colliders, doors, ceilingGroup: lvCeil, furnitureGroup: lvFurn, roofTop, fullData: data });
+    const lg = buildLevel(sub, cfg, lib, lv, { roofGroup, colliders, doors, ceilingGroup: lvCeil, furnitureGroup: lvFurn, roofTop, fullData: data, roofs });
     lg.position.y = lv * FFH; lg.name = 'level' + lv; group.add(lg); levelGroups[lv] = lg;
     for (let i = n0; i < colliders.length; i++) colliders[i].level = lv;
     for (let i = d0; i < doors.length; i++) doors[i].world.y += lv * FFH;
@@ -132,9 +147,34 @@ function buildLevel(data, cfg, lib, level, ctx) {
   const FFH = cfg.floor_to_floor || 9.25;
   const H = cfg.ceiling_height, slab = cfg.slab_above_grade;
   const base = level > 0 ? -(FFH - H) : -slab; // walls reach down past the floor structure (or to grade)
+  // vaulted rooms (ceiling_ft above the standard ceiling) open up to the roof underside
+  const roofs = ctx.roofs || cfg.roofs;
+  const vaultRooms = data.rooms.filter(r => (r.ceiling_ft || 0) > H + 0.3);
+  const vaultUnder = (x, z) => { const rh = roofHeightAt(roofs, cfg, x, z); return rh === null ? null : Math.max(H, rh - level * FFH - 0.78); };
+  const isVaultAt = (x, z) => vaultRooms.some(r => r.rects.some(q => pointInRect(x, z, q, 0.6)));
+  // a wall-like rect that touches a vaulted room grows a sloped extension from H up to the roof underside
+  const vaultExtend = (r, mat) => {
+    const alongX = r.w >= r.d, cx = r.x + r.w / 2, cz = r.y + r.d / 2;
+    const probes = alongX ? [[cx, r.y - 0.4], [cx, r.y + r.d + 0.4]] : [[r.x - 0.4, cz], [r.x + r.w + 0.4, cz]];
+    if (!probes.some(([px, pz]) => isVaultAt(px, pz))) return;
+    const len = alongX ? r.w : r.d, n = Math.max(2, Math.ceil(len / 1.0));
+    const sh = new THREE.Shape(); sh.moveTo(0, H - 0.02);
+    let any = false;
+    for (let i = 0; i <= n; i++) {
+      const t = i / n, px = alongX ? r.x + t * r.w : cx, pz = alongX ? cz : r.y + t * r.d;
+      const top = vaultUnder(px, pz); const yv = top === null ? H : top + 0.05; if (yv > H + 0.05) any = true;
+      sh.lineTo(t * len, yv);
+    }
+    sh.lineTo(len, H - 0.02); sh.closePath();
+    if (!any) return;
+    const g = new THREE.ExtrudeGeometry(sh, { depth: alongX ? r.d : r.w, bevelEnabled: false });
+    const m = new THREE.Mesh(g, mat);
+    if (alongX) { m.position.set(r.x, 0, r.y); } else { m.rotation.y = -Math.PI / 2; m.position.set(r.x + r.w, 0, r.y); }
+    m.castShadow = true; m.receiveShadow = true; group.add(m);
+  };
 
   // ---- walls
-  for (const w of data.walls) wallBox(data, cfg, lib, w, base, H, group, colliders);
+  for (const w of data.walls) { wallBox(data, cfg, lib, w, base, H, group, colliders); vaultExtend(w, lib.m.paint); }
 
   // ---- openings
   for (const o of data.openings) {
@@ -152,7 +192,7 @@ function buildLevel(data, cfg, lib, level, ctx) {
       default: head = cfg.interior_door_height;
     }
     // header
-    wallBox(data, cfg, lib, o, head, H, group, null);
+    wallBox(data, cfg, lib, o, head, H, group, null); vaultExtend(o, lib.m.paint);
     // sill wall (windows) or foundation stub (exterior doors)
     if (sill !== null) wallBox(data, cfg, lib, o, base, sill, group, colliders);
     else if (exterior) wallBox(data, cfg, lib, o, base, 0, group, null);
@@ -276,10 +316,20 @@ function buildLevel(data, cfg, lib, level, ctx) {
         floor.receiveShadow = true; floor.userData.room = room.name; group.add(floor);
       }
       if (!room.no_ceiling && room.type !== 'stair') {
-        const ch = room.ceiling_ft || H;
-        const ceil = new THREE.Mesh(new THREE.PlaneGeometry(q.w, q.d), lib.m.ceiling);
-        ceil.rotation.x = Math.PI / 2; ceil.position.set(q.x + q.w / 2, ch, q.y + q.d / 2);
-        ceil.receiveShadow = true; ceilingGroup.add(ceil);
+        if ((room.ceiling_ft || 0) > H + 0.3) {
+          // vaulted: a surface that follows the roof underside over the room
+          const nx = Math.max(2, Math.ceil(q.w / 0.75)), nz = Math.max(2, Math.ceil(q.d / 0.75));
+          const geo = new THREE.PlaneGeometry(q.w, q.d, nx, nz), pos = geo.attributes.position;
+          for (let k = 0; k < pos.count; k++) { const x = pos.getX(k) + q.x + q.w / 2, z = pos.getY(k) + q.y + q.d / 2; const top = vaultUnder(x, z); pos.setZ(k, -((top === null ? H : top))); }
+          geo.computeVertexNormals();
+          const ceil = new THREE.Mesh(geo, lib.m.ceiling); ceil.rotation.x = Math.PI / 2; ceil.position.set(q.x + q.w / 2, 0, q.y + q.d / 2);
+          ceil.receiveShadow = true; ceilingGroup.add(ceil);
+        } else {
+          const ch = room.ceiling_ft || H;
+          const ceil = new THREE.Mesh(new THREE.PlaneGeometry(q.w, q.d), lib.m.ceiling);
+          ceil.rotation.x = Math.PI / 2; ceil.position.set(q.x + q.w / 2, ch, q.y + q.d / 2);
+          ceil.receiveShadow = true; ceilingGroup.add(ceil);
+        }
       }
     }
   }
@@ -305,8 +355,10 @@ function buildLevel(data, cfg, lib, level, ctx) {
         const alongX = ew > 0, len = alongX ? ew : ed;
         const bb = new THREE.Mesh(new THREE.BoxGeometry(alongX ? len : 0.06, 0.45, alongX ? 0.06 : len), lib.m.trim);
         bb.position.set(ex + (alongX ? len / 2 : 0), 0.225, ey + (alongX ? 0 : len / 2)); bb.receiveShadow = true; trimGroup.add(bb);
-        const cr = new THREE.Mesh(new THREE.BoxGeometry(alongX ? len : 0.3, 0.3, alongX ? 0.3 : len), lib.m.trim);
-        cr.position.set(ex + (alongX ? len / 2 : 0), H - 0.15, ey + (alongX ? 0 : len / 2)); trimGroup.add(cr);
+        if ((room.ceiling_ft || 0) <= H + 0.3) {
+          const cr = new THREE.Mesh(new THREE.BoxGeometry(alongX ? len : 0.3, 0.3, alongX ? 0.3 : len), lib.m.trim);
+          cr.position.set(ex + (alongX ? len / 2 : 0), H - 0.15, ey + (alongX ? 0 : len / 2)); trimGroup.add(cr);
+        }
       }
     }
   }
@@ -316,26 +368,28 @@ function buildLevel(data, cfg, lib, level, ctx) {
   // island, recessed cans elsewhere; one modest point light per main room so interiors are not flat
   const lightGroup = new THREE.Group(); lightGroup.name = 'lights';
   const lamp = (x, y, z, intensity, dist) => { const l = new THREE.PointLight('#fff1dc', intensity, dist, 1.7); l.position.set(x, y, z); lightGroup.add(l); return l; };
-  const can = (x, z) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.04, 16), lib.m.lightOn); m.position.set(x, H - 0.02, z); lightGroup.add(m); lamp(x, H - 0.35, z, 1.6, 14); };
+  const ceilAt = (x, z) => { const v = isVaultAt(x, z) ? vaultUnder(x, z) : null; return v === null ? H : v; };
+  const can = (x, z) => { const Hc = ceilAt(x, z); const m = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.04, 16), lib.m.lightOn); m.position.set(x, Hc - 0.02, z); lightGroup.add(m); lamp(x, Hc - 0.35, z, 1.6, 14); };
   const fan = (x, z) => {
-    const g = new THREE.Group(); g.position.set(x, H, z);
+    const Hc = ceilAt(x, z);
+    const g = new THREE.Group(); g.position.set(x, Hc, z);
     const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.8, 8), lib.m.bronze); rod.position.y = -0.4; g.add(rod);
     const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.35, 0.3, 16), lib.m.bronze); hub.position.y = -0.9; g.add(hub);
     const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.3, 12, 8), lib.m.lightOn); bulb.position.y = -1.2; g.add(bulb);
-    lamp(x, H - 1.4, z, 3.5, 18);
+    lamp(x, Hc - 1.4, z, 3.5, 18);
     for (let i = 0; i < 5; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.03, 0.45), lib.m.darkWood); b.position.set(Math.cos(i * 1.2566) * 1.2, -0.9, Math.sin(i * 1.2566) * 1.2); b.rotation.y = -i * 1.2566; b.rotation.z = 0.15; g.add(b); }
     lightGroup.add(g);
   };
-  const pendant = (x, z, drop = 2.5) => { const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, drop, 6), lib.m.black); rod.position.set(x, H - drop / 2, z); lightGroup.add(rod); const sh = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.5, 0.6, 16, 1, true), new THREE.MeshStandardMaterial({ color: '#333', side: THREE.DoubleSide })); sh.position.set(x, H - drop, z); lightGroup.add(sh); const b = new THREE.Mesh(new THREE.SphereGeometry(0.15, 8, 6), lib.m.lightOn); b.position.set(x, H - drop - 0.1, z); lightGroup.add(b); lamp(x, H - drop - 0.3, z, 1.8, 12); };
+  const pendant = (x, z, drop = 2.5) => { const Hc = ceilAt(x, z); drop = drop + (Hc - H); const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, drop, 6), lib.m.black); rod.position.set(x, Hc - drop / 2, z); lightGroup.add(rod); const sh = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.5, 0.6, 16, 1, true), new THREE.MeshStandardMaterial({ color: '#333', side: THREE.DoubleSide })); sh.position.set(x, Hc - drop, z); lightGroup.add(sh); const b = new THREE.Mesh(new THREE.SphereGeometry(0.15, 8, 6), lib.m.lightOn); b.position.set(x, Hc - drop - 0.1, z); lightGroup.add(b); lamp(x, Hc - drop - 0.3, z, 1.8, 12); };
   const point = () => {}; // room-centre lights replaced by per-fixture lamps
   for (const room of data.rooms) {
     if (/closet/.test(room.name) || /closet|stair_void|porch/.test(room.type || '')) continue;
     const q = room.rects.reduce((a, b) => a.w * a.d >= b.w * b.d ? a : b);
     const cx = q.x + q.w / 2, cz = q.y + q.d / 2;
-    if (/bedroom|family/.test(room.name)) { fan(cx, cz); point(cx, cz, 8, 20); }
-    else if (room.name === 'dining_area') { const tbl = (data.furniture || []).find(f => f.room === 'dining_area' && f.type === 'table'); const px = tbl ? tbl.x + tbl.w / 2 : cx, pz = tbl ? tbl.y + tbl.d / 2 : cz; pendant(px, pz, 2.0); can(cx, q.y + q.d - 4); point(px, pz, 8, 20); }
-    else if (room.name === 'kitchen') { const isl = data.fixtures.find(f => f.type === 'kitchen_island'); if (isl) { pendant(isl.x + isl.w / 2, isl.y + isl.d * 0.3, 2.3); pendant(isl.x + isl.w / 2, isl.y + isl.d * 0.7, 2.3); } can(q.x + 2, q.y + 3); can(q.x + q.w - 2, q.y + 3); can(q.x + 2, q.y + q.d - 3); can(q.x + q.w - 2, q.y + q.d - 3); point(cx, cz, 9, 20); }
-    else if (room.name === 'garage') { can(q.x + q.w * 0.25, cz); can(q.x + q.w * 0.75, cz); point(cx, cz, 6, 26); }
+    if (/bedroom|family/.test(room.name) || /bedroom|family|living/.test(room.type || '')) { fan(cx, cz); point(cx, cz, 8, 20); }
+    else if (room.name === 'dining_area' || room.type === 'dining') { const tbl = (data.furniture || []).find(f => f.room === room.name && f.type === 'table'); const px = tbl ? tbl.x + tbl.w / 2 : cx, pz = tbl ? tbl.y + tbl.d / 2 : cz; pendant(px, pz, 2.0); can(cx, q.y + q.d - 4); point(px, pz, 8, 20); }
+    else if (room.name === 'kitchen' || room.type === 'kitchen') { const isl = (data.fixtures || []).find(f => f.type === 'kitchen_island') || (data.furniture || []).find(f => f.room === room.name && f.type === 'island'); if (isl) { pendant(isl.x + isl.w / 2, isl.y + isl.d * 0.3, 2.3); pendant(isl.x + isl.w / 2, isl.y + isl.d * 0.7, 2.3); } can(q.x + 2, q.y + 3); can(q.x + q.w - 2, q.y + 3); can(q.x + 2, q.y + q.d - 3); can(q.x + q.w - 2, q.y + q.d - 3); point(cx, cz, 9, 20); }
+    else if (room.name === 'garage' || room.type === 'garage') { can(q.x + q.w * 0.25, cz); can(q.x + q.w * 0.75, cz); point(cx, cz, 6, 26); }
     else { const n = q.w * q.d > 120 ? 4 : q.w * q.d > 40 ? 2 : 1; for (let i = 0; i < n; i++) can(q.x + q.w * (n === 1 ? 0.5 : n === 2 ? (i + 0.5) / 2 : (i % 2 ? 0.75 : 0.25)), q.y + q.d * (n === 4 ? (i < 2 ? 0.3 : 0.7) : 0.5)); point(cx, cz, q.w * q.d > 120 ? 6 : 3, 14); }
   }
   group.add(lightGroup);
@@ -444,32 +498,52 @@ function buildFixture(f, data, cfg, lib, group, roofGroup, colliders, ctx = {}) 
 }
 
 function buildRoof(r, cfg, lib) {
-  const H = cfg.ceiling_height, s = (r.pitch !== undefined ? r.pitch : cfg[r.pitch_key]) / 12, fd = cfg.fascia_depth;
+  // A gable roof as two sloped slabs (0.7 ft thick) plus gable-end caps at the wall planes. No bottom face, so
+  // vaulted rooms see their own ceiling surface, not a lid. Overhangs: eave_overhang [low side, high side] across
+  // the ridge, end_overhang [low end, high end] along it.
+  const H = cfg.ceiling_height, FFH = cfg.floor_to_floor || 9.25, s = (r.pitch !== undefined ? r.pitch : cfg[r.pitch_key]) / 12;
   const [ovL, ovR] = r.eave_overhang || [cfg.roof_overhang, cfg.roof_overhang];
-  const plate = (r.level || 0) * (cfg.floor_to_floor || 9.25) + (r.plate_height || H) + 0.1;
-  const alongY = r.ridge_axis === 'y';
-  const a0 = alongY ? r.x0 : r.y0, a1 = alongY ? r.x1 : r.y1; // across-ridge extent
-  const b0 = alongY ? r.y0 : r.x0, b1 = alongY ? r.y1 : r.x1; // along-ridge extent
-  const half = (a1 - a0) / 2, c = (a0 + a1) / 2, ridge = plate + half * s;
-  // cross-section: roof planes pass through (±half, plate); eaves overhang by ovL / ovR with a fascia
-  const sh = new THREE.Shape();
-  sh.moveTo(c - half - ovL, plate - ovL * s); sh.lineTo(c, ridge); sh.lineTo(c + half + ovR, plate - ovR * s);
-  if (ovR > 0) { sh.lineTo(c + half + ovR, plate - ovR * s - fd); sh.lineTo(c + half, plate - ovR * s - fd); }
-  sh.lineTo(c + half, plate); sh.lineTo(c - half, plate);
-  if (ovL > 0) { sh.lineTo(c - half, plate - ovL * s - fd); sh.lineTo(c - half - ovL, plate - ovL * s - fd); }
-  sh.closePath();
   const [e0, e1] = r.end_overhang || [cfg.roof_overhang, cfg.roof_overhang];
-  const L = (b1 - b0) + e0 + e1;
-  const g = new THREE.ExtrudeGeometry(sh, { depth: L, bevelEnabled: false });
-  const uv = g.attributes.uv;
-  for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) / 5, uv.getY(i) / 5);
+  const plate = (r.level || 0) * FFH + (r.plate_height || H) + 0.1, T = 0.7;
+  const alongY = r.ridge_axis === 'y';
+  const a0 = alongY ? r.x0 : r.y0, a1 = alongY ? r.x1 : r.y1, b0 = alongY ? r.y0 : r.x0, b1 = alongY ? r.y1 : r.x1;
+  const half = (a1 - a0) / 2, c = (a0 + a1) / 2, ridge = plate + half * s, theta = Math.atan(s);
+  const L = (b1 - b0) + e0 + e1, bMid = (b0 - e0 + b1 + e1) / 2;
+  const g = new THREE.Group(); g.name = r.id;
   const capMat = r.gable_material === 'shake' ? lib.m.shake : lib.m.siding;
-  const mesh = new THREE.Mesh(g, [capMat, lib.m.shingle]);
-  if (alongY) { mesh.position.set(0, 0, b0 - e0); }
-  else { mesh.rotation.y = -Math.PI / 2; mesh.position.set(b1 + e1, 0, 0); }
-  mesh.castShadow = true; mesh.receiveShadow = true;
-  mesh.name = r.id;
-  return mesh;
+  const slab = (ov, sign) => {
+    // sign -1: low-coordinate slope, +1: high-coordinate slope
+    const eaveA = c + sign * (half + ov), eaveY = plate - ov * s;
+    const len = Math.hypot(half + ov, (half + ov) * s);
+    const midA = (eaveA + c) / 2, midY = (eaveY + ridge) / 2;
+    const geo = alongY ? worldBox(len, T, L, 5) : worldBox(L, T, len, 5);
+    const mats = [lib.m.shingle, lib.m.shingle, lib.m.shingle, lib.m.trim, lib.m.shingle, lib.m.shingle]; // +y top shingle, -y soffit white
+    mats[alongY ? (sign < 0 ? 1 : 0) : (sign < 0 ? 5 : 4)] = lib.m.trim; // fascia face at the eave
+    const m = new THREE.Mesh(geo, mats);
+    // normal of the slope surface points up and away from the ridge
+    const nA = -sign * Math.sin(theta), nY = Math.cos(theta);
+    // Rz(phi) turns +y into (-sin phi, cos phi, 0); Rx(phi) turns +y into (0, cos phi, sin phi)
+    if (alongY) { m.rotation.z = -sign * theta; m.position.set(midA - nA * T / 2, midY - nY * T / 2, bMid); }
+    else { m.rotation.x = sign * theta; m.position.set(bMid, midY - nY * T / 2, midA - nA * T / 2); }
+    m.castShadow = true; m.receiveShadow = true; g.add(m);
+  };
+  slab(ovL, -1); slab(ovR, +1);
+  // gable-end caps at the wall planes (only where the roof actually ends in a gable, i.e. has an end overhang)
+  const cap = (bPos, flip) => {
+    const sh = new THREE.Shape();
+    sh.moveTo(c - half, plate - 0.15); sh.lineTo(c + half, plate - 0.15); sh.lineTo(c, ridge); sh.closePath();
+    const geo = new THREE.ExtrudeGeometry(sh, { depth: 0.3, bevelEnabled: false });
+    const uv = geo.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) / 4, uv.getY(i) / 4);
+    const m = new THREE.Mesh(geo, capMat);
+    if (alongY) { m.position.set(0, 0, bPos - 0.15); } else { m.rotation.y = -Math.PI / 2; m.position.set(bPos + 0.15, 0, 0); }
+    m.castShadow = true; m.receiveShadow = true; g.add(m);
+  };
+  if (e0 > 0) cap(b0); if (e1 > 0) cap(b1);
+  // ridge cap
+  const rc = new THREE.Mesh(alongY ? worldBox(0.8, 0.12, L, 5) : worldBox(L, 0.12, 0.8, 5), lib.m.shingle);
+  if (alongY) rc.position.set(c, ridge + 0.02, bMid); else rc.position.set(bMid, ridge + 0.02, c);
+  g.add(rc);
+  return g;
 }
 
 export function buildSite(data, cfg, lib, terrain = null) {

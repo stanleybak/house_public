@@ -14,7 +14,7 @@ const MODELS = {
   nightstand: { m: 'cabinetBedDrawer' }, dresser: { m: 'sideTableDrawers' }, bookcase: { m: 'bookcaseOpen' },
   shelving: { m: 'bookcaseOpen' }, wardrobe: { m: 'bookcaseClosedDoors' }, lockers: { m: 'bookcaseClosedDoors' },
   desk: { m: 'desk' }, table: { m: 'table' }, coffee_table: { m: 'tableCoffee' }, tv_stand: { m: 'cabinetTelevision' },
-  tv: { m: 'televisionModern' }, toilet: { m: 'toilet', flip: true }, vanity: { m: 'bathroomSink', flip: true },
+  tv: { m: 'televisionModern', lift: 2.0 }, toilet: { m: 'toilet', flip: true }, vanity: { m: 'bathroomSink', flip: true },
   tub: { m: 'bathtub' }, shower: { m: 'shower', flip: true }, washer: { m: 'washer' }, dryer: { m: 'dryer' },
   fridge: { m: 'kitchenFridge' }, range: { m: 'kitchenStove' }, cabinet_run: { m: 'kitchenCabinet' },
   upper_cabinets: { m: 'kitchenCabinetUpper' }, plant: { m: 'pottedPlant' }, bench: { m: 'bench', flip: true },
@@ -60,6 +60,7 @@ function fitModel(src, w, d, spec, lib, type) {
   // centre across, bottom on the floor, and the BACK (-z, the wall side) flush with the footprint's back edge
   obj.position.set(-c.x * scale.x, -b.min.y * scale.y, -b.min.z * scale.z - d / 2);
   wrap.scale.copy(scale);
+  if (spec.lift) wrap.position.y = spec.lift;
   return wrap;
 }
 
