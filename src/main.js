@@ -323,7 +323,7 @@ document.title = cfg.title + ' — house model'; $('panel-title').textContent = 
 resize(); setScheme(current.id); updateSun();
 if (window.matchMedia('(pointer: coarse)').matches) setQuality('low');
 // default walk start: on the front lawn, facing the house and its front door
-walk.setPose(38, 80, 0); walk.lookAt(44, 22);
+walk.setPose(37, 93, 0); walk.lookAt(40, 22); walk.pitch = Math.atan2(5.5 - walk.pos.y, 70); walk.apply();
 applyParams();
 window.app = { scene, camera, renderer, walk, orbit, plan, schemes, cfg, lib, setMode, setScheme, goToRoom, get current() { return current; } };
 requestAnimationFrame(animate);
