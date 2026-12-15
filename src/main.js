@@ -94,6 +94,7 @@ $('hide').onclick = () => setPanelHidden(true);
 window.addEventListener('keydown', e => { if (e.code === 'KeyH' && !/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) setPanelHidden(!$('panel').classList.contains('hidden')); });
 $('fov').addEventListener('input', () => { camera.fov = +$('fov').value; camera.updateProjectionMatrix(); $('fov-v').textContent = $('fov').value + '°'; });
 $('panel').addEventListener('click', e => { if (e.target.tagName === 'BUTTON' && window.matchMedia('(max-width: 760px), (pointer: coarse)').matches && !/roof|furn|ceil|solid|tape|shot/.test(e.target.id)) $('panel').classList.remove('open'); });
+walk.onJoy = (x, y, jx, jz, active) => { const k = $('joy').firstElementChild; k.style.transform = active ? `translate(${jx * 36}px, ${jz * 36}px)` : ''; };
 $('t-jump').addEventListener('touchstart', e => { e.preventDefault(); walk.jump(); });
 $('t-fly').addEventListener('touchstart', e => { e.preventDefault(); walk.toggleFly(); $('t-fly').classList.toggle('on', walk.flying); });
 for (const [id, k] of [['t-up', 'touchUp'], ['t-down', 'touchDown']]) { const b = $(id); const on = e => { e.preventDefault(); walk[k] = true; if (!walk.flying) walk.jump(); }; const off = () => { walk[k] = false; }; b.addEventListener('touchstart', on); b.addEventListener('touchend', off); b.addEventListener('touchcancel', off); }
@@ -240,7 +241,7 @@ function runChecks() {
 // ---------- startup from URL (used by the screenshot script)
 function applyParams() {
   const m = params.get('mode'); setMode(m || 'walk');
-  if (params.get('ui') === '0') { for (const id of ['panel', 'hint', 'status', 'help', 'hud', 'menu', 'touch']) $(id).style.display = 'none'; }
+  if (params.get('ui') === '0') { for (const id of ['panel', 'hint', 'status', 'help', 'hud', 'menu', 'touch', 'joy', 'joy-hint']) $(id).style.display = 'none'; }
   if (params.get('ui') === '0' || params.get('intro') === '0') $('intro').style.display = 'none'; else showIntro();
   if (params.get('roof') === '0') roofOn = false;
   if (params.get('furniture') === '0') furnitureOn = false;

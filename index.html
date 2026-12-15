@@ -34,12 +34,15 @@
   #help { position: absolute; right: 10px; top: 10px; }
   #menu { position: absolute; left: 10px; top: 10px; display: none; z-index: 3; }
   #panel.hidden { display: none; }
+  #joy { position: absolute; left: 24px; bottom: 60px; width: 120px; height: 120px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.6); background: rgba(0,0,0,0.25); display: none; pointer-events: none; }
+  #joy div { position: absolute; left: 40px; top: 40px; width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.75); }
+  #joy-hint { position: absolute; left: 24px; bottom: 36px; color: #fff; font-size: 11px; text-shadow: 0 1px 2px #000; display: none; pointer-events: none; }
   #touch { position: absolute; right: 12px; bottom: 90px; display: none; flex-direction: column; gap: 8px; z-index: 3; }
   #touch button { width: 64px; height: 48px; font-size: 13px; background: rgba(255,255,255,0.85); }
   @media (max-width: 760px), (pointer: coarse) {
     #panel { display: none; width: calc(100% - 20px); max-height: 70%; font-size: 14px; }
     #panel.open { display: block; z-index: 4; }
-    #menu { display: block; } #hint { display: none; } #touch { display: flex; }
+    #menu { display: block; } #hint { display: none; } #touch { display: flex; } #joy, #joy-hint { display: block; }
     #hud { font-size: 16px; top: 8px; left: 50%; max-width: 60%; }
     #intro .card { max-width: 92%; max-height: 85%; overflow: auto; padding: 14px 16px; }
     #status { font-size: 10px; max-width: 60%; white-space: normal; }
@@ -77,9 +80,10 @@
 </div>
 <div id="hud"></div>
 <button id="menu">Menu</button>
+<div id="joy"><div></div></div><div id="joy-hint">drag here to walk · drag elsewhere to look</div>
 <div id="touch"><button id="t-jump">Jump</button><button id="t-fly">Fly</button><button id="t-up">Up</button><button id="t-down">Down</button></div>
 <button id="help" title="About this house">About</button>
-<div id="intro"><div class="card"><h1 id="intro-title"></h1><div class="stats" id="intro-stats"></div><p id="intro-desc"></p><h2>Controls</h2><p class="small">Touch: drag the left half of the screen to walk, the right half to look; use the Jump, Fly, Up and Down buttons. Keyboard: WASD or arrows, mouse or drag to look, double-tap W to sprint, Space to jump, double-tap Space to fly. Doors open as you approach. The top banner shows which room you are in. Use the panel to switch schemes, views, sun, finishes and staging.</p><div class="row"><button id="intro-go" class="on">Start walking</button></div></div></div>
+<div id="intro"><div class="card"><h1 id="intro-title"></h1><div class="stats" id="intro-stats"></div><p id="intro-desc"></p><h2>Controls</h2><p class="small">Touch: drag the round pad at the bottom left to walk, drag anywhere else to look; use the Jump, Fly, Up and Down buttons. Keyboard: WASD or arrows, mouse or drag to look, double-tap W to sprint, Space to jump, double-tap Space to fly. Doors open as you approach. The top banner shows which room you are in. Use the panel to switch schemes, views, sun, finishes and staging.</p><div class="row"><button id="intro-go" class="on">Start walking</button></div></div></div>
 <div id="measure"></div>
 <div id="shot-box"><img id="shot-img" alt="screenshot"><div><button id="shot-copy">Copy to clipboard</button> <button id="shot-close">Close</button> <span style="color:#fff">(or right-click the image to save it)</span></div></div>
 <div id="status"></div>

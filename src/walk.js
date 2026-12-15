@@ -50,12 +50,13 @@ export class WalkControls {
       this.look(e.clientX - this._drag.x, e.clientY - this._drag.y, 0.005); this._drag = { x: e.clientX, y: e.clientY };
     });
     window.addEventListener('mouseup', () => { this._drag = null; });
-    // touch: left 45% of the screen is a virtual joystick for movement, the rest drags to look
+    // touch: a drag starting in the lower-left corner is the movement joystick; a drag anywhere else looks around
     this.touchMove = { x: 0, z: 0 }; this._joy = null; this._lookTouch = null;
+    this.joyZone = (x, y) => x < Math.min(220, window.innerWidth * 0.4) && y > window.innerHeight - Math.min(260, window.innerHeight * 0.45);
     dom.addEventListener('touchstart', e => {
       if (!this.enabled) return;
       for (const t of e.changedTouches) {
-        if (t.clientX < window.innerWidth * 0.45 && !this._joy) this._joy = { id: t.identifier, x: t.clientX, y: t.clientY };
+        if (!this._joy && this.joyZone(t.clientX, t.clientY)) { this._joy = { id: t.identifier, x: t.clientX, y: t.clientY }; if (this.onJoy) this.onJoy(t.clientX, t.clientY, 0, 0, true); }
         else if (!this._lookTouch) this._lookTouch = { id: t.identifier, x: t.clientX, y: t.clientY };
       }
       e.preventDefault();
@@ -67,13 +68,14 @@ export class WalkControls {
           const dx = (t.clientX - this._joy.x) / 60, dy = (t.clientY - this._joy.y) / 60;
           const len = Math.hypot(dx, dy) || 1, k = Math.min(1, len);
           this.touchMove = { x: dx / len * k, z: dy / len * k };
+          if (this.onJoy) this.onJoy(this._joy.x, this._joy.y, dx / len * k, dy / len * k, true);
         } else if (this._lookTouch && t.identifier === this._lookTouch.id) {
           this.look(t.clientX - this._lookTouch.x, t.clientY - this._lookTouch.y, 0.006); this._lookTouch.x = t.clientX; this._lookTouch.y = t.clientY;
         }
       }
       e.preventDefault();
     }, { passive: false });
-    const endTouch = e => { for (const t of e.changedTouches) { if (this._joy && t.identifier === this._joy.id) { this._joy = null; this.touchMove = { x: 0, z: 0 }; } if (this._lookTouch && t.identifier === this._lookTouch.id) this._lookTouch = null; } };
+    const endTouch = e => { for (const t of e.changedTouches) { if (this._joy && t.identifier === this._joy.id) { this._joy = null; this.touchMove = { x: 0, z: 0 }; if (this.onJoy) this.onJoy(0, 0, 0, 0, false); } if (this._lookTouch && t.identifier === this._lookTouch.id) this._lookTouch = null; } };
     dom.addEventListener('touchend', endTouch); dom.addEventListener('touchcancel', endTouch);
   }
   jump() { if (!this.flying && this.onGround) { this.vy = JUMP_V; this.onGround = false; } }
