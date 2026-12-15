@@ -1,19 +1,108 @@
 # Design options for the house
 
-Four renovation schemes developed 2026-12-15 by a design team of four Opus-model designers, a critic (two rounds) and a judge, on the research in `docs/research_brief.md`. Each scheme is in the viewer (scheme menu, Walk and Plan views, upper floor where it exists) and in `data/specs/scheme_<id>.json` with its full cost table and critique history. Costs are late-2026 Long Island planning ranges built from the unit costs in the brief, not bids. Everything here is a planning aid: the permit needs sealed drawings from a New York licensed architect or engineer, a new survey, the Town's written reading of § 85-883B for a second storey over the nonconforming walls, test pits at the footings, and an attic inspection.
+Five renovation schemes for the house. Schemes A to D were developed on 2026-12-15 by a design team of four Opus-model designers, a critic (two rounds) and a judge, working from the research in `docs/research_brief.md`. Scheme F is the final plan, drawn afterwards by Claude Fable from the judge's recommendation and the owner's notes (an enclosed kitchen is acceptable; nothing crazy; keep what saves cost or protects the nonconforming setbacks). Every scheme is in the viewer (scheme menu; Walk and Plan views; an Upper floor toggle and a Ground/Upper plan switch where there are two storeys) and in `data/specs/scheme_<id>.json` with its full cost table.
 
-## Ranking
+**How to read the costs.** They are late-2026 Long Island planning ranges built from the unit costs in the brief, not bids. The high end of each range stacks the top of every unit price with full markups, contingency and soft costs, so it is a ceiling; the midpoint is the planning number. For comparison, the research put a new 3,000 to 3,500 sf Long Island colonial at $1.0M to $1.55M construction and $1.2M to $1.9M all in, and a teardown here would also lose the existing nonconforming rear and side setbacks and fall under the All-Electric Buildings Act.
 
-| Rank | Scheme | Score | Storeys | Floor area (clear) | Footprint | Coverage | Cost range |
-|---|---|---|---|---|---|---|---|
-| 1 | **A · Stay in the Footprint** | 77/100 | 1 | 2,199 sf | 2,856 sf | 16.2% | $730k to $1.56M |
-| 2 | **B · Partial second floor over the bedroom wing** | 73/100 | 2 | 3,006 sf | 2,855 sf | 16.2% | $1.04M to $1.75M |
-| 3 | **D · Courtyard Entry with Bonus-Room Gym** | 70/100 | 2 | 2,818 sf | 3,133 sf | 18.5% | $1.03M to $2.04M |
-| 4 | **C · Full add-a-level** | 68/100 | 2 | 3,328 sf | 2,911 sf | 17.7% | $1.15M to $2.16M |
+Everything here is a planning aid. The permit needs sealed drawings from a New York licensed architect or engineer, a new survey, the Town's written reading of § 85-883B for a second storey over the nonconforming walls, test pits at the footings and an attic inspection.
 
-Scores: wish-list coverage 25, livability and architecture 25, buildability and code 20, cost-effectiveness 20, honesty of the numbers 10.
+## Summary
 
-## The judge's recommendation
+| Scheme | Storeys | Ground + upper floor (gross) | Coverage | Likely cost (midpoint) | Range |
+|---|---|---|---|---|---|
+| **F · Final plan (Fable)** | 2 | 2,230 + 1,070 sf | 16.2% | $1.45M | $1.16M to $1.74M |
+| **A · Stay in the Footprint** | 1 | 2,199 + 0 sf | 16.2% | $1.14M | $730k to $1.56M |
+| **B · Partial second floor over the bedroom wing** | 2 | 2,200 + 806 sf | 16.2% | $1.39M | $1.04M to $1.75M |
+| **D · Courtyard Entry with Bonus-Room Gym** | 2 | 2,410 + 408 sf | 18.5% | $1.54M | $1.03M to $2.04M |
+| **C · Full add-a-level** | 2 | 2,024 + 1,304 sf | 17.7% | $1.66M | $1.15M to $2.16M |
+
+Judge's scores for A to D (wish list 25, livability 25, buildability 20, cost-effectiveness 20, honesty 10): A 77, B 73, D 70, C 68. Scheme F was not scored by the judge; it is the recommendation carried out.
+
+## Scheme F: Final plan (Fable)
+
+*Partial second floor over the bedroom wing, set back behind the old roof; vaulted kitchen; mudroom, gym and workshop in the garage wing*
+
+The final plan keeps the garage, the slab, the exterior walls, the chimney and the street-facing brick, and builds up over the rear two-thirds of the bedroom wing. Upstairs: a primary suite (about 225 sf bedroom, 110 sf bath with double vanity, curbless shower and tub, 75 sf walk-in), a guest bedroom or office, a hall bath, a linen closet and a conditioned bulk-storage room in place of a basement. The upper floor stops 12 ft short of the street wall so the original low gable still fronts the street; its own gable matches the wing's ridge line at a 6:12 pitch. Downstairs: the kitchen stays in the centre block but gains an 11 ft vaulted ceiling under a new 5:12 roof with two skylights, a sink window to the courtyard, a walk-in pantry, a wall oven and induction, and 8 ft openings to the family room and dining so it reads as its own room without being closed off. The old bedroom-1 wing becomes the working side of the house: laundry with a utility sink and a back door, a ground-floor full bath built for aging in place, a 14 x 12 gym on the slab, and a 15 x 7 mudroom with lockers at the garage door that also opens to the courtyard. A workshop bay takes the back of the garage with its own subpanel while two cars still park. The three ground-floor bedrooms grow to about 190, 180 and 135 sf with real closets; the front door moves onto the courtyard axis under a small gabled canopy so it can be seen from the street. Four to five bedrooms, four full baths. Nothing extends beyond the existing walls, so no new footprint and no setback variance; the Town's written reading on building up over the nonconforming rear and west walls is still required.
+
+**What is kept:** Garage and its roof, the slab, all exterior walls and their nonconforming positions, the chimney and fireplace, the brick street fronts, the front band of the right-wing roof, the rear patio.
+
+**Structure:** Second floor bears on the right wing's existing exterior walls and a new bearing line at the dining/living wall (x = 60.9) and at the stair wall (x = 54.7); test pits confirm the 1968 perimeter footings or they are underpinned. New 5:12 centre roof on a structural ridge beam carried on posts in the family/kitchen wall and the mudroom wall. Engineer to size all of it.
+
+**Systems:** Two ducted cold-climate heat pumps (one per floor), ducts inside the envelope; radiant panels in the kitchen and baths only; heat pump water heater in the garage; 200 A service with EV load management; PEX repipe; solar on the SW slope of the new upper roof and the garage wing.
+
+**Areas:** footprint 2,856 sf, coverage 16.2% of the 17,680 sf lot (limit 20% = 3,536 sf); ground-floor area 2,230 sf; upper floor 1,070 sf; added footprint 0 sf.
+
+**Zoning:** setbacks unchanged (nothing beyond existing walls); coverage 16.2% of 17,680 sq ft; height 25.5 ft; variances: none if the Building Division confirms a second storey over the nonconforming rear and west walls under section 85-883B; otherwise an area variance. B Residence 1 district
+
+**Code:** Every bedroom has an egress window; stair 36 in with 6 ft 8 in headroom; hall 42 in at the foyer, 36 in elsewhere; garage separation with 5/8 in Type X and a self-closing 20-minute door; smoke and CO alarms throughout; 2025 Energy Code envelope on the new roof and upper walls.
+
+**Wish list:**
+
+| Item | Met | How |
+|---|---|---|
+| Higher ceilings | yes | kitchen vaulted to 11 ft under the new centre roof; 9 ft upstairs |
+| Repipe | yes | PEX manifold, slab lines abandoned |
+| Radiant heat | partly | kitchen and baths only (thin panels over foam); rest by ducted heat pump |
+| Heat pump | yes | two ducted cold-climate units plus heat pump water heater; PSEG rebate |
+| Solar | yes | about 10 kW on the SW slope of the upper roof and the garage wing |
+| Big or additional bathroom | yes | 110 sf primary bath upstairs; four full baths in total |
+| Closets and storage | yes | walk-in, pantry, two linen closets, mudroom lockers, 110 sf storage room upstairs |
+| Kitchen light | yes | two skylights, sink window to the courtyard, 7 ft slider |
+| Workshop | yes | garage bay with subpanel and dust collection |
+| Exercise room | yes | 14 x 12 gym on the slab |
+| Laundry sink | yes | in the laundry |
+| Basement or bulk storage | partly | conditioned storage room upstairs plus garage attic trusses |
+| Convection oven | yes | wall oven, 240 V |
+| EV charger | yes | 48 A circuit in the garage |
+| Finished garage | yes | insulated, sealed, drywalled, epoxy floor |
+
+**Cost estimate:** $1.16M to $1.74M; duration 9 to 12; living in the house during the work: Partly: the garage wing and centre block can be sequenced so the family stays through the ground-floor work; the right wing is uninhabitable for about 4 months while the roof is off and the floor goes on. Budget 4 months of rental or stay with family.
+
+| Item | Quantity | Unit cost | Low | High | Basis |
+|---|---|---|---|---|---|
+| Phase 0: survey, CO/FOIL, test pits, attic, asbestos survey, load calculation |  |  | $10k | $20k | research brief |
+| Selective demolition: right-wing roof over 36 ft, interior partitions, kitchen | about 2,200 sf affected | $5-12/sf | $15k | $30k | HomeGuide, LI factor |
+| Foundation: test-pit findings, underpinning allowance, new post pads, bearing line footings |  |  | $20k | $60k | LI add-a-level contractors |
+| Upper floor shell: floor framing, walls, 6:12 roof, sheathing, insulation (1,070 sf) | 1,070 sf | $120-170/sf shell | $128k | $182k | $235-375/sf finished less finishes and systems |
+| Upper floor finishes: drywall, floors, doors, trim, paint | 1,070 sf | $45-65/sf | $48k | $70k | Angi, HomeGuide, LI factor |
+| Primary bath, upper hall bath |  |  | $85k | $125k | Cost vs Value NY upscale + midrange |
+| New 5:12 centre roof with ridge beam, posts, two skylights; kitchen vault |  |  | $45k | $80k | JLC roof raise range |
+| Kitchen: cabinets, quartz, island, wall oven, induction, pantry fit-out |  |  | $65k | $100k | Cost vs Value NY major midrange |
+| Ground-floor rework: mudroom, gym, laundry with sink, bath 1 accessible, hall bath, bedroom partitions and closets | about 1,400 sf | $90-140/sf | $126k | $196k | LI gut-renovation mid range |
+| Garage: insulation, air sealing, drywall, epoxy, two insulated doors, workshop subpanel |  |  | $22k | $38k | unit costs |
+| Roofing: re-roof remaining roofs (about 28 squares) and tie-ins | 28 squares | $700-1,250 | $20k | $35k | Cost vs Value NY |
+| Exterior: siding on the upper floor and centre block, trim, gable shakes, entry canopy |  |  | $35k | $60k | $12-21/sf fiber cement |
+| Windows and doors: about 22 new or replaced units, slider, front door |  |  | $35k | $60k | $1,000-2,500/unit |
+| Systems: two ducted heat pumps with ducts inside the envelope, radiant panels in kitchen and baths, heat pump water heater |  |  | $60k | $95k | Urban Green Council, PickHVAC |
+| PEX repipe and drain camera/replacement allowance |  |  | $14k | $25k | Angi, LI factor |
+| Electrical: 200 A service, rewire reworked rooms, EV circuit, lighting, alarms |  |  | $30k | $50k | LI contractor pages |
+| Insulation and air sealing of the retained envelope |  |  | $12k | $22k | $3-5/sf attic + walls |
+| Solar 10 kW |  |  | $22k | $28k | $2.66/W EnergySage, before the NY credit |
+| General contractor overhead and profit (18% on the trade lines above) |  |  | $140k | $215k | Angi 15-25% |
+| Soft costs: architect, structural engineer, energy design, permits (12%) |  |  | $110k | $165k | HomeGuide 8-15% |
+| Contingency (12%) |  |  | $120k | $180k | renovation norm |
+
+**Risks:**
+
+- Building Division may require a variance for building up over the nonconforming walls
+- 1968 footings may need underpinning (allowance carried)
+- Roof framing type unknown until the attic is inspected
+- Asbestos in 1968 flooring, mastic or joint compound
+- Cost ranges are planning figures, not bids
+
+**Sequence of work:**
+
+1. Phase 0 investigations and Town determination
+2. Architect and engineer; permit
+3. Right wing: roof off, floor and upper walls on, roof dried in (4 months, family out of that wing)
+4. Centre roof replaced and kitchen vaulted while living in the garage-side rooms
+5. Rough plumbing, electrical, heat pumps with ducts inside the envelope
+6. Insulation, air sealing, drywall
+7. Baths, kitchen, floors, trim, paint
+8. Garage finish and workshop
+9. Solar on the finished roof
+
+## The judge's recommendation (before F was drawn)
 
 Step 1: spend about $10-20k on Phase 0 before any design fees. Without its results the choice cannot be made honestly.
 - FOIL the CO. The assessor's 3 bed / 2 bath against the 4/3 actually built is the first fork, because § 85-883B protects only a house with a CO or equivalent.
@@ -174,7 +263,7 @@ The ESE vault slope is kept for skylights and the NE slopes are skipped. Expecte
 
 **Air sealing and gutters:** blower-door-guided air sealing and R-49 blown insulation over the kept attics; target 5 ACH50 or better. New gutters and leaders (about 200 lf) at the vault eaves, porch eaves and valleys, discharging to splash blocks or drywells.
 
-**Areas:** footprint 2,856 sf, coverage 16.2% of the 17,680 sf lot (limit 20% = 3,536 sf); ground-floor clear area 2,199 sf; upper floor 0 sf; added footprint 0 sf.
+**Areas:** footprint 2,856 sf, coverage 16.2% of the 17,680 sf lot (limit 20% = 3,536 sf); ground-floor area 2,199 sf; upper floor 0 sf; added footprint 0 sf.
 
 **Zoning:** setbacks Yes, provided the whole house has a CO or equivalent. No wall moves. The front yards (41.0 and 43.2 ft, 40 ft required) stay conforming. The pre-existing nonconforming west side yard (17.4 ft against 20 ft in B1) and rear yard (about 45 ft against 60 ft) are not made worse. § 85-883B(1) allows structural alteration of a nonconforming one-family dwelling that has a CO. The porch changes happen inside the courtyard, well inside the front yard line. The 17.4 ft side yard is at the rear-left extension (Bedroom 1, Bath 1, laundry), which the owner says was added later; its protection depends on its CO status (see variances).; coverage Yes. The enclosed footprint is about 2,856 sq ft (16.2%). The two roofed porch pieces (about 90 sq ft) and the 8x10 shed bring it to about 3,026 sq ft (17.1%), against 3,536 sq ft (20%) allowed. That is lower than today's about 3,096 sq ft, because 9 ft of porch roof becomes an open pergola. The Town's definition of building area is unverified; if it counts the pergola, coverage is about 17.5%. With the optional 12x20 detached shop replacing the shed, coverage is about 3,186 sq ft (18.0%).; height 14 ft; variances: None if the rear-left extension (Bedroom 1, Bath 1, laundry) is on the CO or qualifies for a § 85-16 certificate of existing use (pre-1984 affidavits plus inspection). Otherwise a BZA area variance of about 2.6 ft for the west side yard (17.4 ft against 20 ft) may be needed to legalize it, because § 85-883B protects only a building with a CO or equivalent and a § 85-17 letter of correction does not cure a setback shortfall. Budget $3-8k and 3-6 months for that (radius map, three surveys, certified-mail notice, hearing). Order of work:
 - FOIL the CO and permit history first in phase 0, before design money is spent.
@@ -453,7 +542,7 @@ SOLAR. About 10.3 kW, assuming 430 W panels:
 - Front band SW slope: 0 panels (small, shaded by the upper gable).
 Total about 13,000 kWh/yr after minor shading. Each plane has the R329.6 36 in pathways and an 18 in ridge setback. The NE slopes are skipped (71% of due south). No panels sit below the egress windows, which are all on gable or street walls. With a 320/400 A service the backfeed limit does not constrain this array.
 
-**Areas:** footprint 2,855 sf, coverage 16.2% of the 17,680 sf lot (limit 20% = 3,536 sf); ground-floor clear area 2,200 sf; upper floor 806 sf; added footprint 0 sf.
+**Areas:** footprint 2,855 sf, coverage 16.2% of the 17,680 sf lot (limit 20% = 3,536 sf); ground-floor area 2,200 sf; upper floor 806 sf; added footprint 0 sf.
 
 **Zoning:** setbacks Yes, subject to one written determination and two survey checks. The ground footprint is unchanged, so the front yards (41.0 and 43.2 ft, 40 ft required) still conform. The second storey is on the east wing, about 30 ft from the east line where 20 ft is required. It does not touch the 17.4 ft nonconforming west side yard at the bedroom-1 wing, which gets no added height. The upper storey does rise over the existing rear wall, which is about 45 ft (scaled) from the rear line against the 60 ft B1 requirement. Three points must be settled before full drawings: (a) § 85-883B(3) protects additions only to buildings that conformed to zoning when built, so ask the Town which zoning governed the Strathmore Sec. 25 lots (map filed 1967) and whether the 1968 house conformed; (b) the new survey must give the rear yard at both rear corners of the wing (x 47.7 and x 74.9 at y 0), because the house is rotated about 14 deg and the rear line has two segments; (c) the Building Division must say in writing whether a vertical addition over the rear wall counts as encroaching deeper. If the Town needs more rear depth, the fallback is to set the upper rear wall in by the shortfall, which costs bedroom depth but no variance.; coverage Yes. The footprint is 2,855 sq ft, 16.2% of 17,680 sq ft. With the 160 sq ft covered porch it is 17.1%, and with the 8x10 shed about 17.5%, against the 20% (3,536 sq ft) B1 limit. A second storey uses no coverage. Residential gross floor area is about 3,700 sq ft, far under the 11,200 sq ft B-1 cap.; height 29.5 ft; variances: None expected, if the Town confirms in writing that the house conformed when built (or is otherwise protected) and that a second storey over the existing rear wall line is permitted under § 85-883B(3). Otherwise a BZA area variance is needed for vertical enlargement within the nonconforming rear yard (about 45 ft against 60 ft). The case is reasonable, because no footprint is added and the side and coverage limits are met, but the outcome is uncertain. The cost table carries a $0-6k BZA allowance, and the schedule carries 3-6 extra months for it.. Zoned B Residence 1 (Town GIS T_ZONE=B1): front 40 ft; sides 20 ft each and 45 ft total; rear 60 ft; coverage 20%; height 35 ft to the highest point of the roof and 2.5 storeys. The ridge is about 29.5 ft above average grade: 8 in slab + 9.5 ft floor to floor + 8.5 ft plate + truss heel + 9.1 ft rise at 8:12 + roof build-up. The vaulted centre roof stays on 8 ft plates, with its ridge only about 1.6 ft above the old one. Flood zone X. Front-yard averaging (§ 85-137D) is not triggered, because nothing moves toward the street. Eaves of 18-24 in are within the 2 ft § 85-879 allowance. FOIL the CO: the assessor lists 3 bed and 2 bath against 4 bed and 3 bath on site, so the bedroom-1 wing may need legalizing (§ 85-16 or § 85-17) before § 85-883B protection applies. Confirm the total side yards (about 47 ft against 45 ft) on the new survey.
 
@@ -724,7 +813,7 @@ Solar:
 - The inverter is limited to about 7.6 kW AC on a 40 A backfeed breaker; a supply-side connection allows more.
 - NY state credit 25%, up to $5,000.
 
-**Areas:** footprint 3,133 sf, coverage 18.5% of the 17,680 sf lot (limit 20% = 3,536 sf); ground-floor clear area 2,410 sf; upper floor 408 sf; added footprint 205 sf.
+**Areas:** footprint 3,133 sf, coverage 18.5% of the 17,680 sf lot (limit 20% = 3,536 sf); ground-floor area 2,410 sf; upper floor 408 sf; added footprint 205 sf.
 
 **Zoning:** setbacks Conditional on the upper floor. The zone is B Residence 1 (Town GIS T_ZONE B1): front 40 ft, each side 20 ft and 45 ft total, rear 60 ft.
 
@@ -1027,7 +1116,7 @@ Electrical:
 
 Solar (wish 5): about 10 kW DC. About 6.5 kW goes on the garage's SW-facing west slope (about 29 x 15 ft, 98% of south yield), which also carries the street/driveway-side pathway. About 3.5 kW goes on the right wing's SW slope south of the cross-gable valley (y 20.55-33.71). The centre block's ESE courtyard slope can take about 3 kW more as an option, but the taller right wing partly shades it in the morning. Arrays stay 18 in below ridges, with two 36 in pathways. The NE and WNW slopes, the porch and the kept front roof (below the bedroom 4 window) are left bare. Expected output is about 12,000-12,800 kWh/yr.
 
-**Areas:** footprint 2,911 sf, coverage 17.7% of the 17,680 sf lot (limit 20% = 3,536 sf); ground-floor clear area 2,024 sf; upper floor 1,304 sf; added footprint 55 sf.
+**Areas:** footprint 2,911 sf, coverage 17.7% of the 17,680 sf lot (limit 20% = 3,536 sf); ground-floor area 2,024 sf; upper floor 1,304 sf; added footprint 55 sf.
 
 **Zoning:** setbacks Yes for all new footprint. The 55 sq ft mudroom infill and the 130 sq ft porch sit inside the courtyard, behind the existing front wall line (y = 49.13, 41-43 ft from the street against 40 ft required in B1), so front-yard averaging under § 85-137D is not triggered. Nothing is added toward the rear (about 45 ft against 60 ft required) or the west side (17.4 ft against 20 ft required), and the bedroom-1 wing gets no second storey; the upper west wall at x = 22.88 is about 40 ft from the west line. The two side yards together stay at about 47 ft against 45 ft required. However, the second storey stands on the existing rear wall line, and the B1 required rear yard ends near y = 15, so the upper primary bath, most of the primary bedroom and all of bedrooms 2 and 3 lie inside it. § 85-883B(3) allows additions that do not encroach deeper than the existing foundation, but it does not mention vertical additions. A written determination is therefore a go/no-go gate before design goes past schematic.; coverage Yes. The enclosed footprint is about 2,911 sq ft in the plan model (survey about 2,840, plus 55 of infill, minus the 9 sq ft chimney). With the 130 sq ft porch and the 80 sq ft shed it comes to about 3,121 sq ft, or 17.7% of 17,680 sq ft, against the 20% B1 limit (3,536 sq ft). The net change is about +35 sq ft, because the old 166 sq ft courtyard porch is removed. Gross floor area is about 4,490 sq ft (2,911 + 1,365 upper + porch + shed) against the 11,200 sq ft B1 cap in § 85-176.; height 29.3 ft; variances: None, if the Building Division confirms in writing that (a) § 85-883B(3) allows a second storey over the existing rear wall line (rear yard about 45 ft against 60 ft), (b) the 'no increase in floor area' wording of § 85-883B(1) is not read against it, and (c) the undersized lot (17,680 sq ft against 22,500 sq ft) needs no separate relief for a floor-area increase. Otherwise a BZA rear-yard area variance is needed: three surveys, a radius map, 200/500 ft mailings, about $6-14k with fees, notice and attorney (carried as a separate contingent cost line), and 3-6 more months, with an uncertain outcome. If the BZA route looks weak, switch to scheme A or B. If the 4th bedroom, 3rd bath and laundry are not on the CO (the assessor lists 3 bed / 2 bath), they must be legalized first under § 85-16 or § 85-17.. The parcel is zoned B Residence 1 (B1) per the Town GIS: 22,500 sq ft lot, 20% coverage, 40 ft front, 20/45 ft sides, 60 ft rear, 35 ft and 2.5 storeys. The lot is pre-existing nonconforming in area. The design is two storeys plus a non-habitable attic, so there is no third storey and no sprinkler trigger. Height is measured from average grade to the highest point of the roof: about 29.3 ft including the 12 in pony wall. The base design keeps every ground-floor exterior wall and the front of the right-wing roof, which lowers the risk that the Town treats the project as a new building; ask before design development anyway. The house is all-electric, so the All-Electric Buildings Act would not change the scheme even then. Sealed drawings by a NY RA or PE are required (Education Law § 7307), and the permit application needs four surveys.
 
@@ -1180,4 +1269,4 @@ Hazards: NY ICR 56 asbestos survey before the permit; EPA RRP lead-safe practice
 
 ## How the schemes were produced
 
-Four designers each took a distinct brief (stay in the footprint; partial second floor over the bedroom wing; full add-a-level; courtyard entry with a bonus room) and returned room layouts as rectangles in the model's coordinate frame, with doors, windows, stairs, roofs, a wish-list table, a zoning check and an itemised cost. A critic reviewed each for geometry, code, zoning, structure, cost realism, livability and distinctness; the designers revised; the critic reviewed again; the designers revised again; a judge scored and ranked the four. The critiques are in `data/specs/critiques_<id>.json`. The viewer files were generated from the final layouts by `scripts/gen_scheme.py`, which derives walls from room adjacency, cuts the openings, places stairs and roofs, and adds basic staging pruned by the staging checker. Room sizes in the viewer are clear floor areas after wall thickness; the designers' tables use gross areas.
+Four designers each took a distinct brief and returned room layouts as rectangles in the model's coordinate frame, with doors, windows, stairs, roofs, a wish-list table, a zoning check and an itemised cost. A critic reviewed each for geometry, code, zoning, structure, cost realism, livability and distinctness; the designers revised twice; a judge scored and ranked the four. The final plan F was drawn directly from that output. The viewer files are generated from the layouts by `scripts/gen_scheme.py`, which derives walls from room adjacency, cuts the openings, places stairs, porches and roofs, and adds staging placed away from doors and pruned by the staging checker. Room sizes in the viewer are clear floor areas after wall thickness; the designers' tables use gross areas.

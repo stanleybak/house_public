@@ -1,0 +1,1528 @@
+{
+ "id": "F",
+ "name": "Final plan (Fable)",
+ "tagline": "Partial second floor over the bedroom wing, set back behind the old roof; vaulted kitchen; mudroom, gym and workshop in the garage wing",
+ "summary": "The final plan keeps the garage, the slab, the exterior walls, the chimney and the street-facing brick, and builds up over the rear two-thirds of the bedroom wing. Upstairs: a primary suite (about 225 sf bedroom, 110 sf bath with double vanity, curbless shower and tub, 75 sf walk-in), a guest bedroom or office, a hall bath, a linen closet and a conditioned bulk-storage room in place of a basement. The upper floor stops 12 ft short of the street wall so the original low gable still fronts the street; its own gable matches the wing's ridge line at a 6:12 pitch. Downstairs: the kitchen stays in the centre block but gains an 11 ft vaulted ceiling under a new 5:12 roof with two skylights, a sink window to the courtyard, a walk-in pantry, a wall oven and induction, and 8 ft openings to the family room and dining so it reads as its own room without being closed off. The old bedroom-1 wing becomes the working side of the house: laundry with a utility sink and a back door, a ground-floor full bath built for aging in place, a 14 x 12 gym on the slab, and a 15 x 7 mudroom with lockers at the garage door that also opens to the courtyard. A workshop bay takes the back of the garage with its own subpanel while two cars still park. The three ground-floor bedrooms grow to about 190, 180 and 135 sf with real closets; the front door moves onto the courtyard axis under a small gabled canopy so it can be seen from the street. Four to five bedrooms, four full baths. Nothing extends beyond the existing walls, so no new footprint and no setback variance; the Town's written reading on building up over the nonconforming rear and west walls is still required.",
+ "storeys": 2,
+ "rooms": [
+  {
+   "name": "garage",
+   "type": "garage",
+   "level": 0,
+   "rects": [
+    {
+     "x": 6.0,
+     "y": 27.16,
+     "w": 21.16,
+     "d": 8.0
+    },
+    {
+     "x": 0,
+     "y": 35.16,
+     "w": 27.16,
+     "d": 13.97
+    }
+   ],
+   "notes": "two cars; insulated, air-sealed, drywalled, epoxy floor; EV charger; heat pump water heater"
+  },
+  {
+   "name": "workshop",
+   "type": "workshop",
+   "level": 0,
+   "rects": [
+    {
+     "x": 0,
+     "y": 19.68,
+     "w": 7.98,
+     "d": 7.48
+    },
+    {
+     "x": 0,
+     "y": 27.16,
+     "w": 6.0,
+     "d": 8.0
+    }
+   ],
+   "notes": "workshop bay at the back of the garage with its own 60 A subpanel, 240 V, dust collection; 1/2 in gypsum to the house"
+  },
+  {
+   "name": "laundry",
+   "type": "laundry",
+   "level": 0,
+   "rects": [
+    {
+     "x": 7.98,
+     "y": 1.21,
+     "w": 8.5,
+     "d": 6.3
+    }
+   ],
+   "notes": "washer, dryer, utility sink; back door to the yard"
+  },
+  {
+   "name": "bath_1",
+   "type": "bath",
+   "level": 0,
+   "rects": [
+    {
+     "x": 16.48,
+     "y": 1.21,
+     "w": 6.4,
+     "d": 6.3
+    }
+   ],
+   "notes": "ground-floor full bath, curbless shower, 60 in turning circle (aging in place)"
+  },
+  {
+   "name": "gym",
+   "type": "gym",
+   "level": 0,
+   "rects": [
+    {
+     "x": 7.98,
+     "y": 7.51,
+     "w": 14.9,
+     "d": 12.49
+    }
+   ],
+   "notes": "exercise room on the slab, rubber floor, sound-rated door"
+  },
+  {
+   "name": "mudroom",
+   "type": "mudroom",
+   "level": 0,
+   "rects": [
+    {
+     "x": 7.98,
+     "y": 20.0,
+     "w": 14.9,
+     "d": 7.16
+    },
+    {
+     "x": 22.88,
+     "y": 20.55,
+     "w": 4.28,
+     "d": 6.61
+    }
+   ],
+   "notes": "lockers, bench, closet; doors to garage, courtyard and family room"
+  },
+  {
+   "name": "family_room",
+   "type": "family",
+   "level": 0,
+   "rects": [
+    {
+     "x": 22.88,
+     "y": 1.21,
+     "w": 12.62,
+     "d": 19.34
+    }
+   ],
+   "notes": "existing family room with the brick fireplace kept"
+  },
+  {
+   "name": "kitchen",
+   "type": "kitchen",
+   "level": 0,
+   "rects": [
+    {
+     "x": 35.5,
+     "y": 1.21,
+     "w": 12.2,
+     "d": 13.34
+    },
+    {
+     "x": 40.5,
+     "y": 14.55,
+     "w": 7.2,
+     "d": 6.0
+    }
+   ],
+   "ceiling_ft": 11.0,
+   "notes": "vaulted under a new 5:12 roof, two skylights on the SE slope, slider to the patio, wall oven and induction, island"
+  },
+  {
+   "name": "pantry",
+   "type": "pantry",
+   "level": 0,
+   "rects": [
+    {
+     "x": 35.5,
+     "y": 14.55,
+     "w": 5.0,
+     "d": 6.0
+    }
+   ],
+   "notes": "walk-in pantry off the kitchen"
+  },
+  {
+   "name": "dining",
+   "type": "dining",
+   "level": 0,
+   "rects": [
+    {
+     "x": 47.7,
+     "y": 1.21,
+     "w": 13.2,
+     "d": 16.0
+    }
+   ],
+   "notes": "open to living and kitchen (8 ft cased opening); rear double window"
+  },
+  {
+   "name": "living",
+   "type": "living",
+   "level": 0,
+   "rects": [
+    {
+     "x": 60.9,
+     "y": 1.21,
+     "w": 14.02,
+     "d": 19.34
+    }
+   ]
+  },
+  {
+   "name": "foyer",
+   "type": "entry",
+   "level": 0,
+   "rects": [
+    {
+     "x": 47.7,
+     "y": 17.21,
+     "w": 4.5,
+     "d": 8.0
+    },
+    {
+     "x": 52.2,
+     "y": 20.21,
+     "w": 2.5,
+     "d": 5.0
+    }
+   ],
+   "notes": "front door on the courtyard axis under a gabled canopy"
+  },
+  {
+   "name": "coat_closet",
+   "type": "closet",
+   "level": 0,
+   "rects": [
+    {
+     "x": 52.2,
+     "y": 17.21,
+     "w": 2.5,
+     "d": 3.0
+    }
+   ]
+  },
+  {
+   "name": "stair",
+   "type": "stair",
+   "level": 0,
+   "rects": [
+    {
+     "x": 54.7,
+     "y": 17.21,
+     "w": 4.0,
+     "d": 12.5
+    }
+   ]
+  },
+  {
+   "name": "hall",
+   "type": "hall",
+   "level": 0,
+   "rects": [
+    {
+     "x": 47.7,
+     "y": 25.21,
+     "w": 3.5,
+     "d": 7.6
+    },
+    {
+     "x": 51.2,
+     "y": 29.71,
+     "w": 12.5,
+     "d": 3.1
+    },
+    {
+     "x": 60.9,
+     "y": 32.81,
+     "w": 3.3,
+     "d": 3.35
+    }
+   ]
+  },
+  {
+   "name": "linen",
+   "type": "closet",
+   "level": 0,
+   "rects": [
+    {
+     "x": 51.2,
+     "y": 25.21,
+     "w": 3.5,
+     "d": 4.5
+    }
+   ]
+  },
+  {
+   "name": "hall_bath",
+   "type": "bath",
+   "level": 0,
+   "rects": [
+    {
+     "x": 58.7,
+     "y": 20.55,
+     "w": 5.0,
+     "d": 9.16
+    }
+   ],
+   "notes": "tub-shower; serves bedrooms 2, 3, 4"
+  },
+  {
+   "name": "bedroom_2",
+   "type": "bedroom",
+   "level": 0,
+   "rects": [
+    {
+     "x": 47.7,
+     "y": 32.81,
+     "w": 7.7,
+     "d": 16.32
+    },
+    {
+     "x": 55.4,
+     "y": 35.31,
+     "w": 5.5,
+     "d": 13.82
+    }
+   ],
+   "notes": "ground-floor bedroom (old primary), about 190 sf clear"
+  },
+  {
+   "name": "bedroom_2_closet",
+   "type": "closet",
+   "level": 0,
+   "rects": [
+    {
+     "x": 55.4,
+     "y": 32.81,
+     "w": 5.5,
+     "d": 2.5
+    }
+   ]
+  },
+  {
+   "name": "bedroom_3",
+   "type": "bedroom",
+   "level": 0,
+   "rects": [
+    {
+     "x": 60.9,
+     "y": 36.16,
+     "w": 14.02,
+     "d": 12.97
+    }
+   ]
+  },
+  {
+   "name": "bedroom_3_closet",
+   "type": "closet",
+   "level": 0,
+   "rects": [
+    {
+     "x": 67.7,
+     "y": 32.81,
+     "w": 7.22,
+     "d": 3.35
+    }
+   ]
+  },
+  {
+   "name": "bedroom_4",
+   "type": "bedroom",
+   "level": 0,
+   "rects": [
+    {
+     "x": 63.7,
+     "y": 20.55,
+     "w": 11.22,
+     "d": 12.26
+    }
+   ],
+   "notes": "bedroom or office"
+  },
+  {
+   "name": "bedroom_4_closet",
+   "type": "closet",
+   "level": 0,
+   "rects": [
+    {
+     "x": 64.2,
+     "y": 32.81,
+     "w": 3.5,
+     "d": 3.35
+    }
+   ]
+  },
+  {
+   "name": "entry_canopy",
+   "type": "porch",
+   "level": 0,
+   "rects": [
+    {
+     "x": 41.7,
+     "y": 20.55,
+     "w": 6.0,
+     "d": 7.0
+    }
+   ],
+   "notes": "gabled canopy on posts over the front door, in line with the courtyard walk"
+  },
+  {
+   "name": "stair_void",
+   "type": "stair_void",
+   "level": 1,
+   "rects": [
+    {
+     "x": 54.7,
+     "y": 17.21,
+     "w": 4.0,
+     "d": 12.5
+    }
+   ]
+  },
+  {
+   "name": "upper_hall",
+   "type": "hall",
+   "level": 1,
+   "rects": [
+    {
+     "x": 54.7,
+     "y": 29.71,
+     "w": 10.2,
+     "d": 4.0
+    },
+    {
+     "x": 60.9,
+     "y": 19.21,
+     "w": 4.0,
+     "d": 10.5
+    }
+   ]
+  },
+  {
+   "name": "primary_bedroom",
+   "type": "primary_bedroom",
+   "level": 1,
+   "rects": [
+    {
+     "x": 60.9,
+     "y": 1.21,
+     "w": 14.02,
+     "d": 18.0
+    }
+   ],
+   "notes": "about 225 sf clear; rear and east windows"
+  },
+  {
+   "name": "primary_bath",
+   "type": "primary_bath",
+   "level": 1,
+   "rects": [
+    {
+     "x": 47.7,
+     "y": 1.21,
+     "w": 13.2,
+     "d": 10.0
+    }
+   ],
+   "notes": "about 110 sf clear: double vanity, curbless shower, freestanding tub, water closet"
+  },
+  {
+   "name": "walk_in_closet",
+   "type": "walk_in_closet",
+   "level": 1,
+   "rects": [
+    {
+     "x": 47.7,
+     "y": 11.21,
+     "w": 13.2,
+     "d": 6.0
+    }
+   ]
+  },
+  {
+   "name": "storage",
+   "type": "storage",
+   "level": 1,
+   "rects": [
+    {
+     "x": 47.7,
+     "y": 17.21,
+     "w": 7.0,
+     "d": 16.5
+    }
+   ],
+   "notes": "conditioned bulk storage room (replaces a basement)"
+  },
+  {
+   "name": "bedroom_5",
+   "type": "bedroom",
+   "level": 1,
+   "rects": [
+    {
+     "x": 64.9,
+     "y": 19.21,
+     "w": 10.02,
+     "d": 11.0
+    }
+   ],
+   "notes": "guest bedroom or office"
+  },
+  {
+   "name": "upper_bath",
+   "type": "bath",
+   "level": 1,
+   "rects": [
+    {
+     "x": 64.9,
+     "y": 30.21,
+     "w": 10.02,
+     "d": 7.0
+    }
+   ]
+  },
+  {
+   "name": "upper_linen",
+   "type": "closet",
+   "level": 1,
+   "rects": [
+    {
+     "x": 54.7,
+     "y": 33.71,
+     "w": 6.0,
+     "d": 3.5
+    }
+   ]
+  }
+ ],
+ "openings": [
+  {
+   "level": 0,
+   "from": "mudroom",
+   "to": "garage",
+   "type": "interior_door",
+   "width_ft": 3.0,
+   "at": 0.3,
+   "note": "20-min self-closing door"
+  },
+  {
+   "level": 0,
+   "from": "workshop",
+   "to": "garage",
+   "type": "cased_opening",
+   "width_ft": 6.0,
+   "at": 0.5
+  },
+  {
+   "level": 0,
+   "from": "mudroom",
+   "to": "family_room",
+   "type": "cased_opening",
+   "width_ft": 3.5,
+   "at": 0.5
+  },
+  {
+   "level": 0,
+   "from": "mudroom",
+   "to": "exterior",
+   "type": "exterior_door",
+   "width_ft": 3.0,
+   "side": "e",
+   "at": 0.5,
+   "note": "everyday door to the courtyard"
+  },
+  {
+   "level": 0,
+   "from": "mudroom",
+   "to": "gym",
+   "type": "interior_door",
+   "width_ft": 2.83,
+   "at": 0.5,
+   "note": "solid-core, sound-rated"
+  },
+  {
+   "level": 0,
+   "from": "gym",
+   "to": "family_room",
+   "type": "interior_door",
+   "width_ft": 2.83,
+   "at": 0.5
+  },
+  {
+   "level": 0,
+   "from": "gym",
+   "to": "bath_1",
+   "type": "interior_door",
+   "width_ft": 2.5,
+   "at": 0.5
+  },
+  {
+   "level": 0,
+   "from": "laundry",
+   "to": "bath_1",
+   "type": "interior_door",
+   "width_ft": 2.5,
+   "at": 0.5
+  },
+  {
+   "level": 0,
+   "from": "laundry",
+   "to": "gym",
+   "type": "interior_door",
+   "width_ft": 2.83,
+   "at": 0.5
+  },
+  {
+   "level": 0,
+   "from": "laundry",
+   "to": "exterior",
+   "type": "exterior_door",
+   "width_ft": 2.83,
+   "side": "n",
+   "at": 0.25
+  },
+  {
+   "level": 0,
+   "from": "family_room",
+   "to": "kitchen",
+   "type": "cased_opening",
+   "width_ft": 4.0,
+   "at": 0.85,
+   "note": "4 ft cased opening at the front end of the wall: the kitchen reads as its own room"
+  },
+  {
+   "level": 0,
+   "from": "kitchen",
+   "to": "pantry",
+   "type": "interior_door",
+   "width_ft": 2.5,
+   "at": 0.5
+  },
+  {
+   "level": 0,
+   "from": "kitchen",
+   "to": "dining",
+   "type": "cased_opening",
+   "width_ft": 8.0,
+   "at": 0.5
+  },
+  {
+   "level": 0,
+   "from": "kitchen",
+   "to": "exterior",
+   "type": "sliding_glass_door",
+   "width_ft": 6.0,
+   "side": "n",
+   "at": 0.78
+  },
+  {
+   "level": 0,
+   "from": "dining",
+   "to": "living",
+   "type": "cased_opening",
+   "width_ft": 10.0,
+   "at": 0.5
+  },
+  {
+   "level": 0,
+   "from": "dining",
+   "to": "foyer",
+   "type": "cased_opening",
+   "width_ft": 6.0,
+   "at": 0.5
+  },
+  {
+   "level": 0,
+   "from": "foyer",
+   "to": "exterior",
+   "type": "exterior_door",
+   "width_ft": 3.0,
+   "side": "w",
+   "at": 0.7,
+   "note": "front door, 36 in, under the canopy"
+  },
+  {
+   "level": 0,
+   "from": "foyer",
+   "to": "coat_closet",
+   "type": "closet_door",
+   "width_ft": 2.5,
+   "at": 0.5
+  },
+  {
+   "level": 0,
+   "from": "foyer",
+   "to": "stair",
+   "type": "cased_opening",
+   "width_ft": 3.5,
+   "at": 0.2
+  },
+  {
+   "level": 0,
+   "from": "foyer",
+   "to": "hall",
+   "type": "cased_opening",
+   "width_ft": 3.5,
+   "at": 0.5
+  },
+  {
+   "level": 0,
+   "from": "hall",
+   "to": "linen",
+   "type": "closet_door",
+   "width_ft": 2.5,
+   "at": 0.5
+  },
+  {
+   "level": 0,
+   "from": "hall",
+   "to": "bedroom_2",
+   "type": "interior_door",
+   "width_ft": 2.83,
+   "at": 0.5
+  },
+  {
+   "level": 0,
+   "from": "hall",
+   "to": "hall_bath",
+   "type": "interior_door",
+   "width_ft": 2.5,
+   "at": 0.5
+  },
+  {
+   "level": 0,
+   "from": "hall",
+   "to": "bedroom_4",
+   "type": "interior_door",
+   "width_ft": 2.5,
+   "at": 0.5
+  },
+  {
+   "level": 0,
+   "from": "hall",
+   "to": "bedroom_3",
+   "type": "interior_door",
+   "width_ft": 2.83,
+   "at": 0.5
+  },
+  {
+   "level": 0,
+   "from": "bedroom_2",
+   "to": "bedroom_2_closet",
+   "type": "closet_door",
+   "width_ft": 5.0,
+   "at": 0.5
+  },
+  {
+   "level": 0,
+   "from": "bedroom_3",
+   "to": "bedroom_3_closet",
+   "type": "closet_door",
+   "width_ft": 5.0,
+   "at": 0.5
+  },
+  {
+   "level": 0,
+   "from": "bedroom_4",
+   "to": "bedroom_4_closet",
+   "type": "closet_door",
+   "width_ft": 3.0,
+   "at": 0.5
+  },
+  {
+   "level": 0,
+   "from": "garage",
+   "to": "exterior",
+   "type": "window",
+   "width_ft": 3.0,
+   "side": "w",
+   "at": 0.5
+  },
+  {
+   "level": 0,
+   "from": "garage",
+   "to": "exterior",
+   "type": "window",
+   "width_ft": 3.0,
+   "side": "e",
+   "at": 0.5
+  },
+  {
+   "level": 0,
+   "from": "garage",
+   "to": "exterior",
+   "type": "garage_door",
+   "width_ft": 8.6,
+   "side": "s",
+   "at": 0.28
+  },
+  {
+   "level": 0,
+   "from": "garage",
+   "to": "exterior",
+   "type": "garage_door",
+   "width_ft": 8.6,
+   "side": "s",
+   "at": 0.74
+  },
+  {
+   "level": 0,
+   "from": "workshop",
+   "to": "exterior",
+   "type": "window",
+   "width_ft": 3.0,
+   "side": "w",
+   "at": 0.5
+  },
+  {
+   "level": 0,
+   "from": "laundry",
+   "to": "exterior",
+   "type": "window",
+   "width_ft": 2.5,
+   "side": "n",
+   "at": 0.7
+  },
+  {
+   "level": 0,
+   "from": "bath_1",
+   "to": "exterior",
+   "type": "window",
+   "width_ft": 2.5,
+   "side": "n",
+   "at": 0.5
+  },
+  {
+   "level": 0,
+   "from": "gym",
+   "to": "exterior",
+   "type": "double_window",
+   "width_ft": 6.0,
+   "side": "w",
+   "at": 0.5
+  },
+  {
+   "level": 0,
+   "from": "family_room",
+   "to": "exterior",
+   "type": "window",
+   "width_ft": 3.5,
+   "side": "n",
+   "at": 0.12,
+   "note": "beside the chimney"
+  },
+  {
+   "level": 0,
+   "from": "family_room",
+   "to": "exterior",
+   "type": "double_window",
+   "width_ft": 7.0,
+   "side": "s",
+   "at": 0.5
+  },
+  {
+   "level": 0,
+   "from": "kitchen",
+   "to": "exterior",
+   "type": "window",
+   "width_ft": 3.5,
+   "side": "n",
+   "at": 0.2
+  },
+  {
+   "level": 0,
+   "from": "kitchen",
+   "to": "exterior",
+   "type": "window",
+   "width_ft": 4.0,
+   "side": "s",
+   "at": 0.5,
+   "note": "sink window to the courtyard"
+  },
+  {
+   "level": 0,
+   "from": "dining",
+   "to": "exterior",
+   "type": "double_window",
+   "width_ft": 7.5,
+   "side": "n",
+   "at": 0.5
+  },
+  {
+   "level": 0,
+   "from": "living",
+   "to": "exterior",
+   "type": "window",
+   "width_ft": 3.5,
+   "side": "n",
+   "at": 0.5
+  },
+  {
+   "level": 0,
+   "from": "living",
+   "to": "exterior",
+   "type": "window",
+   "width_ft": 3.5,
+   "side": "e",
+   "at": 0.2
+  },
+  {
+   "level": 0,
+   "from": "living",
+   "to": "exterior",
+   "type": "window",
+   "width_ft": 3.5,
+   "side": "e",
+   "at": 0.75
+  },
+  {
+   "level": 0,
+   "from": "hall_bath",
+   "to": "exterior",
+   "type": "window",
+   "width_ft": 2.5,
+   "side": "n",
+   "at": 0.5,
+   "note": "high window"
+  },
+  {
+   "level": 0,
+   "from": "bedroom_4",
+   "to": "exterior",
+   "type": "double_window",
+   "width_ft": 6.0,
+   "side": "e",
+   "at": 0.5
+  },
+  {
+   "level": 0,
+   "from": "bedroom_3",
+   "to": "exterior",
+   "type": "double_window",
+   "width_ft": 6.0,
+   "side": "s",
+   "at": 0.5
+  },
+  {
+   "level": 0,
+   "from": "bedroom_3",
+   "to": "exterior",
+   "type": "window",
+   "width_ft": 3.5,
+   "side": "e",
+   "at": 0.5
+  },
+  {
+   "level": 0,
+   "from": "bedroom_2",
+   "to": "exterior",
+   "type": "double_window",
+   "width_ft": 6.0,
+   "side": "s",
+   "at": 0.5
+  },
+  {
+   "level": 0,
+   "from": "bedroom_2",
+   "to": "exterior",
+   "type": "window",
+   "width_ft": 3.5,
+   "side": "w",
+   "at": 0.5
+  },
+  {
+   "level": 0,
+   "from": "foyer",
+   "to": "exterior",
+   "type": "window",
+   "width_ft": 2.5,
+   "side": "w",
+   "at": 0.2,
+   "note": "sidelight"
+  },
+  {
+   "level": 1,
+   "from": "upper_hall",
+   "to": "stair_void",
+   "type": "cased_opening",
+   "width_ft": 3.5,
+   "at": 0.5
+  },
+  {
+   "level": 1,
+   "from": "upper_hall",
+   "to": "primary_bedroom",
+   "type": "interior_door",
+   "width_ft": 3.0,
+   "at": 0.5
+  },
+  {
+   "level": 1,
+   "from": "upper_hall",
+   "to": "bedroom_5",
+   "type": "interior_door",
+   "width_ft": 2.83,
+   "at": 0.5
+  },
+  {
+   "level": 1,
+   "from": "upper_hall",
+   "to": "upper_bath",
+   "type": "interior_door",
+   "width_ft": 2.5,
+   "at": 0.5
+  },
+  {
+   "level": 1,
+   "from": "upper_hall",
+   "to": "storage",
+   "type": "interior_door",
+   "width_ft": 2.83,
+   "at": 0.5
+  },
+  {
+   "level": 1,
+   "from": "upper_hall",
+   "to": "upper_linen",
+   "type": "closet_door",
+   "width_ft": 2.5,
+   "at": 0.5
+  },
+  {
+   "level": 1,
+   "from": "primary_bedroom",
+   "to": "primary_bath",
+   "type": "interior_door",
+   "width_ft": 2.83,
+   "at": 0.5
+  },
+  {
+   "level": 1,
+   "from": "primary_bedroom",
+   "to": "walk_in_closet",
+   "type": "interior_door",
+   "width_ft": 2.83,
+   "at": 0.5
+  },
+  {
+   "level": 1,
+   "from": "primary_bedroom",
+   "to": "exterior",
+   "type": "double_window",
+   "width_ft": 7.0,
+   "side": "n",
+   "at": 0.5
+  },
+  {
+   "level": 1,
+   "from": "primary_bedroom",
+   "to": "exterior",
+   "type": "window",
+   "width_ft": 3.5,
+   "side": "e",
+   "at": 0.3
+  },
+  {
+   "level": 1,
+   "from": "primary_bedroom",
+   "to": "exterior",
+   "type": "window",
+   "width_ft": 3.5,
+   "side": "e",
+   "at": 0.75
+  },
+  {
+   "level": 1,
+   "from": "primary_bath",
+   "to": "exterior",
+   "type": "window",
+   "width_ft": 3.0,
+   "side": "n",
+   "at": 0.3
+  },
+  {
+   "level": 1,
+   "from": "primary_bath",
+   "to": "exterior",
+   "type": "window",
+   "width_ft": 3.0,
+   "side": "w",
+   "at": 0.5
+  },
+  {
+   "level": 1,
+   "from": "walk_in_closet",
+   "to": "exterior",
+   "type": "window",
+   "width_ft": 2.5,
+   "side": "w",
+   "at": 0.5
+  },
+  {
+   "level": 1,
+   "from": "storage",
+   "to": "exterior",
+   "type": "window",
+   "width_ft": 3.0,
+   "side": "w",
+   "at": 0.5
+  },
+  {
+   "level": 1,
+   "from": "bedroom_5",
+   "to": "exterior",
+   "type": "double_window",
+   "width_ft": 6.0,
+   "side": "e",
+   "at": 0.5
+  },
+  {
+   "level": 1,
+   "from": "upper_bath",
+   "to": "exterior",
+   "type": "window",
+   "width_ft": 2.5,
+   "side": "e",
+   "at": 0.5
+  },
+  {
+   "level": 1,
+   "from": "upper_linen",
+   "to": "exterior",
+   "type": "window",
+   "width_ft": 2.5,
+   "side": "s",
+   "at": 0.5
+  },
+  {
+   "level": 1,
+   "from": "upper_hall",
+   "to": "exterior",
+   "type": "window",
+   "width_ft": 3.0,
+   "side": "s",
+   "at": 0.5,
+   "note": "south window at the stair landing"
+  }
+ ],
+ "stairs": [
+  {
+   "rect": {
+    "x": 54.7,
+    "y": 17.21,
+    "w": 4.0,
+    "d": 12.5
+   },
+   "up_direction": "+y",
+   "notes": "straight run, 15 risers at 7.4 in, 36 in wide (42 in preferred if the hall allows), 6 ft 8 in headroom under the upper hall"
+  }
+ ],
+ "roofs": [
+  {
+   "id": "garage_wing",
+   "level": 0,
+   "x0": 0,
+   "x1": 27.16,
+   "y0": 19.68,
+   "y1": 49.13,
+   "ridge_axis": "y",
+   "pitch": 4,
+   "gable_material": "shake",
+   "end_overhang": [
+    0,
+    1
+   ],
+   "eave_overhang": [
+    1,
+    1
+   ]
+  },
+  {
+   "id": "west_wing",
+   "level": 0,
+   "x0": 7.98,
+   "x1": 22.88,
+   "y0": 1.21,
+   "y1": 27.16,
+   "ridge_axis": "x",
+   "pitch": 3,
+   "gable_material": "siding",
+   "end_overhang": [
+    1,
+    0
+   ],
+   "eave_overhang": [
+    1,
+    0
+   ]
+  },
+  {
+   "id": "centre_vault",
+   "level": 0,
+   "x0": 22.88,
+   "x1": 47.7,
+   "y0": 1.21,
+   "y1": 20.55,
+   "ridge_axis": "x",
+   "pitch": 5,
+   "gable_material": "siding",
+   "end_overhang": [
+    0,
+    0
+   ],
+   "eave_overhang": [
+    1,
+    1
+   ],
+   "note": "new 5:12 roof over family room and kitchen; kitchen vaulted to it; skylights on the SE slope"
+  },
+  {
+   "id": "entry_canopy",
+   "level": 0,
+   "x0": 41.2,
+   "x1": 47.7,
+   "y0": 20.55,
+   "y1": 28.3,
+   "ridge_axis": "y",
+   "pitch": 6,
+   "gable_material": "siding",
+   "end_overhang": [
+    0,
+    1
+   ],
+   "eave_overhang": [
+    0.8,
+    0.8
+   ],
+   "plate_height": 7.6
+  },
+  {
+   "id": "right_wing_front",
+   "level": 0,
+   "x0": 47.7,
+   "x1": 74.92,
+   "y0": 37.21,
+   "y1": 49.13,
+   "ridge_axis": "y",
+   "pitch": 4,
+   "gable_material": "shake",
+   "end_overhang": [
+    0,
+    1
+   ],
+   "eave_overhang": [
+    1,
+    1
+   ],
+   "note": "original front band of the wing roof kept"
+  },
+  {
+   "id": "upper_floor",
+   "level": 1,
+   "x0": 47.7,
+   "x1": 74.92,
+   "y0": 1.21,
+   "y1": 37.21,
+   "ridge_axis": "y",
+   "pitch": 6,
+   "gable_material": "shake",
+   "end_overhang": [
+    1,
+    1
+   ],
+   "eave_overhang": [
+    1,
+    1
+   ],
+   "note": "new roof over the upper floor; SW slope kept clear for solar"
+  }
+ ],
+ "fixtures": [
+  {
+   "x": 27.77,
+   "y": 0.0,
+   "w": 5.62,
+   "d": 2.05,
+   "type": "fireplace_firebox"
+  },
+  {
+   "x": 27.75,
+   "y": 2.05,
+   "w": 5.65,
+   "d": 1.89,
+   "type": "fireplace_hearth"
+  }
+ ],
+ "kept_existing": "Garage and its roof, the slab, all exterior walls and their nonconforming positions, the chimney and fireplace, the brick street fronts, the front band of the right-wing roof, the rear patio.",
+ "structure": "Second floor bears on the right wing's existing exterior walls and a new bearing line at the dining/living wall (x = 60.9) and at the stair wall (x = 54.7); test pits confirm the 1968 perimeter footings or they are underpinned. New 5:12 centre roof on a structural ridge beam carried on posts in the family/kitchen wall and the mudroom wall. Engineer to size all of it.",
+ "systems": "Two ducted cold-climate heat pumps (one per floor), ducts inside the envelope; radiant panels in the kitchen and baths only; heat pump water heater in the garage; 200 A service with EV load management; PEX repipe; solar on the SW slope of the new upper roof and the garage wing.",
+ "wishlist": [
+  {
+   "item": "Higher ceilings",
+   "how": "kitchen vaulted to 11 ft under the new centre roof; 9 ft upstairs",
+   "met": "yes"
+  },
+  {
+   "item": "Repipe",
+   "how": "PEX manifold, slab lines abandoned",
+   "met": "yes"
+  },
+  {
+   "item": "Radiant heat",
+   "how": "kitchen and baths only (thin panels over foam); rest by ducted heat pump",
+   "met": "partly"
+  },
+  {
+   "item": "Heat pump",
+   "how": "two ducted cold-climate units plus heat pump water heater; PSEG rebate",
+   "met": "yes"
+  },
+  {
+   "item": "Solar",
+   "how": "about 10 kW on the SW slope of the upper roof and the garage wing",
+   "met": "yes"
+  },
+  {
+   "item": "Big or additional bathroom",
+   "how": "110 sf primary bath upstairs; four full baths in total",
+   "met": "yes"
+  },
+  {
+   "item": "Closets and storage",
+   "how": "walk-in, pantry, two linen closets, mudroom lockers, 110 sf storage room upstairs",
+   "met": "yes"
+  },
+  {
+   "item": "Kitchen light",
+   "how": "two skylights, sink window to the courtyard, 7 ft slider",
+   "met": "yes"
+  },
+  {
+   "item": "Workshop",
+   "how": "garage bay with subpanel and dust collection",
+   "met": "yes"
+  },
+  {
+   "item": "Exercise room",
+   "how": "14 x 12 gym on the slab",
+   "met": "yes"
+  },
+  {
+   "item": "Laundry sink",
+   "how": "in the laundry",
+   "met": "yes"
+  },
+  {
+   "item": "Basement or bulk storage",
+   "how": "conditioned storage room upstairs plus garage attic trusses",
+   "met": "partly"
+  },
+  {
+   "item": "Convection oven",
+   "how": "wall oven, 240 V",
+   "met": "yes"
+  },
+  {
+   "item": "EV charger",
+   "how": "48 A circuit in the garage",
+   "met": "yes"
+  },
+  {
+   "item": "Finished garage",
+   "how": "insulated, sealed, drywalled, epoxy floor",
+   "met": "yes"
+  }
+ ],
+ "areas": {
+  "footprint_sqft": 2856,
+  "living_sqft_level0": 2230,
+  "living_sqft_level1": 1070,
+  "added_footprint_sqft": 0,
+  "coverage_pct": 16.2
+ },
+ "zoning": {
+  "height_ft": 25.5,
+  "setbacks_ok": "unchanged (nothing beyond existing walls)",
+  "coverage_ok": "16.2% of 17,680 sq ft",
+  "variances_needed": "none if the Building Division confirms a second storey over the nonconforming rear and west walls under section 85-883B; otherwise an area variance",
+  "notes": "B Residence 1 district"
+ },
+ "code_notes": "Every bedroom has an egress window; stair 36 in with 6 ft 8 in headroom; hall 42 in at the foyer, 36 in elsewhere; garage separation with 5/8 in Type X and a self-closing 20-minute door; smoke and CO alarms throughout; 2025 Energy Code envelope on the new roof and upper walls.",
+ "cost": {
+  "items": [
+   {
+    "item": "Phase 0: survey, CO/FOIL, test pits, attic, asbestos survey, load calculation",
+    "low": 10000,
+    "high": 20000,
+    "basis": "research brief"
+   },
+   {
+    "item": "Selective demolition: right-wing roof over 36 ft, interior partitions, kitchen",
+    "qty": "about 2,200 sf affected",
+    "unit_cost": "$5-12/sf",
+    "low": 15000,
+    "high": 30000,
+    "basis": "HomeGuide, LI factor"
+   },
+   {
+    "item": "Foundation: test-pit findings, underpinning allowance, new post pads, bearing line footings",
+    "low": 20000,
+    "high": 60000,
+    "basis": "LI add-a-level contractors"
+   },
+   {
+    "item": "Upper floor shell: floor framing, walls, 6:12 roof, sheathing, insulation (1,070 sf)",
+    "qty": "1,070 sf",
+    "unit_cost": "$120-170/sf shell",
+    "low": 128000,
+    "high": 182000,
+    "basis": "$235-375/sf finished less finishes and systems"
+   },
+   {
+    "item": "Upper floor finishes: drywall, floors, doors, trim, paint",
+    "qty": "1,070 sf",
+    "unit_cost": "$45-65/sf",
+    "low": 48000,
+    "high": 70000,
+    "basis": "Angi, HomeGuide, LI factor"
+   },
+   {
+    "item": "Primary bath, upper hall bath",
+    "low": 85000,
+    "high": 125000,
+    "basis": "Cost vs Value NY upscale + midrange"
+   },
+   {
+    "item": "New 5:12 centre roof with ridge beam, posts, two skylights; kitchen vault",
+    "low": 45000,
+    "high": 80000,
+    "basis": "JLC roof raise range"
+   },
+   {
+    "item": "Kitchen: cabinets, quartz, island, wall oven, induction, pantry fit-out",
+    "low": 65000,
+    "high": 100000,
+    "basis": "Cost vs Value NY major midrange"
+   },
+   {
+    "item": "Ground-floor rework: mudroom, gym, laundry with sink, bath 1 accessible, hall bath, bedroom partitions and closets",
+    "qty": "about 1,400 sf",
+    "unit_cost": "$90-140/sf",
+    "low": 126000,
+    "high": 196000,
+    "basis": "LI gut-renovation mid range"
+   },
+   {
+    "item": "Garage: insulation, air sealing, drywall, epoxy, two insulated doors, workshop subpanel",
+    "low": 22000,
+    "high": 38000,
+    "basis": "unit costs"
+   },
+   {
+    "item": "Roofing: re-roof remaining roofs (about 28 squares) and tie-ins",
+    "qty": "28 squares",
+    "unit_cost": "$700-1,250",
+    "low": 20000,
+    "high": 35000,
+    "basis": "Cost vs Value NY"
+   },
+   {
+    "item": "Exterior: siding on the upper floor and centre block, trim, gable shakes, entry canopy",
+    "low": 35000,
+    "high": 60000,
+    "basis": "$12-21/sf fiber cement"
+   },
+   {
+    "item": "Windows and doors: about 22 new or replaced units, slider, front door",
+    "low": 35000,
+    "high": 60000,
+    "basis": "$1,000-2,500/unit"
+   },
+   {
+    "item": "Systems: two ducted heat pumps with ducts inside the envelope, radiant panels in kitchen and baths, heat pump water heater",
+    "low": 60000,
+    "high": 95000,
+    "basis": "Urban Green Council, PickHVAC"
+   },
+   {
+    "item": "PEX repipe and drain camera/replacement allowance",
+    "low": 14000,
+    "high": 25000,
+    "basis": "Angi, LI factor"
+   },
+   {
+    "item": "Electrical: 200 A service, rewire reworked rooms, EV circuit, lighting, alarms",
+    "low": 30000,
+    "high": 50000,
+    "basis": "LI contractor pages"
+   },
+   {
+    "item": "Insulation and air sealing of the retained envelope",
+    "low": 12000,
+    "high": 22000,
+    "basis": "$3-5/sf attic + walls"
+   },
+   {
+    "item": "Solar 10 kW",
+    "low": 22000,
+    "high": 28000,
+    "basis": "$2.66/W EnergySage, before the NY credit"
+   },
+   {
+    "item": "General contractor overhead and profit (18% on the trade lines above)",
+    "low": 140000,
+    "high": 215000,
+    "basis": "Angi 15-25%"
+   },
+   {
+    "item": "Soft costs: architect, structural engineer, energy design, permits (12%)",
+    "low": 110000,
+    "high": 165000,
+    "basis": "HomeGuide 8-15%"
+   },
+   {
+    "item": "Contingency (12%)",
+    "low": 120000,
+    "high": 180000,
+    "basis": "renovation norm"
+   }
+  ],
+  "total_low": 1160000,
+  "total_high": 1740000,
+  "duration_months": "9 to 12",
+  "live_in_during_work": "Partly: the garage wing and centre block can be sequenced so the family stays through the ground-floor work; the right wing is uninhabitable for about 4 months while the roof is off and the floor goes on. Budget 4 months of rental or stay with family."
+ },
+ "risks": [
+  "Building Division may require a variance for building up over the nonconforming walls",
+  "1968 footings may need underpinning (allowance carried)",
+  "Roof framing type unknown until the attic is inspected",
+  "Asbestos in 1968 flooring, mastic or joint compound",
+  "Cost ranges are planning figures, not bids"
+ ],
+ "sequence_of_work": [
+  "Phase 0 investigations and Town determination",
+  "Architect and engineer; permit",
+  "Right wing: roof off, floor and upper walls on, roof dried in (4 months, family out of that wing)",
+  "Centre roof replaced and kitchen vaulted while living in the garage-side rooms",
+  "Rough plumbing, electrical, heat pumps with ducts inside the envelope",
+  "Insulation, air sealing, drywall",
+  "Baths, kitchen, floors, trim, paint",
+  "Garage finish and workshop",
+  "Solar on the finished roof"
+ ],
+ "porch_posts": []
+}

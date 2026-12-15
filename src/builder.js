@@ -119,7 +119,10 @@ export function buildHouse(data, cfg, lib, options = {}) {
   const levels = [...new Set(all.map(i => i.level || 0))].sort();
   const roofs = data.roofs || cfg.roofs;
   const ridge = r => { const H = cfg.ceiling_height, s = (r.pitch !== undefined ? r.pitch : cfg[r.pitch_key]) / 12; const half = (r.ridge_axis === 'y' ? r.x1 - r.x0 : r.y1 - r.y0) / 2; return (r.level || 0) * FFH + H + 0.1 + half * s; };
-  const roofTop = Math.max(...roofs.map(ridge));
+  // chimney height: 2.5 ft above the ridge of any roof within 10 ft of it (the code rule), not the tallest roof anywhere
+  const chim = (data.fixtures || []).find(f => f.type === 'fireplace_firebox');
+  const near = chim ? roofs.filter(r => r.x1 >= chim.x - 10 && r.x0 <= chim.x + chim.w + 10 && r.y1 >= chim.y - 10 && r.y0 <= chim.y + chim.d + 10) : roofs;
+  const roofTop = Math.max(...(near.length ? near : roofs).map(ridge));
   for (const lv of levels) {
     const pick = arr => (arr || []).filter(i => (i.level || 0) === lv);
     const sub = { ...data, walls: pick(data.walls), openings: pick(data.openings), rooms: pick(data.rooms), fixtures: pick(data.fixtures), furniture: pick(data.furniture) };

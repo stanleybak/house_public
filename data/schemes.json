@@ -23,5 +23,10 @@
     "id": "D",
     "label": "D \u00b7 Courtyard entry + bonus room",
     "file": "scheme_D.json"
+  },
+  {
+    "id": "F",
+    "label": "F \u00b7 Final plan",
+    "file": "scheme_F.json"
   }
 ]
