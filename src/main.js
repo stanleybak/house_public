@@ -140,7 +140,7 @@ function setMode(m) {
 function resize() {
   const w = window.innerWidth, h = window.innerHeight;
   renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
-  composer.setSize(w, h); gtao.setSize(w, h);
+  composer.setSize(w, h); // passes are sized by the composer in device pixels
   const pc = $('plan'); pc.width = w; pc.height = h; pc.style.width = w + 'px'; pc.style.height = h + 'px';
   if (mode === 'plan') plan.draw();
 }
@@ -309,14 +309,14 @@ function animate(now) {
     const nice = r ? r.name.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase()).replace('Master', 'Primary') : 'Outside';
     const q = r && r.rects[0]; const sz = r ? (() => { const x0 = Math.min(...r.rects.map(q => q.x)), x1 = Math.max(...r.rects.map(q => q.x + q.w)), y0 = Math.min(...r.rects.map(q => q.y)), y1 = Math.max(...r.rects.map(q => q.y + q.d)); return `${ftIn(x1 - x0)} × ${ftIn(y1 - y0)} · ${Math.round(r.area_sqft || (x1 - x0) * (y1 - y0))} sf`; })() : (current.label);
     $('hud').innerHTML = `${nice}<small>${sz}</small>`;
-    $('status').textContent = `${current.label} · ${r ? r.name.replace(/_/g, ' ') : 'outside'}${lvl > 0 ? ' · upstairs' : ''} · x ${p.x.toFixed(1)} ft, y ${p.z.toFixed(1)} ft, eye ${p.y.toFixed(1)} ft${walk.flying ? ' · FLYING' : ''}`;
+    $('status').textContent = `${current.label} · ${r ? r.name.replace(/_/g, ' ') : 'outside'}${lvl > 0 ? ' · upstairs' : ''} · x ${p.x.toFixed(1)} ft, y ${p.z.toFixed(1)} ft, eye ${p.y.toFixed(1)} ft${walk.flying ? ' · FLYING' : ''} · ${fpsAcc.text} · ${quality}`;
     plan.marker = [p.x, p.z, walk.yaw];
-  } else $('status').textContent = `${current.label} · ${mode}`;
+  } else $('status').textContent = `${current.label} · ${mode} · ${fpsAcc.text} · ${quality}`;
   frames++; if (frames === 5) window.__ready = true;
-  fpsAcc.n++; if (now - fpsAcc.t > 1000) { const fps = fpsAcc.n * 1000 / (now - fpsAcc.t); fpsAcc.n = 0; fpsAcc.t = now; $('fps').textContent = fps.toFixed(0) + ' fps';
+  fpsAcc.n++; if (now - fpsAcc.t > 1000) { const fps = fpsAcc.n * 1000 / (now - fpsAcc.t); fpsAcc.n = 0; fpsAcc.t = now; $('fps').textContent = fps.toFixed(0) + ' fps'; fpsAcc.text = fps.toFixed(0) + ' fps';
     if (autoQuality && document.visibilityState === 'visible' && now > 4000) { if (fps < 20 && quality !== 'low') { setQuality(quality === 'high' ? 'medium' : 'low'); $('fps').textContent += ' (lowered)'; } } }
 }
-const fpsAcc = { n: 0, t: performance.now() };
+const fpsAcc = { n: 0, t: performance.now(), text: '' };
 function renderIfNeeded() { if (mode !== 'plan') { if (aoOn) composer.render(); else renderer.render(scene, camera); } }
 
 document.title = cfg.title + ' — house model'; $('panel-title').textContent = cfg.title;
