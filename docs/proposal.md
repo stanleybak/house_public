@@ -70,7 +70,6 @@ The house is repiped in PEX from a central manifold, and the original drain line
 Electric radiant mats go under new floor tile in the three bathrooms, because a hydronic system over the existing slab would raise every floor and lower every ceiling.
 The attic receives new insulation, the exterior walls are filled with dense-pack insulation from outside, and the windows are replaced, so that the heat pumps can be sized for a smaller load.
 The electrical service is upgraded to 200 A, so that it can supply the heat pumps, the induction cooktop, the wall oven and the car charger.
-A solar array of 18 panels (about 7.7 kW) goes on the two south-west roof slopes, with 12 panels on the garage wing and 6 on the front half of the right wing.
 
 ## Where the ducts go
 
@@ -93,7 +92,7 @@ An energy designer has to confirm the layout with a room-by-room load calculatio
 | Repipe | PEX with a manifold, and drains inspected and repaired. |
 | Radiant heat | Electric mats in the three bathrooms. Not in the wood-floored rooms. |
 | Heat pump | Two ducted cold-climate heat pumps and a heat pump water heater. |
-| Solar | 18 panels (about 7.7 kW) on the south-west slopes of the two wings. |
+| Solar | Not included, at the owner's request. The south-west roof slopes stay clear, so an array can be added later. |
 | A big bathroom | Primary bathroom of 91 sf with a skylight. The house keeps three bathrooms. |
 | More closets and storage | Two primary closets of 43 sf together, deeper closets in bedrooms 2 and 3, hall and linen closets kept, mudroom lockers, pantry wall, garage storage wall. |
 | More natural light in the kitchen | Two skylights over the kitchen, one over the family room, and a wider sink window. |
@@ -128,8 +127,7 @@ The certificate of occupancy should be checked against the present house (four b
 3. **Ducts and wiring above the kitchen and family room.** Everything in that part of the attic has to move before the ceiling is removed.
 4. **Asbestos and lead.** The house was built in 1968, so an asbestos and lead survey is needed before any demolition.
 5. **Drain lines under the slab.** How much of the slab is opened depends on what the camera inspection finds in the drain lines and on the route for the new hall bath's drain.
-6. **Shading on the south-west roof slopes.** The solar layout assumes that the trees do not shade those slopes, which a shading measurement by the installer has to confirm.
-7. **Garage attic.** The storage platform can be built only if an engineer confirms that the garage ceiling framing can carry the load.
+6. **Garage attic.** The storage platform can be built only if an engineer confirms that the garage ceiling framing can carry the load.
 
 ## Cost
 
@@ -156,20 +154,19 @@ The contractor's fee and the contingency are set below the brief's ranges (15 to
 | 200 A service, panel and new circuits | $8k | $16k |
 | Car charger | $1.5k | $3k |
 | Attic, vaulted-roof and wall insulation, air sealing | $20k | $40k |
-| Solar, 7.7 kW | $19k | $25k |
 | Garage finishing, doors, floor, workshop, attic platform | $25k | $45k |
 | Flooring repairs, paint, trim | $25k | $45k |
 | Window replacement, rest of the house | $35k | $60k |
-| **Subtotal** | **$458k** | **$845k** |
-| General contractor's conditions and fee (12 to 15%) | $55k | $127k |
-| Design, engineering and permits (10 to 12%) | $51k | $117k |
-| Contingency (12 to 15%) | $68k | $163k |
-| **Total** | **$632k** | **$1.25M** |
+| **Subtotal** | **$439k** | **$820k** |
+| General contractor's conditions and fee (12 to 15%) | $53k | $123k |
+| Design, engineering and permits (10 to 12%) | $49k | $113k |
+| Contingency (12 to 15%) | $65k | $158k |
+| **Total** | **$606k** | **$1.21M** |
 
-With rafter framing and mid-range prices on each line, the total is about $930k.
+With rafter framing and mid-range prices on each line, the total is about $900k.
 The High column of the vault line ($110k) includes re-framing a truss roof.
-The window replacement, the solar array and the garage finishing ($79k to $130k together before markups) can each be deferred without affecting the rest.
-The PSEG Long Island heat pump rebate ($4,000) and the New York solar credit (up to $5,000) are not deducted.
+The window replacement and the garage finishing ($60k to $105k together before markups) can each be deferred without affecting the rest.
+The PSEG Long Island heat pump rebate ($4,000) is not deducted.
 
 ## Sequence
 
@@ -179,7 +176,7 @@ The PSEG Long Island heat pump rebate ($4,000) and the New York solar credit (up
 4. Vault framing and skylights, during which the kitchen and family room are out of use for six to eight weeks.
 5. Heat pumps, ducts, insulation and air sealing.
 6. Bathrooms, closets, mudroom and finishes.
-7. Garage, and the solar array after any roof repairs.
+7. Garage.
 
 The work takes seven to nine months on site.
 The family can stay for the bedroom-wing phase if the work is phased by wing, although the kitchen is unavailable during step 4.

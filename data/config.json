@@ -92,9 +92,9 @@
       ],
       "eave_overhang": [
         1.0,
-        0.0
+        -3.3
       ],
-      "note": "connecting roof over the left rear wing (bedroom 1, laundry, entry); no front overhang because the front edge lies inside the house under the garage roof"
+      "note": "connecting roof over the left rear wing (bedroom 1, laundry, entry); no front overhang because the front edge lies inside the house under the garage roof The front slope is trimmed 3.3 ft short of its eave line, where it lies under the adjoining wing roof, so that the slab does not hang below the flat ceilings there."
     },
     {
       "id": "centre_block",
@@ -130,9 +130,9 @@
       ],
       "eave_overhang": [
         1.0,
-        0.0
+        -3.3
       ],
-      "note": "continuation of the connecting roof into the right wing so it dies into that roof at a valley instead of showing a gable; no front overhang so nothing hangs inside the bathrooms"
+      "note": "continuation of the connecting roof into the right wing so it dies into that roof at a valley instead of showing a gable; no front overhang so nothing hangs inside the bathrooms The front slope is trimmed 3.3 ft short of its eave line, where it lies under the adjoining wing roof, so that the slab does not hang below the flat ceilings there."
     }
   ],
   "porch_posts": [
