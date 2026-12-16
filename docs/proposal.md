@@ -21,7 +21,7 @@ The bedroom door moves from the garage passage to the family room, so that the s
 
 **Laundry with a sink.**
 The laundry keeps its east end and its existing door to the family room, so that the washer stays near the present laundry plumbing, whose exact position has to be confirmed on site.
-The door is rehung to open outward against the family-room wall, because the room is too small for an inward swing.
+The door is rehung to open outward into the family room, because the laundry is too small for an inward swing.
 The room shrinks to 23 sf, which fits a stacked washer and dryer and a utility sink.
 The old back door from the laundry to the yard is closed up, because the new wall between the bathroom and the laundry meets the rear wall inside that doorway.
 
