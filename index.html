@@ -59,7 +59,7 @@
 <div id="crosshair"></div>
 <div id="panel">
   <div class="row" style="justify-content:space-between"><h1 id="panel-title" style="margin:0">House model</h1><span><button id="full" title="Full screen (F)">Full screen</button> <button id="hide" title="Hide the panel (H)">Hide</button></span></div>
-  <div class="row"><label>Scheme</label><select id="scheme"></select></div>
+  <div class="row"><label>Version</label><select id="scheme"></select></div>
   <h2>View</h2>
   <div class="row"><button id="mode-walk">Walk</button><button id="mode-orbit">Orbit</button><button id="mode-plan">Plan</button></div>
   <div class="row"><button id="roof" class="on">Roof on</button><label style="min-width:0"><input type="checkbox" id="furn" checked> Staging</label><button id="ceil-toggle" class="on">Ceilings</button><button id="solid" class="on">Walls solid</button><button id="upper" class="on" style="display:none">Upper floor</button></div>
@@ -86,11 +86,12 @@
 <div id="joy"><div></div></div><div id="joy-hint">drag here to walk · drag elsewhere to look</div>
 <div id="touch"><button id="t-full" title="Full screen">Full</button><button id="t-jump">Jump</button><button id="t-fly">Fly</button><button id="t-up">Up</button><button id="t-down">Down</button></div>
 <button id="help" title="About this house">About</button>
+<button id="update" style="display:none;position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:50;background:#1f9d4d;color:#fff;border:0;border-radius:8px;padding:10px 16px;font-size:15px;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,.3);cursor:pointer">Update available · tap to reload</button>
 <div id="intro"><div class="card"><h1 id="intro-title"></h1><div class="stats" id="intro-stats"></div><p id="intro-desc"></p><h2>Controls</h2><p class="small">Touch: drag the round pad at the bottom left to walk, drag anywhere else to look; use the Jump, Fly, Up and Down buttons. Keyboard: WASD or arrows, mouse or drag to look, double-tap W to sprint, Space to jump, double-tap Space to fly. Doors open as you approach. The top banner shows which room you are in. Use the panel to switch schemes, views, sun, finishes and staging.</p><div class="row"><button id="intro-go" class="on">Start walking</button></div></div></div>
 <div id="measure"></div>
 <div id="shot-box"><img id="shot-img" alt="screenshot"><div><button id="shot-copy">Copy to clipboard</button> <button id="shot-close">Close</button> <span style="color:#fff">(or right-click the image to save it)</span></div></div>
 <div id="status"></div>
 <div id="hint">Walk (Minecraft style): click the view, then WASD or arrows to move, mouse or drag to look, <b>double-tap W</b> or hold Shift to sprint, Space to jump, <b>double-tap Space to fly</b> (Space up, Shift down). Doors open as you approach; furniture never blocks you; turn off "Walls solid" to pass through walls. You never fall through the floor. Orbit: drag to rotate, wheel to zoom, right-drag to pan.</div>
-<script type="module" src="src/main.js?v=2e7aeab"></script>
+<script type="module" src="src/main.js?v=4d750ba"></script>
 </body>
 </html>

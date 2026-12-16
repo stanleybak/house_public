@@ -1,20 +1,20 @@
-import * as THREE from './vendor/three.module.js?v=2e7aeab';
-import { OrbitControls } from './vendor/OrbitControls.js?v=2e7aeab';
-import { RoomEnvironment } from './vendor/RoomEnvironment.js?v=2e7aeab';
-import { EffectComposer } from './vendor/postprocessing/EffectComposer.js?v=2e7aeab';
-import { RenderPass } from './vendor/postprocessing/RenderPass.js?v=2e7aeab';
-import { GTAOPass } from './vendor/postprocessing/GTAOPass.js?v=2e7aeab';
-import { OutputPass } from './vendor/postprocessing/OutputPass.js?v=2e7aeab';
-import { MaterialLib, PALETTES } from './materials.js?v=2e7aeab';
-import { buildHouse, buildSite, roomAt, floorAt } from './builder.js?v=2e7aeab';
-import { WalkControls } from './walk.js?v=2e7aeab';
-import { Plan2D, ftIn } from './plan2d.js?v=2e7aeab';
-import { sunDirection } from './sun.js?v=2e7aeab';
+import * as THREE from './vendor/three.module.js?v=4d750ba';
+import { OrbitControls } from './vendor/OrbitControls.js?v=4d750ba';
+import { RoomEnvironment } from './vendor/RoomEnvironment.js?v=4d750ba';
+import { EffectComposer } from './vendor/postprocessing/EffectComposer.js?v=4d750ba';
+import { RenderPass } from './vendor/postprocessing/RenderPass.js?v=4d750ba';
+import { GTAOPass } from './vendor/postprocessing/GTAOPass.js?v=4d750ba';
+import { OutputPass } from './vendor/postprocessing/OutputPass.js?v=4d750ba';
+import { MaterialLib, PALETTES } from './materials.js?v=4d750ba';
+import { buildHouse, buildSite, roomAt, floorAt } from './builder.js?v=4d750ba';
+import { WalkControls } from './walk.js?v=4d750ba';
+import { Plan2D, ftIn } from './plan2d.js?v=4d750ba';
+import { sunDirection } from './sun.js?v=4d750ba';
 
 const params = new URLSearchParams(location.search + '&' + location.hash.replace(/^#/, ''));
 const $ = id => document.getElementById(id);
 
-async function loadJSON(p) { const r = await fetch(p + '?v=2e7aeab'); if (!r.ok) throw new Error(p); return r.json(); }
+async function loadJSON(p) { const r = await fetch(p + '?v=4d750ba'); if (!r.ok) throw new Error(p); return r.json(); }
 
 const cfg = await loadJSON('data/config.json');
 const schemes = await loadJSON('data/schemes.json');
@@ -189,7 +189,7 @@ $('eye').addEventListener('input', () => { cfg.eye_height = +$('eye').value; $('
 
 // ---------- UI wiring
 for (const s of schemes) { const o = document.createElement('option'); o.value = s.id; o.textContent = s.label; $('scheme').appendChild(o); }
-$('scheme').addEventListener('change', e => setScheme(e.target.value));
+$('scheme').addEventListener('change', e => { setScheme(e.target.value); goStart(); });
 $('scheme').value = current.id;
 for (const k in PALETTES) { const o = document.createElement('option'); o.value = k; o.textContent = PALETTES[k].label; $('palette').appendChild(o); }
 $('palette').addEventListener('change', e => lib.setPalette(e.target.value));
@@ -343,7 +343,8 @@ document.title = cfg.title + ' — house model'; $('panel-title').textContent = 
 resize(); setScheme(current.id); updateSun();
 if (window.matchMedia('(pointer: coarse)').matches) setQuality('low');
 // default walk start: on the front lawn, facing the house and its front door
-walk.setPose(37, 93, 0); walk.lookAt(40, 22); walk.pitch = Math.atan2(5.5 - walk.pos.y, 70); walk.apply();
+function goStart() { walk.setPose(37, 93, 0); walk.lookAt(40, 22); walk.pitch = Math.atan2(5.5 - walk.pos.y, 70); walk.apply(); }
+goStart();
 applyParams();
 window.app = { scene, camera, renderer, walk, orbit, plan, schemes, cfg, lib, setMode, setScheme, goToRoom, get current() { return current; } };
 // ?fitcheck=1: after the models load, list every staged item whose rendered model leaves its footprint (for scripts/check_fit.py)
@@ -360,3 +361,11 @@ if (params.get('fitcheck')) setTimeout(() => {
   const pre = document.createElement('pre'); pre.id = 'fitcheck'; pre.textContent = 'FITCHECK ' + out.length + '\n' + out.join('\n'); document.body.appendChild(pre);
 }, 5000);
 requestAnimationFrame(animate);
+
+// update check: version.json is rewritten on every publish; when it changes, a green button offers a reload
+(async () => {
+  const get = async () => { try { const r = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' }); return r.ok ? (await r.json()).version : null; } catch (e) { return null; } };
+  const base = params.get('vbase') || await get(); if (!base) return; // ?vbase=x pretends the page was loaded at version x (for testing)
+  const timer = setInterval(async () => { const v = await get(); if (v && v !== base) { clearInterval(timer); $('update').style.display = 'block'; } }, 10000);
+  $('update').onclick = () => location.reload();
+})();
