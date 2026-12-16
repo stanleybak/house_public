@@ -1,9 +1,9 @@
 // Small parametric furniture library. Each item: {type, x, y, w, d, rot (deg, optional), room (optional), opts}
 // x,y,w,d is the plan footprint rectangle (feet) before rotation; rot rotates about the footprint centre.
-import * as THREE from './vendor/three.module.js?v=663f285';
-import { OBJLoader } from './vendor/OBJLoader.js?v=663f285';
-import { MTLLoader } from './vendor/MTLLoader.js?v=663f285';
-import { GLTFLoader } from './vendor/GLTFLoader.js?v=663f285';
+import * as THREE from './vendor/three.module.js?v=9b66934';
+import { OBJLoader } from './vendor/OBJLoader.js?v=9b66934';
+import { MTLLoader } from './vendor/MTLLoader.js?v=9b66934';
+import { GLTFLoader } from './vendor/GLTFLoader.js?v=9b66934';
 
 // Real models (Kenney Furniture Kit and Car Kit, CC0, in assets/models) replace the parametric shapes once
 // loaded. flip: the model's back is at +z, so turn it to match this library's convention (back at -z).
@@ -26,10 +26,10 @@ function loadModel(key) {
   if (modelCache[key]) return modelCache[key];
   // files are served as .txt / .gltf.json so any static host (and the artifact server) can serve them
   modelCache[key] = key.endsWith('.gltf.json')
-    ? new GLTFLoader().loadAsync('assets/models/' + key + '?v=663f285').then(g => g.scene)
-    : new MTLLoader().setPath('assets/models/furniture/').loadAsync(key + '.mtl.txt?v=663f285').then(mtl => {
+    ? new GLTFLoader().loadAsync('assets/models/' + key + '?v=9b66934').then(g => g.scene)
+    : new MTLLoader().setPath('assets/models/furniture/').loadAsync(key + '.mtl.txt?v=9b66934').then(mtl => {
         mtl.preload();
-        return new OBJLoader().setMaterials(mtl).setPath('assets/models/furniture/').loadAsync(key + '.obj.txt?v=663f285');
+        return new OBJLoader().setMaterials(mtl).setPath('assets/models/furniture/').loadAsync(key + '.obj.txt?v=9b66934');
       });
   return modelCache[key];
 }

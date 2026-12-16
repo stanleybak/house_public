@@ -15,8 +15,9 @@ Directions for walls and windows follow the plan, in which the rear of the house
 The primary bedroom (183 sf) stays where it is, and the present master bath and the hall bath beside it are combined into one primary bathroom of 91 sf, which is entered from the bedroom.
 The bathroom has a tub under the existing west window, a separate shower, two sinks and a toilet, and a skylight with a light well through the attic brings daylight to the middle of the room.
 The hall closet stays as it is and opens to the hall, so the bathroom is L-shaped around it.
-The reach-in closet (14 sf) is replaced by a dressing room of 66 sf, 13 ft 2 in long and 5 ft deep, which runs along the street wall and is entered from the bedroom.
-The existing front window lights the dressing room, with a desk under it, so the street front of the house does not change.
+The reach-in closet (14 sf) is replaced by two closets of 49 sf together.
+The first (19 sf) is made from the dead end of the bedroom hall and opens to the bedroom through sliding doors, and the second (30 sf) is a walk-in closet at the front corner of the house.
+Between them, a desk nook of 33 sf at the existing front window opens directly off the bedroom without a door, so the street front of the house does not change.
 
 **New hall bath.**
 A new bathroom of 38 sf sits on the east side of the bedroom hall, between bedroom 2 and bedroom 3, with a tub, a toilet and a sink.
@@ -30,7 +31,7 @@ The bedroom is 9 ft 8 in by 10 ft 2 in (99 sf, 123 sf today) with a closet of 15
 The present 7 ft 8 in window on the east wall is closed up, because the old opening would cross the new bath and closets.
 
 **Bedroom 3.**
-Bedroom 3 moves 3 ft 7 in toward the rear, so that the dressing room can take the street wall.
+Bedroom 3 moves 3 ft 7 in toward the rear, so that the desk nook and the second closet can take the street wall.
 The bedroom is 9 ft 8 in by 10 ft 2 in (99 sf, 140 sf today) with a closet of 15 sf (7 sf today), and it keeps its east window.
 
 **Living and dining rooms.**
@@ -47,7 +48,8 @@ The gas cooktop is replaced by an induction cooktop under a new island hood whos
 A pantry wall of full-height cabinets, 6 ft long, replaces the loose sideboard on the dining-area wall beside the kitchen opening.
 
 **Left rear wing.**
-The laundry keeps its present size (66 sf), its door to the yard and its door to the family room, and it gains a utility sink.
+The laundry keeps its present size (66 sf), its door to the yard and its door to the family room.
+A stacked washer and dryer stand in the corner with a utility sink beside them, which leaves the rest of the outside wall free for a folding counter.
 Bedroom 1 keeps its closet and its bath, and it is labelled bedroom 4 in the viewer, where it is staged as the exercise room with a daybed.
 A closet is not required by the building code for a room to count as a bedroom, although buyers expect one, so the existing closet stays.
 The passage between the garage and the family room is 3 ft 6 in wide today.
@@ -91,11 +93,11 @@ An energy designer has to confirm the layout with a room-by-room load calculatio
 | Heat pump | Two ducted cold-climate heat pumps and a heat pump water heater. |
 | Solar | 18 panels (about 7.7 kW) on the south-west slopes of the two wings. |
 | A big bathroom | Primary bathroom of 91 sf with a skylight. The house keeps three bathrooms. |
-| More closets and storage | Dressing room of 66 sf, deeper closets in bedrooms 2 and 3, hall and linen closets kept, mudroom lockers, pantry wall, garage storage wall. |
+| More closets and storage | Two primary closets of 49 sf together, deeper closets in bedrooms 2 and 3, hall and linen closets kept, mudroom lockers, pantry wall, garage storage wall. |
 | More natural light in the kitchen | Two skylights over the kitchen, one over the family room, and a wider sink window. |
 | Workshop | Bench and tool storage in the rear recess of the garage, on its own circuit. |
 | Exercise room | Bedroom 4 in the left rear wing, beside its own bath. |
-| Laundry sink | Utility sink in the full-size laundry. |
+| Laundry sink | Utility sink beside the stacked washer and dryer in the full-size laundry. |
 | Basement or bulk storage | No basement. Garage attic platform, and a 144 sf shed is possible without a building permit. |
 | Convection oven | Wall oven in the existing oven tower. |
 | Car charger | 48 A charger on a 60 A circuit in the garage. |
@@ -105,7 +107,6 @@ An energy designer has to confirm the layout with a room-by-room load calculatio
 
 - The living room loses 7 ft 3 in of depth (244 sf to 148 sf of clear floor), although it stays open to the dining area.
 - Bedroom 3 shrinks from 140 sf to 99 sf and bedroom 2 from 123 sf to 99 sf, and each has one window.
-- The bedroom hall becomes 18 ft 10 in long, with four doors and the hall closet along it.
 - The new hall bath has no window, so it depends on an exhaust fan ducted to the roof.
 - The exercise room uses the fourth bedroom, so the house has three bedrooms in daily use.
 - The front door opens from the courtyard into the dining area, as it does now.
@@ -141,7 +142,7 @@ The contractor's fee and the contingency are set below the brief's ranges (15 to
 | Primary bathroom, 91 sf | $70k | $110k |
 | Skylight with light well over the primary bathroom | $5k | $9k |
 | New hall bath, 38 sf, with its new drain line | $45k | $75k |
-| Right-wing partitions, dressing room, bedroom closets and doors | $35k | $60k |
+| Right-wing partitions, primary closets, desk nook, bedroom closets and doors | $35k | $60k |
 | One east window closed up | $3k | $6k |
 | Vault over kitchen and family room with three skylights | $45k | $110k |
 | Kitchen: induction cooktop, wall oven, hood, wider window, pantry wall (cabinets kept) | $25k | $45k |
