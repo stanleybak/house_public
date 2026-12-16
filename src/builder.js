@@ -1,7 +1,7 @@
 // Builds the three.js scene for one scheme from the plan JSON plus config.
-import * as THREE from './vendor/three.module.js?v=75bb70f';
-import { worldBox, worldPlane, boxAt, pointInRect } from './geom.js?v=75bb70f';
-import { buildFurniture } from './furniture.js?v=75bb70f';
+import * as THREE from './vendor/three.module.js?v=2e7aeab';
+import { worldBox, worldPlane, boxAt, pointInRect } from './geom.js?v=2e7aeab';
+import { buildFurniture } from './furniture.js?v=2e7aeab';
 
 const EXT_THICK = 0.8; // walls at least this thick are exterior (drawing convention)
 
@@ -57,7 +57,8 @@ export function floorAt(data, cfg, x, z, feetY, terrain = null) {
     if (f.type !== 'stair' || !pointInRect(x, z, f, 0.05)) continue;
     const up = f.up || '+y';
     const t = up === '+x' ? (x - f.x) / f.w : up === '-x' ? (f.x + f.w - x) / f.w : up === '+y' ? (z - f.y) / f.d : (f.y + f.d - z) / f.d;
-    cands.push((f.level || 0) * FFH + Math.max(0, Math.min(1, t)) * FFH);
+    const r0 = f.rise0 || 0, r1 = f.rise1 === undefined ? 1 : f.rise1; // partial runs and landings (fractions of a storey)
+    cands.push((f.level || 0) * FFH + (r0 + Math.max(0, Math.min(1, t)) * (r1 - r0)) * FFH);
   }
   const ok = cands.filter(c => c <= feetY + 1.3);
   return ok.length ? Math.max(...ok) : Math.min(...cands);
@@ -87,7 +88,7 @@ function wallFaceMaterials(data, cfg, lib, r) {
     for (const o of data.openings) if (pointInRect(f[0], f[1], o, 0.05)) return lib.m.paint;
     for (const w of data.walls) if (w !== r && pointInRect(f[0], f[1], w, 0)) return lib.m.paint;
     // exterior face: brick on the street-facing walls, siding elsewhere
-    if (cfg.brick_faces === 'street' && f[2] === 'pz' && r.y + r.d > data.overall.d - 0.5) return lib.m.brick;
+    if (cfg.brick_faces === 'street' && !data._level && f[2] === 'pz' && r.y + r.d > data.overall.d - 0.5) return lib.m.brick;
     return lib.m.siding;
   });
 }
@@ -125,7 +126,7 @@ export function buildHouse(data, cfg, lib, options = {}) {
   const roofTop = Math.max(...(near.length ? near : roofs).map(ridge));
   for (const lv of levels) {
     const pick = arr => (arr || []).filter(i => (i.level || 0) === lv);
-    const sub = { ...data, walls: pick(data.walls), openings: pick(data.openings), rooms: pick(data.rooms), fixtures: pick(data.fixtures), furniture: pick(data.furniture) };
+    const sub = { ...data, _level: lv, walls: pick(data.walls), openings: pick(data.openings), rooms: pick(data.rooms), fixtures: pick(data.fixtures), furniture: pick(data.furniture) };
     const lvCeil = new THREE.Group(); lvCeil.position.y = lv * FFH; ceilingGroup.add(lvCeil);
     const lvFurn = new THREE.Group(); lvFurn.position.y = lv * FFH; furnitureGroup.add(lvFurn);
     const n0 = colliders.length, d0 = doors.length;
@@ -184,7 +185,7 @@ function buildLevel(data, cfg, lib, level, ctx) {
   };
 
   // ---- walls
-  for (const w of data.walls) { wallBox(data, cfg, lib, w, base, H, group, colliders); vaultExtend(w, lib.m.paint); }
+  for (const w of data.walls) { wallBox(data, cfg, lib, w, level > 0 && Math.min(w.w, w.d) < EXT_THICK ? base + 0.03 : base, H, group, colliders); vaultExtend(w, lib.m.paint); }
 
   // ---- openings
   for (const o of data.openings) {
@@ -394,7 +395,7 @@ function buildLevel(data, cfg, lib, level, ctx) {
           const L = t1 - t0, bb = new THREE.Mesh(new THREE.BoxGeometry(alongX ? L : 0.06, 0.45, alongX ? 0.06 : L), lib.m.trim);
           bb.position.set(ex + (alongX ? t0 + L / 2 : 0), 0.225, ey + (alongX ? 0 : t0 + L / 2)); bb.receiveShadow = true; trimGroup.add(bb);
         }
-        if ((room.ceiling_ft || 0) <= H + 0.3) for (const [t0, t1] of runs.crown) {
+        if ((room.ceiling_ft || 0) <= H + 0.3 && room.type !== 'stair') for (const [t0, t1] of runs.crown) {
           const L = t1 - t0, cr = new THREE.Mesh(new THREE.BoxGeometry(alongX ? L : 0.3, 0.3, alongX ? 0.3 : L), lib.m.trim);
           cr.position.set(ex + (alongX ? t0 + L / 2 : 0), H - 0.15, ey + (alongX ? 0 : t0 + L / 2)); trimGroup.add(cr);
         }
@@ -422,7 +423,7 @@ function buildLevel(data, cfg, lib, level, ctx) {
   const pendant = (x, z, drop = 2.5) => { const Hc = ceilAt(x, z); drop = drop + (Hc - H); const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, drop, 6), lib.m.black); rod.position.set(x, Hc - drop / 2, z); lightGroup.add(rod); const sh = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.5, 0.6, 16, 1, true), new THREE.MeshStandardMaterial({ color: '#333', side: THREE.DoubleSide })); sh.position.set(x, Hc - drop, z); lightGroup.add(sh); const b = new THREE.Mesh(new THREE.SphereGeometry(0.15, 8, 6), lib.m.lightOn); b.position.set(x, Hc - drop - 0.1, z); lightGroup.add(b); lamp(x, Hc - drop - 0.3, z, 1.8, 12); };
   const point = () => {}; // room-centre lights replaced by per-fixture lamps
   for (const room of data.rooms) {
-    if (/closet/.test(room.name) || /closet|stair_void|porch/.test(room.type || '')) continue;
+    if (/closet/.test(room.name) || /closet|^stair$|porch/.test(room.type || '')) continue;
     const q = room.rects.reduce((a, b) => a.w * a.d >= b.w * b.d ? a : b);
     const cx = q.x + q.w / 2, cz = q.y + q.d / 2;
     if (/bedroom|family/.test(room.name) || /bedroom|family|living/.test(room.type || '')) { fan(cx, cz); point(cx, cz, 8, 20); }
@@ -445,9 +446,13 @@ function buildFixture(f, data, cfg, lib, group, roofGroup, colliders, ctx = {}) 
   const H = cfg.ceiling_height, slab = cfg.slab_above_grade, FFH = cfg.floor_to_floor || 9.25;
   if (f.type === 'stair') {
     // solid straight run: risers from the level floor up one storey, travelling in f.up (+x|-x|+y|-y)
-    const up = f.up || '+y', alongX = up[1] === 'x', L = alongX ? f.w : f.d, n = Math.round(FFH / 0.62), rise = FFH / n, run = L / n;
+    // rise0/rise1 (fractions of the storey) make a partial run; equal values make a flat landing
+    const up = f.up || '+y', alongX = up[1] === 'x', L = alongX ? f.w : f.d;
+    const r0 = f.rise0 || 0, r1 = f.rise1 === undefined ? 1 : f.rise1, h0 = r0 * FFH, dh = (r1 - r0) * FFH;
+    if (dh < 0.01) { const m = new THREE.Mesh(new THREE.BoxGeometry(f.w, h0, f.d), lib.m.woodStep || lib.m.darkWood); m.position.set(f.x + f.w / 2, h0 / 2, f.y + f.d / 2); m.castShadow = m.receiveShadow = true; group.add(m); return; }
+    const n = Math.max(1, Math.round(dh / 0.62)), rise = dh / n, run = L / n;
     for (let i = 0; i < n; i++) {
-      const t0 = i * run, h = (i + 1) * rise;
+      const t0 = i * run, h = h0 + (i + 1) * rise;
       const m = new THREE.Mesh(new THREE.BoxGeometry(alongX ? run : f.w, h, alongX ? f.d : run), i % 2 ? lib.m.darkWood : lib.m.woodStep || lib.m.darkWood);
       const along = up[0] === '+' ? t0 + run / 2 : L - t0 - run / 2;
       m.position.set(alongX ? f.x + along : f.x + f.w / 2, h / 2, alongX ? f.y + f.d / 2 : f.y + along);
@@ -455,8 +460,8 @@ function buildFixture(f, data, cfg, lib, group, roofGroup, colliders, ctx = {}) 
     }
     // handrail on one side
     const rail = new THREE.Mesh(new THREE.BoxGeometry(alongX ? L : 0.15, 0.15, alongX ? 0.15 : L), lib.m.darkWood);
-    rail.position.set(f.x + (alongX ? f.w / 2 : 0.1), FFH / 2 + 2.9, f.y + (alongX ? 0.1 : f.d / 2));
-    rail.rotation[alongX ? 'z' : 'x'] = (up[0] === '+' ? 1 : -1) * (alongX ? 1 : -1) * Math.atan2(FFH, L); group.add(rail);
+    rail.position.set(f.x + (alongX ? f.w / 2 : 0.1), h0 + dh / 2 + 2.9, f.y + (alongX ? 0.1 : f.d / 2));
+    rail.rotation[alongX ? 'z' : 'x'] = (up[0] === '+' ? 1 : -1) * (alongX ? 1 : -1) * Math.atan2(dh, L); group.add(rail);
     return;
   }
   if (f.type === 'skylight' || f.type === 'solar_panel') {

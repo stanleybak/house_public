@@ -1,20 +1,20 @@
-import * as THREE from './vendor/three.module.js?v=75bb70f';
-import { OrbitControls } from './vendor/OrbitControls.js?v=75bb70f';
-import { RoomEnvironment } from './vendor/RoomEnvironment.js?v=75bb70f';
-import { EffectComposer } from './vendor/postprocessing/EffectComposer.js?v=75bb70f';
-import { RenderPass } from './vendor/postprocessing/RenderPass.js?v=75bb70f';
-import { GTAOPass } from './vendor/postprocessing/GTAOPass.js?v=75bb70f';
-import { OutputPass } from './vendor/postprocessing/OutputPass.js?v=75bb70f';
-import { MaterialLib, PALETTES } from './materials.js?v=75bb70f';
-import { buildHouse, buildSite, roomAt, floorAt } from './builder.js?v=75bb70f';
-import { WalkControls } from './walk.js?v=75bb70f';
-import { Plan2D, ftIn } from './plan2d.js?v=75bb70f';
-import { sunDirection } from './sun.js?v=75bb70f';
+import * as THREE from './vendor/three.module.js?v=2e7aeab';
+import { OrbitControls } from './vendor/OrbitControls.js?v=2e7aeab';
+import { RoomEnvironment } from './vendor/RoomEnvironment.js?v=2e7aeab';
+import { EffectComposer } from './vendor/postprocessing/EffectComposer.js?v=2e7aeab';
+import { RenderPass } from './vendor/postprocessing/RenderPass.js?v=2e7aeab';
+import { GTAOPass } from './vendor/postprocessing/GTAOPass.js?v=2e7aeab';
+import { OutputPass } from './vendor/postprocessing/OutputPass.js?v=2e7aeab';
+import { MaterialLib, PALETTES } from './materials.js?v=2e7aeab';
+import { buildHouse, buildSite, roomAt, floorAt } from './builder.js?v=2e7aeab';
+import { WalkControls } from './walk.js?v=2e7aeab';
+import { Plan2D, ftIn } from './plan2d.js?v=2e7aeab';
+import { sunDirection } from './sun.js?v=2e7aeab';
 
 const params = new URLSearchParams(location.search + '&' + location.hash.replace(/^#/, ''));
 const $ = id => document.getElementById(id);
 
-async function loadJSON(p) { const r = await fetch(p + '?v=75bb70f'); if (!r.ok) throw new Error(p); return r.json(); }
+async function loadJSON(p) { const r = await fetch(p + '?v=2e7aeab'); if (!r.ok) throw new Error(p); return r.json(); }
 
 const cfg = await loadJSON('data/config.json');
 const schemes = await loadJSON('data/schemes.json');
@@ -71,7 +71,7 @@ const site = buildSite(schemes[0].data, cfg, lib, terrain); scene.add(site);
 for (const s of schemes) { s.built = buildHouse(s.data, cfg, lib); s.built.group.visible = false; scene.add(s.built.group); }
 // built-in items that stay when Staging is off: plumbing fixtures, appliances and fitted storage
 const FIXED_ITEMS = new Set(['toilet', 'vanity', 'vanity_counter', 'tub', 'shower', 'washer', 'dryer', 'utility_sink', 'water_heater', 'furnace', 'fridge', 'range', 'wall_oven', 'cabinet_run', 'upper_cabinets', 'pantry', 'island', 'lockers', 'closet_rod', 'workbench']);
-let current = schemes.find(s => s.id === (params.get('scheme') || 'P')) || schemes[0];
+let current = schemes.find(s => s.id === (params.get('scheme') || 'Q')) || schemes[0];
 
 // ---------- controls
 const walk = new WalkControls(camera, canvas, cfg, (x, z, feetY) => floorAt(current.data, cfg, x, z, feetY, terrain));
@@ -85,7 +85,7 @@ const tapeLine = new THREE.Group(); scene.add(tapeLine);
 
 function schemeStats(d) {
   const beds = d.rooms.filter(r => /bedroom/.test(r.name) && !/closet/.test(r.name)).length;
-  const baths = d.rooms.filter(r => /bath/.test(r.name)).length;
+  const baths = d.rooms.filter(r => /bath/.test(r.name)).reduce((n, r) => n + (/half/.test(r.name) ? 0.5 : 1), 0);
   const living = d.rooms.filter(r => r.name !== 'garage' && !/porch/.test(r.name)).reduce((a, r) => a + r.rects.reduce((b, q) => b + q.w * q.d, 0), 0);
   const foot = d.rooms.filter(r => (r.level || 0) === 0).reduce((a, r) => a + r.rects.reduce((b, q) => b + q.w * q.d, 0), 0);
   const storeys = Math.max(...d.rooms.map(r => (r.level || 0))) + 1;
@@ -94,7 +94,7 @@ function schemeStats(d) {
 function showIntro() {
   const d = current.data, st = schemeStats(d);
   $('intro-title').textContent = `${cfg.title} — ${current.label}`;
-  $('intro-stats').innerHTML = [['Bedrooms', st.beds], ['Full baths', st.baths], ['Storeys', st.storeys], ['Clear floor, living', st.living.toLocaleString() + ' sf'], ['Clear floor incl. garage', st.foot.toLocaleString() + ' sf']].map(([k, v]) => `<span><b>${v}</b>${k}</span>`).join('');
+  $('intro-stats').innerHTML = [['Bedrooms', st.beds], ['Baths', st.baths], ['Storeys', st.storeys], ['Clear floor, living', st.living.toLocaleString() + ' sf'], ['Clear floor incl. garage', st.foot.toLocaleString() + ' sf']].map(([k, v]) => `<span><b>${v}</b>${k}</span>`).join('');
   $('intro-desc').textContent = d.description || '';
   $('intro').style.display = 'flex';
 }

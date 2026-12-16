@@ -1,5 +1,5 @@
 // 2D plan view drawn on a canvas: walls, openings, room labels with sizes, overall dimensions, furniture.
-import { roomAt } from './builder.js?v=75bb70f';
+import { roomAt } from './builder.js?v=2e7aeab';
 
 export function ftIn(ft) {
   const neg = ft < 0; ft = Math.abs(ft);
@@ -61,9 +61,9 @@ export class Plan2D {
       if (f.type === 'skylight') { g.save(); g.setLineDash([4, 3]); g.strokeStyle = '#5b8db8'; g.lineWidth = 1; g.strokeRect(X(f.x), Y(f.y), f.w * s, f.d * s); g.restore(); continue; }
       if (f.type === 'stair') {
         g.strokeStyle = '#333'; g.lineWidth = 1; g.strokeRect(X(f.x), Y(f.y), f.w * s, f.d * s);
-        const up = f.up || '+y', ax = up[1] === 'x', n = 14;
+        const up = f.up || '+y', ax = up[1] === 'x', flat = f.rise0 !== undefined && f.rise0 === f.rise1, n = flat ? 1 : Math.max(2, Math.round(((f.rise1 === undefined ? 1 : f.rise1) - (f.rise0 || 0)) * 15));
         for (let i = 1; i < n; i++) { g.beginPath(); if (ax) { const x = X(f.x + f.w * i / n); g.moveTo(x, Y(f.y)); g.lineTo(x, Y(f.y + f.d)); } else { const y = Y(f.y + f.d * i / n); g.moveTo(X(f.x), y); g.lineTo(X(f.x + f.w), y); } g.stroke(); }
-        g.font = '10px sans-serif'; g.fillStyle = '#333'; g.textAlign = 'center'; g.fillText('UP ' + up, X(f.x + f.w / 2), Y(f.y + f.d / 2) + 4);
+        g.font = '10px sans-serif'; g.fillStyle = '#333'; g.textAlign = 'center'; if (!flat) g.fillText('UP', X(f.x + f.w / 2), Y(f.y + f.d / 2) + 4);
       } else { g.fillStyle = '#c9c4bb'; g.fillRect(X(f.x), Y(f.y), f.w * s, f.d * s); }
     }
     // walls

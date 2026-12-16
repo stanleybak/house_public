@@ -6,7 +6,12 @@
   },
   {
     "id": "P",
-    "label": "Proposal \u00b7 original layout, renewed",
+    "label": "Proposal · one storey",
     "file": "scheme_P.json"
+  },
+  {
+    "id": "Q",
+    "label": "Proposal · second floor over the bedroom wing",
+    "file": "scheme_Q.json"
   }
 ]
