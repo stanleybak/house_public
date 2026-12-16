@@ -26,6 +26,7 @@ A new bathroom of 38 sf sits on the east side of the bedroom hall, between bedro
 It has no outside wall, so it needs an exhaust fan ducted to the roof.
 Its drain needs a new line cut into the slab, about 12 ft long, to reach the drains of the present baths.
 The hall wall beside it is rebuilt 2 in further east, which widens the bedroom hall from 34 in to 36 in.
+The opening between the living area and the bedroom hall moves 4 ft toward the rear, so that all three bedroom doors and the bath door open off the hall.
 
 **Bedroom 2.**
 Bedroom 2 moves 7 ft 9 in toward the rear of the house, into the south end of the living room.

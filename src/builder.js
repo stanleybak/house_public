@@ -1,7 +1,7 @@
 // Builds the three.js scene for one scheme from the plan JSON plus config.
-import * as THREE from './vendor/three.module.js?v=867f787';
-import { worldBox, worldPlane, boxAt, pointInRect } from './geom.js?v=867f787';
-import { buildFurniture } from './furniture.js?v=867f787';
+import * as THREE from './vendor/three.module.js?v=63de06b';
+import { worldBox, worldPlane, boxAt, pointInRect } from './geom.js?v=63de06b';
+import { buildFurniture } from './furniture.js?v=63de06b';
 
 const EXT_THICK = 0.8; // walls at least this thick are exterior (drawing convention)
 
@@ -596,7 +596,8 @@ function buildRoof(r, cfg, lib) {
     const midA = (eaveA + c) / 2, midY = (eaveY + ridge) / 2;
     const geo = alongY ? worldBox(len, T, L, 5) : worldBox(L, T, len, 5);
     const mats = [lib.m.shingle, lib.m.shingle, lib.m.shingle, lib.m.trim, lib.m.shingle, lib.m.shingle]; // +y top shingle, -y soffit white
-    mats[alongY ? (sign < 0 ? 1 : 0) : (sign < 0 ? 5 : 4)] = lib.m.trim; // fascia face at the eave
+    if (ov >= 0) mats[alongY ? (sign < 0 ? 1 : 0) : (sign < 0 ? 5 : 4)] = lib.m.trim; // fascia face at the eave (a trimmed slope has none)
+    else mats[3] = lib.m.shingle;
     const m = new THREE.Mesh(geo, mats);
     // normal of the slope surface points up and away from the ridge
     const nA = -sign * Math.sin(theta), nY = Math.cos(theta);
