@@ -1,20 +1,20 @@
-import * as THREE from './vendor/three.module.js?v=63de06b';
-import { OrbitControls } from './vendor/OrbitControls.js?v=63de06b';
-import { RoomEnvironment } from './vendor/RoomEnvironment.js?v=63de06b';
-import { EffectComposer } from './vendor/postprocessing/EffectComposer.js?v=63de06b';
-import { RenderPass } from './vendor/postprocessing/RenderPass.js?v=63de06b';
-import { GTAOPass } from './vendor/postprocessing/GTAOPass.js?v=63de06b';
-import { OutputPass } from './vendor/postprocessing/OutputPass.js?v=63de06b';
-import { MaterialLib, PALETTES } from './materials.js?v=63de06b';
-import { buildHouse, buildSite, roomAt, floorAt } from './builder.js?v=63de06b';
-import { WalkControls } from './walk.js?v=63de06b';
-import { Plan2D, ftIn } from './plan2d.js?v=63de06b';
-import { sunDirection } from './sun.js?v=63de06b';
+import * as THREE from './vendor/three.module.js?v=e159717';
+import { OrbitControls } from './vendor/OrbitControls.js?v=e159717';
+import { RoomEnvironment } from './vendor/RoomEnvironment.js?v=e159717';
+import { EffectComposer } from './vendor/postprocessing/EffectComposer.js?v=e159717';
+import { RenderPass } from './vendor/postprocessing/RenderPass.js?v=e159717';
+import { GTAOPass } from './vendor/postprocessing/GTAOPass.js?v=e159717';
+import { OutputPass } from './vendor/postprocessing/OutputPass.js?v=e159717';
+import { MaterialLib, PALETTES } from './materials.js?v=e159717';
+import { buildHouse, buildSite, roomAt, floorAt } from './builder.js?v=e159717';
+import { WalkControls } from './walk.js?v=e159717';
+import { Plan2D, ftIn } from './plan2d.js?v=e159717';
+import { sunDirection } from './sun.js?v=e159717';
 
 const params = new URLSearchParams(location.search + '&' + location.hash.replace(/^#/, ''));
 const $ = id => document.getElementById(id);
 
-async function loadJSON(p) { const r = await fetch(p + '?v=63de06b'); if (!r.ok) throw new Error(p); return r.json(); }
+async function loadJSON(p) { const r = await fetch(p + '?v=e159717'); if (!r.ok) throw new Error(p); return r.json(); }
 
 const cfg = await loadJSON('data/config.json');
 const schemes = await loadJSON('data/schemes.json');
@@ -70,7 +70,7 @@ const site = buildSite(schemes[0].data, cfg, lib, terrain); scene.add(site);
 // build every scheme once; toggle visibility
 for (const s of schemes) { s.built = buildHouse(s.data, cfg, lib); s.built.group.visible = false; scene.add(s.built.group); }
 // built-in items that stay when Staging is off: plumbing fixtures, appliances and fitted storage
-const FIXED_ITEMS = new Set(['toilet', 'vanity', 'tub', 'shower', 'washer', 'dryer', 'utility_sink', 'water_heater', 'furnace', 'fridge', 'range', 'wall_oven', 'cabinet_run', 'upper_cabinets', 'pantry', 'island', 'lockers', 'closet_rod', 'workbench']);
+const FIXED_ITEMS = new Set(['toilet', 'vanity', 'vanity_counter', 'tub', 'shower', 'washer', 'dryer', 'utility_sink', 'water_heater', 'furnace', 'fridge', 'range', 'wall_oven', 'cabinet_run', 'upper_cabinets', 'pantry', 'island', 'lockers', 'closet_rod', 'workbench']);
 let current = schemes.find(s => s.id === (params.get('scheme') || 'P')) || schemes[0];
 
 // ---------- controls

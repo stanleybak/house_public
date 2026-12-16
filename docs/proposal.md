@@ -13,7 +13,7 @@ Directions for walls and windows follow the plan, in which the rear of the house
 
 **Primary suite in the right wing.**
 The primary bedroom (183 sf) stays where it is, and the present master bath and the hall bath beside it are combined into one primary bathroom of 91 sf, which is entered from the bedroom.
-The bathroom has a tub under the existing west window, a separate shower, two sinks and a toilet.
+The bathroom has no tub, at the owner's request, so the north wall takes an 8 ft counter with two basins and a mirror along its full width, and the room has a walk-in shower, a toilet, a linen tower and a bench under the window.
 That window faces the courtyard, so it is reglazed with obscure glass for privacy, and a skylight with a light well through the attic brings daylight to the middle of the room.
 The hall closet stays as it is and opens to the hall, so the bathroom is L-shaped around it.
 The reach-in closet (14 sf) is replaced by two closets of 43 sf together.
@@ -94,7 +94,7 @@ An energy designer has to confirm the layout with a room-by-room load calculatio
 | Radiant heat | Electric mats in the three bathrooms. Not in the wood-floored rooms. |
 | Heat pump | Two ducted cold-climate heat pumps and a heat pump water heater. |
 | Solar | Not included, at the owner's request. The south-west roof slopes stay clear, so an array can be added later. |
-| A big bathroom | Primary bathroom of 91 sf with a skylight. The house keeps three bathrooms. |
+| A big bathroom | Primary bathroom of 91 sf with an 8 ft counter, a walk-in shower and a skylight. The house keeps three bathrooms, and the hall bath has the tub. |
 | More closets and storage | Two primary closets of 43 sf together, deeper closets in bedrooms 2 and 3, hall and linen closets kept, mudroom lockers, pantry wall, garage storage wall. |
 | More natural light in the kitchen | Two skylights over the kitchen, one over the family room, and a wider sink window. |
 | Workshop | Bench and tool storage in the rear recess of the garage, on its own circuit. |
