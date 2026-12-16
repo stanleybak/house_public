@@ -26,15 +26,15 @@ The street windows and the side windows of both bedrooms are placed directly abo
 
 The ground floor of the right wing is rearranged as follows.
 
-- **Stair.** The stair, which has two runs with a landing between them, sits beside the living room and opens off the passage between the living room and the bedroom hall. The lower run rises 7 steps toward the east wall, and the upper run returns 8 steps to the second-floor hall, so that the top of the stair is beside its foot, one floor up. A tall window above the landing takes the position of the living room window that is there today.
+- **Stair.** The stair, which has two runs with a landing between them, sits beside the living room and opens off the passage between the living room and the bedroom hall. The lower run rises 7 steps toward the east wall, and the upper run returns 8 steps to the second-floor hall, so that the top of the stair is beside its foot, one floor up. A tall window (3 ft 10 in wide) is centred on the landing in the east wall, where its sill is 3 ft 9 in above the landing floor.
 - **Bedroom 2.** Bedroom 2 stays on the east wall and keeps both of the east windows that the two present bedrooms have. It is 155 sf (123 sf today), with a main room of 9 ft 10 in by 14 ft 5 in and a desk alcove at the second window. Its closet is under the upper run of the stair and the landing, behind one short pocket door (6 ft 2 in high), where about 9 sf has full height and the rest slopes down to 3 ft 6 in for storage.
 - **Primary bedroom.** The wall between the primary bedroom and the old corner bedroom is removed, so that the bedroom gains a sitting and desk area of 7 ft 3 in by 8 ft 9 in at the front window. The bedroom then measures 247 sf (183 sf today). A closet of 5 ft 11 in by 6 ft 6 in (39 sf) with a sliding door opens off that area.
-- **Half bath.** A half bath of 3 ft 5 in by 6 ft 4 in opens from the start of the bedroom hall. It takes the place of the hall closet and of the east end of the linen closet beside the dining area.
-- **Primary bathroom.** The primary bathroom is 79 sf (91 sf in the one-storey proposal), because the half bath takes its north-east corner, so its counter is 7 ft long instead of 8 ft. It has no skylight, since a floor is above it.
-- **Linen closets.** A linen closet of 2 ft 10 in square stands at the dead end of the bedroom hall, and a 2 ft 6 in wide part of the present linen closet stays beside the dining area.
+- **Half bath.** A half bath of 3 ft 11 in by 4 ft 7 in (18 sf) takes the place of the hall closet and opens from the bedroom hall through a pocket door. It holds a toilet and a 17 in vanity cabinet with a mirrored cabinet above it, so that a child can brush teeth there in the morning. The room meets the code clearances with no width to spare, since the toilet has exactly 15 in on each side and 27 in of clear floor in front of it.
+- **Primary bathroom.** The primary bathroom is 77 sf (91 sf in the one-storey proposal), because the half bath takes its north-east corner, so its counter is 7 ft long instead of 8 ft. It has no skylight, since a floor is above it.
+- **Linen closets.** A linen closet that is 2 ft 10 in square stands at the dead end of the bedroom hall, and the linen closet beside the dining area keeps its present size (6 ft 1 in wide).
 - **Living room.** The living room is 13 ft 2 in by 14 ft 6 in, which is 3 ft 9 in deeper than in the one-storey proposal, because no bedroom is moved into it.
 
-Every existing window and outside door stays where it is, except the living room's southern east window, which is replaced by the taller and narrower window at the stair landing.
+Every existing window and outside door stays where it is, except the living room's southern east window, which is replaced by a taller window centred on the stair landing.
 The kitchen sink window keeps its present width in both versions of the proposal.
 The room in the left rear wing is labelled as the office in this version, so the house has four bedrooms and an office, with three full bathrooms and one half bath.
 
@@ -78,7 +78,7 @@ In addition, the Building Division should state whether a second floor that meet
 
 The first table lists only the lines that differ from the cost table in `docs/proposal.md`, and the second table applies the same three percentage lines to the new subtotal.
 The per-square-foot price for the second floor, the stair price and the high end of the underpinning line ($45k) are the brief's figures, whereas the low end ($5k) is an allowance for the test pits alone.
-The proposal's allowance for closing one east window ($3k to $6k) is kept for the taller stair window, because this option does not close that window, and the primary bathroom line is kept unchanged although the room is 12 sf smaller.
+The proposal's allowance for closing one east window ($3k to $6k) is kept for the taller stair window, because this option does not close that window, and the primary bathroom line is kept unchanged although the room is 14 sf smaller.
 The half bath, the beam and the extra duct work are allowances made for this document, since the brief gives no price for them.
 
 | Item | Low | High |
@@ -114,7 +114,6 @@ With rafter framing over the kitchen and mid-range prices on each line, the tota
 ## What the option gives up
 
 - The right wing has no roof for part of the work, so the family probably has to move out for those months, whereas the one-storey proposal lets the family stay in the left rear wing while the right wing is rebuilt. In addition, the work on site takes longer than the 7 to 9 months given there, because the brief gives 9 to 14 months for adding a floor.
-- The primary bathroom loses its skylight and 12 sf, so its only daylight comes from the courtyard window with obscure glass.
+- The primary bathroom loses its skylight and 14 sf, so its only daylight comes from the courtyard window with obscure glass.
 - The ground floor has a half bath where the one-storey proposal has a full hall bath, so bedroom 2 shares the second-floor bathroom or the bathroom in the left rear wing.
-- The hall closet is replaced by the half bath, and the linen closet beside the dining area shrinks from 7.5 sf to 3 sf.
 - Two of the children's bedrooms are on a different floor from the primary bedroom.
