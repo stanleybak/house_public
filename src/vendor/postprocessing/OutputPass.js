@@ -9,9 +9,9 @@ import {
 	ACESFilmicToneMapping,
 	NeutralToneMapping,
 	SRGBTransfer
-} from '../three.module.js?v=0ef08ec';
-import { Pass, FullScreenQuad } from './Pass.js?v=0ef08ec';
-import { OutputShader } from '../shaders/OutputShader.js?v=0ef08ec';
+} from '../three.module.js?v=af4ac8c';
+import { Pass, FullScreenQuad } from './Pass.js?v=af4ac8c';
+import { OutputShader } from '../shaders/OutputShader.js?v=af4ac8c';
 
 class OutputPass extends Pass {
 

@@ -1,7 +1,7 @@
 // Builds the three.js scene for one scheme from the plan JSON plus config.
-import * as THREE from './vendor/three.module.js?v=0ef08ec';
-import { worldBox, worldPlane, boxAt, pointInRect } from './geom.js?v=0ef08ec';
-import { buildFurniture } from './furniture.js?v=0ef08ec';
+import * as THREE from './vendor/three.module.js?v=af4ac8c';
+import { worldBox, worldPlane, boxAt, pointInRect } from './geom.js?v=af4ac8c';
+import { buildFurniture } from './furniture.js?v=af4ac8c';
 
 const EXT_THICK = 0.8; // walls at least this thick are exterior (drawing convention)
 
@@ -157,9 +157,7 @@ function buildLevel(data, cfg, lib, level, ctx) {
   const roofs = ctx.roofs || cfg.roofs;
   const vaultRooms = data.rooms.filter(r => (r.ceiling_ft || 0) > H + 0.3);
   const ownRoofs = roofs.filter(r => (r.level || 0) <= level);
-  // vault_cap_ft on a room levels the top of its vault into a flat ceiling at that height (the void above carries ducts)
-  const capAt = (x, z) => { const r = vaultRooms.find(r => r.vault_cap_ft && r.rects.some(q => pointInRect(x, z, q, 0.6))); return r ? r.vault_cap_ft : Infinity; };
-  const vaultUnder = (x, z) => { const rh = roofHeightAt(ownRoofs, cfg, x, z); return rh === null ? null : Math.min(capAt(x, z), Math.max(H, rh - level * FFH - 0.78)); };
+  const vaultUnder = (x, z) => { const rh = roofHeightAt(ownRoofs, cfg, x, z); return rh === null ? null : Math.max(H, rh - level * FFH - 0.78); };
   const isVaultAt = (x, z) => vaultRooms.some(r => r.rects.some(q => pointInRect(x, z, q, 0.6)));
   // a wall-like rect that touches a vaulted room grows a sloped extension from H up to the roof underside
   const vaultExtend = (r, mat) => {
@@ -491,11 +489,9 @@ function buildFixture(f, data, cfg, lib, group, roofGroup, colliders, ctx = {}) 
   if (f.type === 'skylight' || f.type === 'solar_panel') {
     // a quad lying on the roof plane; a skylight also shows as a bright opening in the vaulted ceiling below
     const roofs = ctx.roofs || cfg.roofs;
-    const capRoom = (data.rooms || []).find(r => r.vault_cap_ft && r.rects.some(q => pointInRect(f.x + f.w / 2, f.y + f.d / 2, q, 0.6)));
-    const cap = capRoom ? capRoom.vault_cap_ft : Infinity;   // under a flat-topped vault the opening shows in the flat ceiling
     const quad = (off, mat, under) => {
       const cs = [[f.x, f.y], [f.x + f.w, f.y], [f.x + f.w, f.y + f.d], [f.x, f.y + f.d]];
-      const v = []; for (const [x, z] of cs) { const rh = roofHeightAt(roofs, cfg, x, z); if (rh === null) return; v.push(x, (under ? Math.min(cap, Math.max(H, rh - 0.78)) : rh) + off, z); }
+      const v = []; for (const [x, z] of cs) { const rh = roofHeightAt(roofs, cfg, x, z); if (rh === null) return; v.push(x, (under ? Math.max(H, rh - 0.78) : rh) + off, z); }
       const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); g.setIndex([0, 2, 1, 0, 3, 2]); g.computeVertexNormals();
       const m = new THREE.Mesh(g, mat); return m;
     };
