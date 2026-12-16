@@ -1,4 +1,4 @@
-import * as THREE from './vendor/three.module.js?v=4d750ba';
+import * as THREE from './vendor/three.module.js?v=34972d7';
 
 // BoxGeometry whose UVs are scaled so a texture tile keeps a fixed world size on every face.
 // Face order in BoxGeometry: +x, -x, +y, -y, +z, -z; each face has 4 vertices.

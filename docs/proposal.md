@@ -45,8 +45,8 @@ Both rooms keep their flat 8 ft ceiling, since a vault over them was tested in t
 The kitchen layout, the island and the appliance wall stay where they are, since the cabinets and counters in the listing photos are in good condition.
 The flat ceiling over the kitchen and family room is removed so that both rooms open to the underside of the existing centre roof.
 The ridge of that roof is nearer the courtyard wall than the rear wall, so the ceiling is 8 ft at the rear wall, about 10 ft 6 in at the ridge and about 9 ft at the courtyard wall.
-Three skylights on the front roof slope bring daylight into the middle of the house, with two over the kitchen and one over the family room.
-In addition, the sink window is widened from 3 ft 8 in to 6 ft 2 in.
+Three skylights on the front roof slope, which are spaced evenly at 8 ft 4 in from centre to centre, bring daylight into the middle of the house.
+The sink window and the sliding door stay as they are.
 The gas cooktop is replaced by an induction cooktop under a new island hood whose flue runs up to the vaulted ceiling, and the oven tower receives a convection wall oven on a 240 V circuit.
 A pantry wall of full-height cabinets, 6 ft long, replaces the loose sideboard on the dining-area wall beside the kitchen opening.
 
@@ -96,7 +96,7 @@ An energy designer has to confirm the layout with a room-by-room load calculatio
 | Solar | Not included, at the owner's request. The south-west roof slopes stay clear, so an array can be added later. |
 | A big bathroom | Primary bathroom of 91 sf with an 8 ft counter, a walk-in shower and a skylight. The house keeps three bathrooms, and the hall bath has the tub. |
 | More closets and storage | Two primary closets of 43 sf together, deeper closets in bedrooms 2 and 3, hall and linen closets kept, mudroom lockers, pantry wall, garage storage wall. |
-| More natural light in the kitchen | Two skylights over the kitchen, one over the family room, and a wider sink window. |
+| More natural light in the kitchen | Three evenly spaced skylights over the kitchen and family room. |
 | Workshop | Bench and tool storage in the rear recess of the garage, on its own circuit. |
 | Exercise room | Bedroom 4 in the left rear wing, beside its own bath. |
 | Laundry sink | Utility sink beside the stacked washer and dryer in the full-size laundry. |
@@ -146,7 +146,7 @@ The contractor's fee and the contingency are set below the brief's ranges (15 to
 | Right-wing partitions, primary closets, desk nook, bedroom closets and doors | $35k | $60k |
 | One east window closed up | $3k | $6k |
 | Vault over kitchen and family room with three skylights | $45k | $110k |
-| Kitchen: induction cooktop, wall oven, hood, wider window, pantry wall (cabinets kept) | $25k | $45k |
+| Kitchen: induction cooktop, wall oven, hood, pantry wall (cabinets kept) | $21k | $38k |
 | Left rear wing: mudroom, lockers, bedroom door, laundry sink | $12k | $25k |
 | PEX repipe and drain repairs | $15k | $35k |
 | Two ducted heat pumps with new ducts | $30k | $55k |
@@ -158,11 +158,11 @@ The contractor's fee and the contingency are set below the brief's ranges (15 to
 | Garage finishing, doors, floor, workshop, attic platform | $25k | $45k |
 | Flooring repairs, paint, trim | $25k | $45k |
 | Window replacement, rest of the house | $35k | $60k |
-| **Subtotal** | **$439k** | **$820k** |
-| General contractor's conditions and fee (12 to 15%) | $53k | $123k |
-| Design, engineering and permits (10 to 12%) | $49k | $113k |
-| Contingency (12 to 15%) | $65k | $158k |
-| **Total** | **$606k** | **$1.21M** |
+| **Subtotal** | **$435k** | **$813k** |
+| General contractor's conditions and fee (12 to 15%) | $52k | $122k |
+| Design, engineering and permits (10 to 12%) | $49k | $112k |
+| Contingency (12 to 15%) | $64k | $157k |
+| **Total** | **$600k** | **$1.20M** |
 
 With rafter framing and mid-range prices on each line, the total is about $900k.
 The High column of the vault line ($110k) includes re-framing a truss roof.

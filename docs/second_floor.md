@@ -1,46 +1,48 @@
-# Second-floor option: two children's bedrooms over the bedroom wing
+# Second-floor option: two bedrooms over the bedroom wing
 
-This option adds a second floor to the proposal in `docs/proposal.md`, so that the two children's bedrooms can be larger than the 99 sf and 94 sf that the one-storey plan gives them.
-The second floor covers the street-side 26 ft of the right wing (708 sf measured to the outside of the walls), which is the part above the primary suite and the bedroom hall.
-The rear half of the right wing (the office, the living room and the dining area), the kitchen, the family room, the garage and the left rear wing stay at one storey.
-The option appears as "Proposal · second floor over the bedroom wing" in the viewer's scheme menu, and its edits are listed in the function `second_floor` in `scripts/build_proposal.py`.
+This option adds a second floor to the proposal in `docs/proposal.md`, so that the house gains two large bedrooms and a bathroom upstairs while the primary bedroom and one more bedroom stay on the ground floor.
+The second floor covers the street-side 33 ft of the right wing (896 sf measured to the outside of the walls), which is the part above the primary suite, the bedroom hall, bedroom 2 and the stair.
+The rear 15 ft of the right wing (the living room and most of the dining area), the kitchen, the family room, the garage and the left rear wing stay at one storey.
+The option appears as "Proposal · second floor over the bedroom wing" in the viewer's version menu, and its edits are listed in the function `second_floor` in `scripts/build_proposal.py`.
 Everything that this document does not mention is the same as in `docs/proposal.md`.
 
 ## What changes
 
-### Upstairs
+### Second floor
 
 | Room | Size | Notes |
 |---|---|---|
-| Bedroom 2 | 172 sf | 12 ft 3 in by 11 ft 9 in, plus a 5 ft 6 in by 5 ft entry area; windows to the street and the courtyard side; 20 sf closet |
-| Bedroom 3 | 151 sf | 12 ft 10 in by 11 ft 9 in; windows to the street and the east side; 22 sf closet |
-| Bathroom | 74 sf | 6 ft counter with two sinks, tub with shower, toilet, window with obscure glass |
-| Linen closet | 14 sf | opens to the hall |
-| Hall | 55 sf | 4 ft 4 in wide |
+| Bedroom 3 | 236 sf | main room 12 ft 6 in by 11 ft 9 in at the street, a 9 ft 10 in by 6 ft 6 in area behind it, and a desk nook at a side window; closet 4 ft 9 in by 4 ft 11 in (23 sf) |
+| Bedroom 4 | 236 sf | the mirror image of bedroom 3, with the same closet and desk nook |
+| Bathroom | 69 sf | 9 ft 10 in by 7 ft 1 in; 6 ft counter with two sinks, tub with a shower, toilet, window with obscure glass |
+| Linen closets | 10 sf and 9 sf | one at each end of the hall, each 4 ft 10 in wide with double doors |
+| Hall | 70 sf | 4 ft 10 in wide; the two bedroom doors face each other across it |
 
-The upstairs bathroom sits above the primary bathroom, so its drains can join the same stack.
-The two bedrooms sit above the primary bedroom, the desk nook and the second primary closet, and their street windows are placed directly above the two street windows of the ground floor.
+The two bedrooms are mirror images of each other about the hall, so neither child has the smaller room.
+The tub and the toilet stand against the wall that sits at the rear edge of the primary bathroom below, so their drains reach the same stack through a short run in the floor.
+The street windows and the side windows of both bedrooms are placed directly above ground-floor windows.
 
-### Downstairs
+### Ground floor
 
-The space that bedroom 2, the hall bath and bedroom 3 take in the one-storey plan is used as follows.
+The space that the three bedrooms on the east side of the right wing take today is used as follows.
 
-- **Stair.** The stair, which has two runs with a landing between them, takes the place of the hall bath. The foot of the stair is at the dining end of the bedroom hall, beside the office door, so that the children do not pass the primary bedroom door on the way up. The lower run rises 7 steps toward the east wall, and the upper run returns 8 steps to the upstairs hall, so that the top of the stair is beside its foot, one floor up. A window in the east wall above the landing gives daylight to both runs.
-- **Office.** The room that the one-storey plan calls bedroom 2 becomes the office (99 sf, 9 ft 8 in by 10 ft 2 in), which keeps its door and its window, although it loses its closet because the stair takes that space.
-- **Half bath.** A half bath (28 sf) with a toilet and a sink opens from the bedroom hall beside the stair.
-- **Primary closet.** The second primary closet grows from 27 sf to 88 sf, because it takes the rest of the old bedroom 3, and it keeps that room's east window.
+- **Stair.** The stair, which has two runs with a landing between them, sits beside the living room and opens off the passage between the living room and the bedroom hall. The lower run rises 7 steps toward the east wall, and the upper run returns 8 steps to the second-floor hall, so that the top of the stair is beside its foot, one floor up. A tall window above the landing takes the position of the living room window that is there today.
+- **Bedroom 2.** Bedroom 2 stays on the east wall and keeps both of the east windows that the two present bedrooms have. It is 155 sf (123 sf today), with a main room of 9 ft 10 in by 14 ft 5 in and a desk alcove at the second window. Its closet is under the upper run of the stair and the landing, behind one sliding door, where about 9 sf has full height and the rest slopes down to 3 ft 6 in for storage.
+- **Primary bedroom.** The wall between the primary bedroom and the old corner bedroom is removed, so that the bedroom (183 sf) gains a sitting and desk area of 7 ft 3 in by 8 ft 9 in at the front window and measures 247 sf in all. A closet of 5 ft 11 in by 6 ft 6 in (39 sf) with a sliding door opens off that area.
+- **Half bath.** A half bath of 3 ft 5 in by 6 ft 4 in opens from the start of the bedroom hall. It takes the place of the hall closet and of the east end of the linen closet beside the dining area.
+- **Primary bathroom.** The primary bathroom is 79 sf (91 sf in the one-storey proposal), because the half bath takes its north-east corner, and its counter is 7 ft long. It has no skylight, since a floor is above it.
+- **Linen closets.** A linen closet of 2 ft 10 in square stands at the dead end of the bedroom hall, and a 2 ft 6 in wide part of the present linen closet stays beside the dining area.
+- **Living room.** The living room is 13 ft 2 in by 14 ft 6 in, which is 3 ft 9 in deeper than in the one-storey proposal, because no bedroom is moved into it.
 
-The primary bedroom, the desk nook and the first primary closet are unchanged.
-The primary bathroom loses its skylight, since a floor is now above it, although it keeps its window.
-The living room stays at 13 ft 2 in by 10 ft 9 in, and the dining area is unchanged.
-
-The house then has four bedrooms and an office, with three full bathrooms and one half bath.
+Every existing window and outside door stays where it is, with one exception, which is the living room's east window at the stair landing.
+The kitchen sink window keeps its present width in both versions of the proposal.
+The room in the left rear wing is labelled as the office in this version, so the house has four bedrooms and an office, with three full bathrooms and one half bath.
 
 ## Outside
 
-Only the street half of the right wing rises, and its new roof is a gable to the street at the same 4-in-12 pitch as the roof it replaces.
-The ridge is about 23 ft above the ground, against a 35 ft limit.
-The rear half of the right wing keeps its present roof, which ends against the new rear wall of the second floor.
+Only the street-side 33 ft of the right wing rises, and its new roof is a gable to the street at the same 4-in-12 pitch as the roof that it replaces.
+The ridge is about 23 ft above the ground, whereas the limit is 35 ft.
+The rear part of the right wing keeps its present roof, which ends against the new rear wall of the second floor.
 The ground floor keeps its brick on the street side, and the second floor is sided.
 The research brief recommends setting a second storey back from the street wall so that a band of the low roof remains.
 This option does not do that, because a setback would put the new street wall over the middle of the primary bedroom, where it would need posts and new footings.
@@ -49,20 +51,12 @@ An architect may add a shallow roof band at the floor line across the street fac
 ## Structure and services
 
 - **Footings.** The second floor stands on the existing outside walls of the right wing on three sides. An engineer has to dig two or three test pits beside those walls before design, because the brief reports that about 40% of ranches of this age need underpinning for a second storey.
-- **Rear wall.** The rear wall of the second floor stands above the line of the wall between the primary bathroom and the dining area, which continues as the wall between the stair and the office. That line needs a beam and probably new footings cut into the slab, since it does not carry a storey today.
+- **Rear wall.** The rear wall of the second floor crosses the open living and dining area, where no wall stands today. It therefore needs a beam of about 16 ft with posts and new footings cut into the slab, and the wall between the living room and the stair can hide one of the posts.
 - **Floor framing.** The two walls of the bedroom hall run from front to back under the middle of the new floor, so the floor joists can span about 12 ft on the west side and about 10 ft on the east side if the engineer accepts those walls as bearing lines.
-- **Stair size.** The model draws 15 risers of 7.4 in, treads of 10 in on the upper run and 11.5 in on the lower run, and a clear width of 3 ft 7 in. The landing is 3 ft deep in the model, which is less than the stair width, so the architect will probably need to take about 7 in more from the half bath or the office.
-- **Heating and cooling.** The attic over the bedroom hall is removed, so the right-wing air handler of the one-storey proposal moves to the new attic above the second floor. It supplies the upstairs rooms through ceiling ducts, and it supplies the primary suite, the office and the hall through ducts that run in the new floor framing. The living room and dining area keep their own attic, so their ceiling ducts stay there and are fed by a trunk that drops from the air handler in the new attic.
-- **Plumbing.** The upstairs bathroom drains into the stack of the primary bathroom. The half bath needs a new drain line under the slab, which is about the same trench that the hall bath needed in the one-storey proposal.
-
-## Points from the design review
-
-A review of the rendered model raised four points that the drawings leave open for the architect.
-
-- **Half bath door.** The half bath door is opposite the primary bedroom door in a hall that is 3 ft wide, so a guest who uses the half bath stands at the bedroom door.
-- **Upstairs hall.** The upstairs hall has no window of its own, because the ridge of the lower rear roof meets the rear wall at window height. Due to this, the architect should price a roof window or a sun tunnel over the hall.
-- **Second primary closet.** The long part of the second primary closet is 4 ft 2 in wide, which leaves an aisle of about 27 in beside the hanging rod, although 36 in is the usual aisle for a walk-in closet.
-- **Street face.** The street wall of the right wing, which is 27 ft wide, becomes two storeys tall with four windows, so wider upstairs windows or a shallow roof band at the floor line would reduce the blank siding.
+- **Stair size.** The model draws 15 risers of 7.4 in, treads of 10 in on the upper run and 11.5 in on the lower run, and a clear width of 3 ft 4 in. The landing is 3 ft 2 in deep in the model, which is 2 in less than the stair width, so the architect has to find those 2 in.
+- **Heating and cooling.** The attic over the bedroom hall is removed, so the right-wing air handler of the one-storey proposal moves to the new attic above the second floor. It supplies the second-floor rooms through ceiling ducts, and it supplies the ground-floor bedrooms through ducts that drop inside a closet corner and run in the new floor framing. A return grille on each floor, a lined return duct and a variable-speed fan keep the system quieter than the single return in the bedroom hall today.
+- **Attic access.** A pull-down stair in the ceiling of the second-floor hall gives a technician a clear path to the air handler, which a hatch inside a linen closet would not.
+- **Plumbing.** The second-floor bathroom drains into the stack of the primary bathroom. The half bath stands next to the primary bathroom, so its drain needs only a short new line under the slab.
 
 ## Zoning
 
@@ -71,45 +65,54 @@ The second floor is set back at least the required distance on all four sides, s
 | Yard | Required | At the second floor |
 |---|---|---|
 | Front | 40 ft | 43.2 ft (the existing street wall) |
-| Rear | 60 ft | about 67 ft (the new rear wall is 22 ft in front of the house's rear wall, which is about 45 ft from the rear line) |
+| Rear | 60 ft | about 60 ft (the new rear wall is 15 ft in front of the house's rear wall, which is about 45 ft from the rear line) |
 | East side | 20 ft | about 30 ft (scaled from the survey, which does not dimension it) |
 | West side | 20 ft | more than 60 ft |
 
 The footprint and the lot coverage (16.1%) do not change.
-The two scaled distances have to be confirmed on an updated survey before the application.
+The rear distance has no margin, since it rests on a 45 ft figure that is scaled from the survey, so an updated survey has to confirm it before design, and the rear wall moves toward the street by whatever the survey takes away.
 In addition, the Building Division should state whether a second floor that meets every yard is treated as conforming work when the house has two nonconforming yards elsewhere.
 
 ## Cost
 
 The first table lists only the lines that differ from the cost table in `docs/proposal.md`, and the second table applies the same three percentage lines to the new subtotal.
 The per-square-foot price for the second floor, the stair price and the underpinning range are the brief's figures.
-The half bath and the extra duct work are allowances made for this document, since the brief gives no price for either.
+The half bath, the beam and the extra duct work are allowances made for this document, since the brief gives no price for them.
 
 | Item | Low | High |
 |---|---|---|
-| Second floor, finished, 708 sf at $235 to $375 per sf (includes the upstairs bathroom and the new roof) | $166k | $266k |
+| Second floor, finished, 896 sf at $235 to $375 per sf (includes the second-floor bathroom and the new roof) | $211k | $336k |
 | Stair | $22k | $38k |
 | Test pits, and underpinning if the pits show it is needed | $5k | $45k |
-| Half bath, with its drain line | $15k | $25k |
+| Beam, posts and footings under the new rear wall | $8k | $20k |
+| Half bath | $15k | $25k |
 | Ducts in the floor framing and a larger right-wing heat pump | $12k | $20k |
 | Removed: new hall bath on the ground floor | -$45k | -$75k |
 | Removed: skylight over the primary bathroom | -$5k | -$9k |
-| **Change to the subtotal** | **+$170k** | **+$310k** |
+| **Change to the subtotal** | **+$223k** | **+$400k** |
 
 | | Low | High |
 |---|---|---|
-| Subtotal, one-storey proposal | $439k | $820k |
-| **Subtotal with the second floor** | **$609k** | **$1.13M** |
-| General contractor's conditions and fee (12 to 15%) | $73k | $170k |
-| Design, engineering and permits (10 to 12%) | $68k | $156k |
-| Contingency (12 to 15%) | $90k | $218k |
-| **Total** | **$840k** | **$1.67M** |
+| Subtotal, one-storey proposal | $435k | $813k |
+| **Subtotal with the second floor** | **$658k** | **$1.21M** |
+| General contractor's conditions and fee (12 to 15%) | $79k | $182k |
+| Design, engineering and permits (10 to 12%) | $74k | $167k |
+| Contingency (12 to 15%) | $97k | $234k |
+| **Total** | **$908k** | **$1.80M** |
 
-With rafter framing over the kitchen and mid-range prices on each line, the total is about $1.25M, which is about $350k more than the one-storey proposal.
+With rafter framing over the kitchen and mid-range prices on each line, the total is about $1.34M, which is about $445k more than the one-storey proposal.
+
+## Points for the architect
+
+- **Second-floor hall.** The second-floor hall has no window of its own, because closets stand at both of its ends. Due to this, the architect should price a roof window or a sun tunnel over the hall.
+- **Street face.** The street wall of the right wing, which is 27 ft wide, becomes two storeys tall with four windows, so wider second-floor windows or a shallow roof band at the floor line would reduce the blank siding.
+- **Sound.** Bedroom 3 is above the primary bedroom, so the new floor needs sound insulation and a resilient ceiling below.
+- **Second-floor laundry.** The linen closet at the rear end of the second-floor hall shares a wall with the bathroom, so a plumber can rough in a supply, a drain and a floor pan there now, which keeps a stacked washer and dryer possible later.
 
 ## What the option gives up
 
-- The right wing has no roof for part of the work, so the family has to live in bedroom 4 and the left rear wing for longer than in the one-storey sequence. In addition, the work on site takes longer than the 7 to 9 months given in `docs/proposal.md`, because the brief gives 9 to 14 months for adding a storey.
-- The primary bathroom loses its skylight, so its only daylight comes from the courtyard window with obscure glass.
-- The ground floor has a half bath where the one-storey proposal has a full hall bath, so an overnight guest in the office would use the bathroom of bedroom 4 or the upstairs bathroom.
-- The children's bedrooms are on a different floor from the primary bedroom.
+- The right wing has no roof for part of the work, so the family cannot live in that wing during it, whereas the one-storey sequence in `docs/proposal.md` lets the family stay in the left rear wing. In addition, the work on site takes longer than the 7 to 9 months given there, because the brief gives 9 to 14 months for adding a storey.
+- The primary bathroom loses its skylight and 12 sf, so its only daylight comes from the courtyard window with obscure glass.
+- The ground floor has a half bath where the one-storey proposal has a full hall bath, so bedroom 2 shares the second-floor bathroom or the bathroom in the left rear wing.
+- The hall closet is replaced by the half bath, and the linen closet beside the dining area shrinks from 7.5 sf to 3 sf.
+- Two of the children's bedrooms are on a different floor from the primary bedroom.

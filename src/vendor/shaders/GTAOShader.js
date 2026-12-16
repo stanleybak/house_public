@@ -4,7 +4,7 @@ import {
 	RepeatWrapping,
 	Vector2,
 	Vector3,
-} from '../three.module.js?v=4d750ba';
+} from '../three.module.js?v=34972d7';
 
 /**
  * References:

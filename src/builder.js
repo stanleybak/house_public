@@ -1,7 +1,7 @@
 // Builds the three.js scene for one scheme from the plan JSON plus config.
-import * as THREE from './vendor/three.module.js?v=4d750ba';
-import { worldBox, worldPlane, boxAt, pointInRect } from './geom.js?v=4d750ba';
-import { buildFurniture } from './furniture.js?v=4d750ba';
+import * as THREE from './vendor/three.module.js?v=34972d7';
+import { worldBox, worldPlane, boxAt, pointInRect } from './geom.js?v=34972d7';
+import { buildFurniture } from './furniture.js?v=34972d7';
 
 const EXT_THICK = 0.8; // walls at least this thick are exterior (drawing convention)
 
@@ -53,6 +53,8 @@ export function floorAt(data, cfg, x, z, feetY, terrain = null) {
     if (r.no_floor || r.type === 'stair_void') continue;
     for (const q of r.rects) if (pointInRect(x, z, q, 0.05)) { cands.push((r.level || 0) * FFH); break; }
   }
+  // a doorway is floor too: without this, the strip under a door between two upstairs rooms had no floor and the walker fell through
+  for (const o of data.openings || []) if (o.type !== 'window' && pointInRect(x, z, o, 0.05)) cands.push((o.level || 0) * FFH);
   for (const f of data.fixtures || []) {
     if (f.type !== 'stair' || !pointInRect(x, z, f, 0.05)) continue;
     const up = f.up || '+y';
@@ -202,8 +204,9 @@ function buildLevel(data, cfg, lib, level, ctx) {
       case 'garage_door': head = cfg.garage_door_height; break;
       default: head = cfg.interior_door_height;
     }
+    if (o.sill !== undefined) sill = o.sill; if (o.head !== undefined) head = o.head; // e.g. a tall stair window
     // header
-    wallBox(data, cfg, lib, o, head, H, group, null); vaultExtend(o, lib.m.paint);
+    if (head < H) wallBox(data, cfg, lib, o, head, H, group, null); vaultExtend(o, lib.m.paint);
     // sill wall (windows) or foundation stub (exterior doors)
     if (sill !== null) wallBox(data, cfg, lib, o, base, sill, group, colliders);
     else if (exterior) wallBox(data, cfg, lib, o, base, 0, group, null);
@@ -449,13 +452,15 @@ function buildFixture(f, data, cfg, lib, group, roofGroup, colliders, ctx = {}) 
     // rise0/rise1 (fractions of the storey) make a partial run; equal values make a flat landing
     const up = f.up || '+y', alongX = up[1] === 'x', L = alongX ? f.w : f.d;
     const r0 = f.rise0 || 0, r1 = f.rise1 === undefined ? 1 : f.rise1, h0 = r0 * FFH, dh = (r1 - r0) * FFH;
-    if (dh < 0.01) { const m = new THREE.Mesh(new THREE.BoxGeometry(f.w, h0, f.d), lib.m.woodStep || lib.m.darkWood); m.position.set(f.x + f.w / 2, h0 / 2, f.y + f.d / 2); m.castShadow = m.receiveShadow = true; group.add(m); return; }
+    const T = f.soffit ? 0.6 : null; // slab thickness when the space below is open
+    if (dh < 0.01) { const hh = T || h0; const m = new THREE.Mesh(new THREE.BoxGeometry(f.w, hh, f.d), lib.m.woodStep || lib.m.darkWood); m.position.set(f.x + f.w / 2, h0 - hh / 2, f.y + f.d / 2); m.castShadow = m.receiveShadow = true; group.add(m); return; }
     const n = Math.max(1, Math.round(dh / 0.62)), rise = dh / n, run = L / n;
     for (let i = 0; i < n; i++) {
       const t0 = i * run, h = h0 + (i + 1) * rise;
-      const m = new THREE.Mesh(new THREE.BoxGeometry(alongX ? run : f.w, h, alongX ? f.d : run), i % 2 ? lib.m.darkWood : lib.m.woodStep || lib.m.darkWood);
+      const hh = T ? Math.min(h, T + rise) : h;
+      const m = new THREE.Mesh(new THREE.BoxGeometry(alongX ? run : f.w, hh, alongX ? f.d : run), i % 2 ? lib.m.darkWood : lib.m.woodStep || lib.m.darkWood);
       const along = up[0] === '+' ? t0 + run / 2 : L - t0 - run / 2;
-      m.position.set(alongX ? f.x + along : f.x + f.w / 2, h / 2, alongX ? f.y + f.d / 2 : f.y + along);
+      m.position.set(alongX ? f.x + along : f.x + f.w / 2, h - hh / 2, alongX ? f.y + f.d / 2 : f.y + along);
       m.castShadow = m.receiveShadow = true; group.add(m);
     }
     // handrail on one side

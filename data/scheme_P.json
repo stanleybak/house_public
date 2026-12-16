@@ -162,7 +162,7 @@
 {
 "x":34.73,
 "y":19.68,
-"w":3.27,
+"w":5.77,
 "d":0.87,
 "thickness_ft":0.87
 },
@@ -391,11 +391,11 @@
 "thickness_ft":0.5
 },
 {
-"x":47.7,
+"x":46.75,
 "y":1.21,
-"w":0.31,
+"w":1.26,
 "d":0.84,
-"thickness_ft":0.31
+"thickness_ft":0.84
 },
 {
 "x":22.87,
@@ -756,6 +756,16 @@
 "note":"primary bath window, obscure glass"
 },
 {
+"x":40.5,
+"y":19.68,
+"w":3.63,
+"d":0.87,
+"type":"window",
+"wall_axis":"x",
+"width_ft":3.63,
+"note":"kitchen sink window"
+},
+{
 "x":27.37,
 "y":19.68,
 "w":7.36,
@@ -824,11 +834,11 @@
 {
 "x":40.5,
 "y":1.21,
-"w":7.2,
+"w":6.25,
 "d":0.84,
 "type":"sliding_glass_door",
 "wall_axis":"x",
-"width_ft":7.2
+"width_ft":6.25
 },
 {
 "x":4.35,
@@ -939,16 +949,6 @@
 "wall_axis":"y",
 "width_ft":2.5,
 "note":"bedroom 4"
-},
-{
-"x":38.0,
-"y":19.68,
-"w":6.13,
-"d":0.87,
-"type":"window",
-"wall_axis":"x",
-"width_ft":6.13,
-"note":"kitchen sink window, widened"
 },
 {
 "x":60.37,
@@ -1436,21 +1436,21 @@
 },
 {
 "type":"skylight",
-"x":39.3,
+"x":25.83,
 "y":15.0,
 "w":2.5,
 "d":3.8
 },
 {
 "type":"skylight",
-"x":44.2,
+"x":34.2,
 "y":15.0,
 "w":2.5,
 "d":3.8
 },
 {
 "type":"skylight",
-"x":27.5,
+"x":42.57,
 "y":15.0,
 "w":2.5,
 "d":3.8
