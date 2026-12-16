@@ -14,12 +14,12 @@ Everything that this document does not mention is the same as in `docs/proposal.
 |---|---|---|
 | Bedroom 3 | 236 sf | main room 12 ft 6 in by 11 ft 9 in at the street, a 9 ft 10 in by 6 ft 6 in area behind it, and a desk nook at a side window; closet 4 ft 9 in by 4 ft 11 in (23 sf) |
 | Bedroom 4 | 236 sf | the mirror image of bedroom 3, with the same closet and desk nook |
-| Bathroom | 69 sf | 9 ft 10 in by 7 ft 1 in; 6 ft counter with two sinks, tub with a shower, toilet, window with obscure glass |
+| Bathroom | 69 sf | 9 ft 10 in by 7 ft 1 in; tub with a shower in a 5 ft alcove on the rear wall, toilet beside the alcove, 6 ft counter with two sinks on the opposite wall, linen cabinet, pocket door, window with obscure glass |
 | Linen closets | 10 sf and 9 sf | one at each end of the hall, each 4 ft 10 in wide with double doors |
 | Hall | 70 sf | 4 ft 10 in wide; the two bedroom doors face each other across it |
 
 The two bedrooms are mirror images of each other about the hall, so neither child has the smaller room.
-The tub and the toilet stand against the wall that sits at the rear edge of the primary bathroom below, so their drains reach the same stack through a short run in the floor.
+The counter stands against the wall that sits at the rear edge of the primary bathroom below, so its drains are next to the stack of that bathroom. The tub and the toilet stand against the rear wall, so their drains run about 6 ft in the floor framing to reach the same stack.
 The street windows and the side windows of both bedrooms are placed directly above ground-floor windows.
 
 ### Ground floor
@@ -30,7 +30,7 @@ The ground floor of the right wing is rearranged as follows.
 - **Bedroom 2.** Bedroom 2 stays on the east wall and keeps both of the east windows that the two present bedrooms have. It is 155 sf (123 sf today), with a main room of 9 ft 10 in by 14 ft 5 in and a desk alcove at the second window. Its closet is under the upper run of the stair and the landing, behind one short pocket door (6 ft 2 in high), where about 9 sf has full height and the rest slopes down to 3 ft 6 in for storage.
 - **Primary bedroom.** The wall between the primary bedroom and the old corner bedroom is removed, so that the bedroom gains a sitting and desk area of 7 ft 3 in by 8 ft 9 in at the front window. The bedroom then measures 247 sf (183 sf today). A closet of 5 ft 11 in by 6 ft 6 in (39 sf) with a sliding door opens off that area.
 - **Half bath.** A half bath of 3 ft 11 in by 4 ft 7 in (18 sf) takes the place of the hall closet and opens from the bedroom hall through a pocket door. It holds a toilet and a 17 in vanity cabinet with a mirrored cabinet above it, so that a child can brush teeth there in the morning. The room meets the code clearances with no width to spare, since the toilet has exactly 15 in on each side and 27 in of clear floor in front of it.
-- **Primary bathroom.** The primary bathroom is 77 sf (91 sf in the one-storey proposal), because the half bath takes its north-east corner, so its counter is 7 ft long instead of 8 ft. It has no skylight, since a floor is above it.
+- **Primary bathroom.** The primary bathroom is 77 sf (91 sf in the one-storey proposal), because the half bath takes its north-east corner, so its counter is 7 ft long instead of 8 ft. The toilet stands against the window wall, which leaves 2 ft 8 in of clear floor between it and the counter. The bathroom has no skylight, since a floor is above it.
 - **Linen closets.** A linen closet that is 2 ft 10 in square stands at the dead end of the bedroom hall, and the linen closet beside the dining area keeps its present size (6 ft 1 in wide).
 - **Living room.** The living room is 13 ft 2 in by 14 ft 6 in, which is 3 ft 9 in deeper than in the one-storey proposal, because no bedroom is moved into it.
 

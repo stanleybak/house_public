@@ -1,7 +1,7 @@
 // Builds the three.js scene for one scheme from the plan JSON plus config.
-import * as THREE from './vendor/three.module.js?v=3d38898';
-import { worldBox, worldPlane, boxAt, pointInRect } from './geom.js?v=3d38898';
-import { buildFurniture } from './furniture.js?v=3d38898';
+import * as THREE from './vendor/three.module.js?v=d8baf64';
+import { worldBox, worldPlane, boxAt, pointInRect } from './geom.js?v=d8baf64';
+import { buildFurniture } from './furniture.js?v=d8baf64';
 
 const EXT_THICK = 0.8; // walls at least this thick are exterior (drawing convention)
 
@@ -251,12 +251,12 @@ function buildLevel(data, cfg, lib, level, ctx) {
       thinBox(pivot, hingeSign * w / 2, head * 0.7, 0.075, w * 0.7, head * 0.3, 0.01, lib.m.white, false);
       thinBox(pivot, hingeSign * w / 2, head * 0.3, 0.075, w * 0.7, head * 0.35, 0.01, lib.m.white, false);
       thinBox(pivot, hingeSign * (w - 0.3), 3.0, 0.12, 0.15, 0.15, 0.1, lib.m.steel, false);
-      doors.push({ pivot, kind: 'swing', openAngle: intoSign * hingeSign * Math.PI / 2 * -1, world: new THREE.Vector3(cx, 0, cz), angle: 0 });
+      doors.push({ pivot, kind: 'swing', openAngle: intoSign * hingeSign * Math.PI / 2 * -1, world: new THREE.Vector3(cx, 0, cz), angle: 0, range: o.type === 'closet_door' ? 3 : undefined }); // closet doors open only when you walk right up to them
       return leaf;
     };
     const slidePanel = (xc, w, h, zoff, mat, slideDir) => {
       const p = thinBox(local, xc, h / 2, zoff, w, h, 0.1, mat);
-      if (slideDir) doors.push({ mesh: p, kind: 'slide', home: xc, slideDist: slideDir * w, world: new THREE.Vector3(cx, 0, cz), t: 0 });
+      if (slideDir) doors.push({ mesh: p, kind: 'slide', home: xc, slideDist: slideDir * w, world: new THREE.Vector3(cx, 0, cz), t: 0, range: o.type === 'closet_door' ? 3 : undefined });
       return p;
     };
     const intoSign = (() => {
