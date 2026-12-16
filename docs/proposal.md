@@ -19,12 +19,13 @@ The reach-in closet (14 sf) is replaced by a walk-in closet of 33 sf, 4 ft wide 
 **New hall bath.**
 A new bathroom of 41 sf sits on the east side of the bedroom hall, between bedroom 2 and bedroom 3, with a tub, a toilet and a sink.
 It has no outside wall, so it needs an exhaust fan ducted to the roof.
+The hall wall beside it is rebuilt 2 in further east, which widens the bedroom hall from 34 in to 36 in.
 Its drain needs a new line cut into the slab, about 12 ft long, to reach the drains of the present baths.
 
 **Bedroom 2.**
 The north wall of bedroom 2 moves 5 ft 3 in into the living room, and the room's south end gives way to the new bath and the closets.
 The bedroom is 118 sf (123 sf today) with a closet of 15 sf (7 sf today), and it takes over the living room's southern east window.
-A new window of 3 ft 10 in replaces the present 7 ft 8 in window on the east wall, because the old opening would cross the new closet wall.
+A new window of 3 ft 10 in, set 3 ft south of that one, replaces the present 7 ft 8 in window on the east wall, because the old opening would cross the new closet wall.
 
 **Bedroom 3.**
 Bedroom 3 becomes 8 ft 8 in wide and 11 ft 8 in deep (101 sf, 140 sf today), and its closet grows from 7 sf to 15 sf.
@@ -33,7 +34,7 @@ Moving it requires cutting and patching the brick front, and the two front windo
 
 **Living and dining rooms.**
 The living room is 13 ft 2 in by 13 ft 3 in after bedroom 2 moves north (18 ft 6 in deep today), and it stays open to the dining area.
-Both rooms keep their flat 8 ft ceiling, because the owner judged that a vault over them looked wrong in the model.
+Both rooms keep their flat 8 ft ceiling, since a vault over them was tested in the model and dropped at the owner's request.
 
 **Kitchen and family room.**
 The kitchen layout, the island and the appliance wall stay where they are, since the cabinets and counters in the listing photos are in good condition.
@@ -73,11 +74,10 @@ The vault removes the attic over the kitchen and family room, although a flat-ce
 The proposal therefore replaces the single furnace with two small ducted heat pump air handlers, one in each remaining attic.
 
 - **Right wing.** The air handler sits above the bedroom hall and supplies the three bedrooms, the two baths, the dining area and the living room through ceiling ducts, as the present system does.
-- **Left rear wing and centre.** The air handler sits above the laundry and mudroom and supplies bedroom 4 and the bath through ceiling ducts. It supplies the family room and kitchen through registers set high in the family room's west wall.
-- **Returns.** Each air handler has one central return grille in the ceiling below it (the bedroom hall in the right wing, the mudroom in the left rear wing), and the bedroom doors are undercut or fitted with transfer grilles.
+- **Left rear wing and centre.** The air handler sits under the ridge of the centre roof, above the wall between bedroom 4 and its bath, where the attic is about 3 ft high. It supplies bedroom 4 and the bath through ceiling ducts and the family room through registers set high in the family room's west wall. The kitchen is about 25 ft from those registers, so it probably needs its own wall-mounted ductless unit above the opening to the dining area.
+- **Returns.** Each air handler has one central return grille in the ceiling near it (the bedroom hall in the right wing, the family room's west side in the left rear wing), and the bedroom doors are undercut or fitted with transfer grilles.
 
 The ducts are sealed and buried in the new attic insulation, whereas the vaulted roof has no attic and is insulated along the rafters.
-If the engineer finds that a wall register cannot reach the far end of the kitchen, a wall-mounted ductless unit above the kitchen's dining-side opening is the usual addition.
 An energy designer has to confirm the layout with a room-by-room load calculation.
 
 ## How it meets the wish list
@@ -161,7 +161,7 @@ The contractor's fee and the contingency are set below the brief's ranges (15 to
 | Contingency (12 to 15%) | $67k | $162k |
 | **Total** | **$625k** | **$1.24M** |
 
-With rafter framing and mid-range prices on each line, the total is about $900k.
+With rafter framing and mid-range prices on each line, the total is about $930k.
 The High column of the vault line ($110k) includes re-framing a truss roof.
 The window replacement, the solar array and the garage finishing ($79k to $130k together before markups) can each be deferred without affecting the rest.
 The PSEG Long Island heat pump rebate ($4,000) and the New York solar credit (up to $5,000) are not deducted.

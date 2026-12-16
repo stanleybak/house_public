@@ -1,9 +1,9 @@
 // Small parametric furniture library. Each item: {type, x, y, w, d, rot (deg, optional), room (optional), opts}
 // x,y,w,d is the plan footprint rectangle (feet) before rotation; rot rotates about the footprint centre.
-import * as THREE from './vendor/three.module.js?v=d39b1e0';
-import { OBJLoader } from './vendor/OBJLoader.js?v=d39b1e0';
-import { MTLLoader } from './vendor/MTLLoader.js?v=d39b1e0';
-import { GLTFLoader } from './vendor/GLTFLoader.js?v=d39b1e0';
+import * as THREE from './vendor/three.module.js?v=20bfd02';
+import { OBJLoader } from './vendor/OBJLoader.js?v=20bfd02';
+import { MTLLoader } from './vendor/MTLLoader.js?v=20bfd02';
+import { GLTFLoader } from './vendor/GLTFLoader.js?v=20bfd02';
 
 // Real models (Kenney Furniture Kit and Car Kit, CC0, in assets/models) replace the parametric shapes once
 // loaded. flip: the model's back is at +z, so turn it to match this library's convention (back at -z).
@@ -26,10 +26,10 @@ function loadModel(key) {
   if (modelCache[key]) return modelCache[key];
   // files are served as .txt / .gltf.json so any static host (and the artifact server) can serve them
   modelCache[key] = key.endsWith('.gltf.json')
-    ? new GLTFLoader().loadAsync('assets/models/' + key + '?v=d39b1e0').then(g => g.scene)
-    : new MTLLoader().setPath('assets/models/furniture/').loadAsync(key + '.mtl.txt?v=d39b1e0').then(mtl => {
+    ? new GLTFLoader().loadAsync('assets/models/' + key + '?v=20bfd02').then(g => g.scene)
+    : new MTLLoader().setPath('assets/models/furniture/').loadAsync(key + '.mtl.txt?v=20bfd02').then(mtl => {
         mtl.preload();
-        return new OBJLoader().setMaterials(mtl).setPath('assets/models/furniture/').loadAsync(key + '.obj.txt?v=d39b1e0');
+        return new OBJLoader().setMaterials(mtl).setPath('assets/models/furniture/').loadAsync(key + '.obj.txt?v=20bfd02');
       });
   return modelCache[key];
 }
@@ -126,6 +126,13 @@ const LIB = {
   rug(g, w, d, m) { const r = box(g, 0, 0.02, 0, w, 0.04, d, m.fabric2); r.castShadow = false; },
   desk(g, w, d, m) { box(g, 0, 2.45, 0, w, 0.12, d, m.white); for (const s of [-1, 1]) box(g, s * (w / 2 - 0.3), 1.2, 0, 0.15, 2.4, d - 0.4, m.black); },
   bookcase(g, w, d, m) { box(g, 0, 3.0, 0, w, 6.0, d, m.darkWood); for (let i = 1; i < 5; i++) box(g, 0, i * 1.2, 0.05, w - 0.2, 0.08, d - 0.1, m.white); },
+  // closet run: shelf, hanging rod and a row of clothes, filling the footprint
+  closet_rod(g, w, d, m) {
+    box(g, 0, 5.75, 0, w, 0.08, d, m.white);
+    const rod = cyl(g, 0, 5.3, 0, 0.05, w, m.steel, 8); rod.rotation.z = Math.PI / 2;
+    const n = Math.max(2, Math.floor(w / 0.45));
+    for (let i = 0; i < n; i++) { const mat = [m.fabric, m.fabric2, m.white, m.darkWood][i % 4]; box(g, -w / 2 + (i + 0.5) * (w / n), 3.6 + (i % 3) * 0.25, 0, (w / n) * 0.7, 3.0 - (i % 3) * 0.5, Math.min(1.6, d - 0.3), mat); }
+  },
   wardrobe(g, w, d, m) { box(g, 0, 3.5, 0, w, 7.0, d, m.white); },
   shelving(g, w, d, m) { for (let i = 0; i < 5; i++) box(g, 0, 0.3 + i * 1.5, 0, w, 0.1, d, m.steel); for (const sx of [-1, 1]) for (const sz of [-1, 1]) box(g, sx * (w / 2 - 0.05), 3.2, sz * (d / 2 - 0.05), 0.1, 6.4, 0.1, m.steel); },
   toilet(g, w, d, m) {

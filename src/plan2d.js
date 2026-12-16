@@ -1,5 +1,5 @@
 // 2D plan view drawn on a canvas: walls, openings, room labels with sizes, overall dimensions, furniture.
-import { roomAt } from './builder.js?v=d39b1e0';
+import { roomAt } from './builder.js?v=20bfd02';
 
 export function ftIn(ft) {
   const neg = ft < 0; ft = Math.abs(ft);
