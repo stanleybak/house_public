@@ -1,20 +1,20 @@
-import * as THREE from './vendor/three.module.js?v=9b66934';
-import { OrbitControls } from './vendor/OrbitControls.js?v=9b66934';
-import { RoomEnvironment } from './vendor/RoomEnvironment.js?v=9b66934';
-import { EffectComposer } from './vendor/postprocessing/EffectComposer.js?v=9b66934';
-import { RenderPass } from './vendor/postprocessing/RenderPass.js?v=9b66934';
-import { GTAOPass } from './vendor/postprocessing/GTAOPass.js?v=9b66934';
-import { OutputPass } from './vendor/postprocessing/OutputPass.js?v=9b66934';
-import { MaterialLib, PALETTES } from './materials.js?v=9b66934';
-import { buildHouse, buildSite, roomAt, floorAt } from './builder.js?v=9b66934';
-import { WalkControls } from './walk.js?v=9b66934';
-import { Plan2D, ftIn } from './plan2d.js?v=9b66934';
-import { sunDirection } from './sun.js?v=9b66934';
+import * as THREE from './vendor/three.module.js?v=04e0d1c';
+import { OrbitControls } from './vendor/OrbitControls.js?v=04e0d1c';
+import { RoomEnvironment } from './vendor/RoomEnvironment.js?v=04e0d1c';
+import { EffectComposer } from './vendor/postprocessing/EffectComposer.js?v=04e0d1c';
+import { RenderPass } from './vendor/postprocessing/RenderPass.js?v=04e0d1c';
+import { GTAOPass } from './vendor/postprocessing/GTAOPass.js?v=04e0d1c';
+import { OutputPass } from './vendor/postprocessing/OutputPass.js?v=04e0d1c';
+import { MaterialLib, PALETTES } from './materials.js?v=04e0d1c';
+import { buildHouse, buildSite, roomAt, floorAt } from './builder.js?v=04e0d1c';
+import { WalkControls } from './walk.js?v=04e0d1c';
+import { Plan2D, ftIn } from './plan2d.js?v=04e0d1c';
+import { sunDirection } from './sun.js?v=04e0d1c';
 
 const params = new URLSearchParams(location.search + '&' + location.hash.replace(/^#/, ''));
 const $ = id => document.getElementById(id);
 
-async function loadJSON(p) { const r = await fetch(p + '?v=9b66934'); if (!r.ok) throw new Error(p); return r.json(); }
+async function loadJSON(p) { const r = await fetch(p + '?v=04e0d1c'); if (!r.ok) throw new Error(p); return r.json(); }
 
 const cfg = await loadJSON('data/config.json');
 const schemes = await loadJSON('data/schemes.json');
@@ -69,6 +69,8 @@ const site = buildSite(schemes[0].data, cfg, lib, terrain); scene.add(site);
 
 // build every scheme once; toggle visibility
 for (const s of schemes) { s.built = buildHouse(s.data, cfg, lib); s.built.group.visible = false; scene.add(s.built.group); }
+// built-in items that stay when Staging is off: plumbing fixtures, appliances and fitted storage
+const FIXED_ITEMS = new Set(['toilet', 'vanity', 'tub', 'shower', 'washer', 'dryer', 'utility_sink', 'water_heater', 'furnace', 'fridge', 'range', 'wall_oven', 'cabinet_run', 'upper_cabinets', 'pantry', 'island', 'lockers', 'closet_rod', 'workbench']);
 let current = schemes.find(s => s.id === (params.get('scheme') || 'P')) || schemes[0];
 
 // ---------- controls
@@ -135,7 +137,7 @@ function setScheme(id) {
   applyToggles(); fillRooms(); runChecks();
 }
 function applyToggles() {
-  for (const s of schemes) { s.built.roofGroup.visible = roofOn; s.built.ceilingGroup.visible = ceilOn && (roofOn || mode === 'walk'); s.built.furnitureGroup.visible = furnitureOn; }
+  for (const s of schemes) { s.built.roofGroup.visible = roofOn; s.built.ceilingGroup.visible = ceilOn && (roofOn || mode === 'walk'); s.built.furnitureGroup.visible = true; s.built.furnitureGroup.traverse(o => { const it = o.userData && o.userData.item; if (it) o.visible = furnitureOn || FIXED_ITEMS.has(it.type); }); }
   walk.colliderFilter = c => !c.furniture && (c.level || 0) === walkLevel();
   for (const s of schemes) for (const lv of s.built.levels) if (lv > 0) { s.built.levelGroups[lv].visible = upperOn; s.built.ceilingGroup.children[s.built.levels.indexOf(lv)].visible = upperOn && ceilOn; s.built.furnitureGroup.children[s.built.levels.indexOf(lv)].visible = upperOn && furnitureOn; }
   $('upper').classList.toggle('on', upperOn); $('upper').style.display = current && current.built.levels.length > 1 ? '' : 'none'; $('plan-levels').style.display = current && current.built.levels.length > 1 ? '' : 'none';

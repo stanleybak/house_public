@@ -1,7 +1,7 @@
 // Builds the three.js scene for one scheme from the plan JSON plus config.
-import * as THREE from './vendor/three.module.js?v=9b66934';
-import { worldBox, worldPlane, boxAt, pointInRect } from './geom.js?v=9b66934';
-import { buildFurniture } from './furniture.js?v=9b66934';
+import * as THREE from './vendor/three.module.js?v=04e0d1c';
+import { worldBox, worldPlane, boxAt, pointInRect } from './geom.js?v=04e0d1c';
+import { buildFurniture } from './furniture.js?v=04e0d1c';
 
 const EXT_THICK = 0.8; // walls at least this thick are exterior (drawing convention)
 
@@ -272,7 +272,7 @@ function buildLevel(data, cfg, lib, level, ctx) {
       const units = width > 5.5 ? 2 : 1;
       for (let u = 0; u < units; u++) {
         const uw = width / units, ux = -width / 2 + uw * (u + 0.5);
-        thinBox(local, ux, sill + fh / 2, 0, uw - 0.3, fh - 0.3, 0.02, lib.m.glass, false).castShadow = false;
+        thinBox(local, ux, sill + fh / 2, 0, uw - 0.3, fh - 0.3, 0.02, o.privacy ? (ctx.frostMat || (ctx.frostMat = new THREE.MeshStandardMaterial({ color: 0xeef3f5, roughness: 0.9, transparent: true, opacity: 0.93 }))) : lib.m.glass, false).castShadow = false;
         thinBox(local, ux, sill + fh / 2, 0, uw - 0.3, 0.12, frameD * 0.8, t, false); // meeting rail
         if (u > 0) thinBox(local, -width / 2 + uw * u, sill + fh / 2, 0, 0.2, fh, frameD, t, false);
       }
@@ -341,9 +341,17 @@ function buildLevel(data, cfg, lib, level, ctx) {
           ceil.receiveShadow = true; ceilingGroup.add(ceil);
         } else {
           const ch = room.ceiling_ft || H;
-          const ceil = new THREE.Mesh(new THREE.PlaneGeometry(q.w, q.d), lib.m.ceiling);
-          ceil.rotation.x = Math.PI / 2; ceil.position.set(q.x + q.w / 2, ch, q.y + q.d / 2);
-          ceil.receiveShadow = true; ceilingGroup.add(ceil);
+          // a skylight with a light well leaves a hole in the flat ceiling: build the ceiling as strips around it
+          const hole = (data.fixtures || []).find(f => f.type === 'skylight' && f.shaft && f.x >= q.x && f.x + f.w <= q.x + q.w && f.y >= q.y && f.y + f.d <= q.y + q.d);
+          const parts = !hole ? [q] : [
+            { x: q.x, y: q.y, w: q.w, d: hole.y - q.y }, { x: q.x, y: hole.y + hole.d, w: q.w, d: q.y + q.d - hole.y - hole.d },
+            { x: q.x, y: hole.y, w: hole.x - q.x, d: hole.d }, { x: hole.x + hole.w, y: hole.y, w: q.x + q.w - hole.x - hole.w, d: hole.d }];
+          for (const pq of parts) {
+            if (pq.w <= 0.01 || pq.d <= 0.01) continue;
+            const ceil = new THREE.Mesh(new THREE.PlaneGeometry(pq.w, pq.d), lib.m.ceiling);
+            ceil.rotation.x = Math.PI / 2; ceil.position.set(pq.x + pq.w / 2, ch, pq.y + pq.d / 2);
+            ceil.receiveShadow = true; ceilingGroup.add(ceil);
+          }
         }
       }
     }
@@ -467,12 +475,19 @@ function buildFixture(f, data, cfg, lib, group, roofGroup, colliders, ctx = {}) 
       const top = quad(0.14, ctx.skyTopMat || (ctx.skyTopMat = new THREE.MeshStandardMaterial({ color: 0x9fc4dc, roughness: 0.1, metalness: 0.3, side: THREE.DoubleSide })));
       if (top) roofGroup.add(top);
       if (f.shaft) {
-        // skylight over a flat ceiling: a lit rectangle in the ceiling at the bottom of the light well
-        const gm = ctx.skyGlowMat || (ctx.skyGlowMat = new THREE.MeshBasicMaterial({ color: 0xdff0ff, side: THREE.DoubleSide }));
-        const pl = new THREE.Mesh(new THREE.PlaneGeometry(f.w, f.d), gm); pl.rotation.x = Math.PI / 2; pl.position.set(f.x + f.w / 2, H - 0.03, f.y + f.d / 2); group.add(pl);
-        const fr = new THREE.LineSegments(new THREE.EdgesGeometry(pl.geometry), new THREE.LineBasicMaterial({ color: 0x8a8a8a })); fr.rotation.x = Math.PI / 2; fr.position.copy(pl.position); group.add(fr);
-        const L2 = new THREE.PointLight(0xeaf4ff, 8, 12, 1.6); L2.position.set(f.x + f.w / 2, H - 1.2, f.y + f.d / 2); group.add(L2);
-        return;
+        // light well through the attic: four white walls from the flat ceiling up to the glass in the roof
+        const wm = ctx.wellMat || (ctx.wellMat = new THREE.MeshBasicMaterial({ color: 0xf4f6f8, side: THREE.DoubleSide }));
+        const cs = [[f.x, f.y], [f.x + f.w, f.y], [f.x + f.w, f.y + f.d], [f.x, f.y + f.d]];
+        const top = cs.map(([x, z]) => Math.max(H + 0.3, (roofHeightAt(roofs, cfg, x, z) || H + 1) - 0.78));
+        for (let i = 0; i < 4; i++) {
+          const j = (i + 1) % 4, v = [cs[i][0], H - 0.02, cs[i][1], cs[j][0], H - 0.02, cs[j][1], cs[j][0], top[j], cs[j][1], cs[i][0], top[i], cs[i][1]];
+          const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); g.setIndex([0, 1, 2, 0, 2, 3]); g.computeVertexNormals();
+          const wall = new THREE.Mesh(g, wm); group.add(wall);
+          // drywall edge at the ceiling
+          const e = new THREE.Mesh(new THREE.BoxGeometry(i % 2 ? 0.08 : f.w + 0.16, 0.05, i % 2 ? f.d + 0.16 : 0.08), lib.m.trim);
+          e.position.set((cs[i][0] + cs[j][0]) / 2, H - 0.03, (cs[i][1] + cs[j][1]) / 2); group.add(e);
+        }
+        const L2 = new THREE.PointLight(0xeaf4ff, 7, 12, 1.6); L2.position.set(f.x + f.w / 2, H - 0.8, f.y + f.d / 2); group.add(L2);
       }
       const glow = quad(-0.04, ctx.skyGlowMat || (ctx.skyGlowMat = new THREE.MeshBasicMaterial({ color: 0xdff0ff, side: THREE.DoubleSide })), true);
       if (glow) group.add(glow);

@@ -13,11 +13,13 @@ Directions for walls and windows follow the plan, in which the rear of the house
 
 **Primary suite in the right wing.**
 The primary bedroom (183 sf) stays where it is, and the present master bath and the hall bath beside it are combined into one primary bathroom of 91 sf, which is entered from the bedroom.
-The bathroom has a tub under the existing west window, a separate shower, two sinks and a toilet, and a skylight with a light well through the attic brings daylight to the middle of the room.
+The bathroom has a tub under the existing west window, a separate shower, two sinks and a toilet.
+That window faces the courtyard, so it is reglazed with obscure glass for privacy, and a skylight with a light well through the attic brings daylight to the middle of the room.
 The hall closet stays as it is and opens to the hall, so the bathroom is L-shaped around it.
-The reach-in closet (14 sf) is replaced by two closets of 49 sf together.
-The first (19 sf) is made from the dead end of the bedroom hall and opens to the bedroom through sliding doors, and the second (30 sf) is a walk-in closet at the front corner of the house.
-Between them, a desk nook of 33 sf at the existing front window opens directly off the bedroom without a door, so the street front of the house does not change.
+The reach-in closet (14 sf) is replaced by two closets of 43 sf together.
+The first (16 sf) is made from the dead end of the bedroom hall and opens to the bedroom through sliding doors, and the second (27 sf) is a walk-in closet at the front corner of the house.
+Between them, the bedroom gains a desk nook of 52 sf (8 ft 8 in by 6 ft) at the existing front window.
+The nook is part of the bedroom, with no wall or door between them, and the street front of the house does not change.
 
 **New hall bath.**
 A new bathroom of 38 sf sits on the east side of the bedroom hall, between bedroom 2 and bedroom 3, with a tub, a toilet and a sink.
@@ -26,16 +28,16 @@ Its drain needs a new line cut into the slab, about 12 ft long, to reach the dra
 The hall wall beside it is rebuilt 2 in further east, which widens the bedroom hall from 34 in to 36 in.
 
 **Bedroom 2.**
-Bedroom 2 moves 7 ft 3 in toward the rear of the house, into the south end of the living room.
+Bedroom 2 moves 7 ft 9 in toward the rear of the house, into the south end of the living room.
 The bedroom is 9 ft 8 in by 10 ft 2 in (99 sf, 123 sf today) with a closet of 15 sf (7 sf today), and it takes over the living room's southern east window.
 The present 7 ft 8 in window on the east wall is closed up, because the old opening would cross the new bath and closets.
 
 **Bedroom 3.**
-Bedroom 3 moves 3 ft 7 in toward the rear, so that the desk nook and the second closet can take the street wall.
-The bedroom is 9 ft 8 in by 10 ft 2 in (99 sf, 140 sf today) with a closet of 15 sf (7 sf today), and it keeps its east window.
+Bedroom 3 moves 4 ft 1 in toward the rear, so that the desk nook and the second closet can take the street wall.
+The bedroom is 9 ft 8 in by 9 ft 8 in (94 sf, 140 sf today) with a closet of 15 sf (7 sf today), and it keeps its east window.
 
 **Living and dining rooms.**
-The living room is 13 ft 2 in by 11 ft 3 in after bedroom 2 moves (18 ft 6 in deep today), and it stays open to the dining area.
+The living room is 13 ft 2 in by 10 ft 9 in after bedroom 2 moves (18 ft 6 in deep today), and it stays open to the dining area.
 Both rooms keep their flat 8 ft ceiling, since a vault over them was tested in the model and dropped at the owner's request.
 
 **Kitchen and family room.**
@@ -53,7 +55,7 @@ A stacked washer and dryer stand in the corner with a utility sink beside them, 
 Bedroom 1 keeps its closet and its bath, and it is labelled bedroom 4 in the viewer, where it is staged as the exercise room with a daybed.
 A closet is not required by the building code for a room to count as a bedroom, although buyers expect one, so the existing closet stays.
 The passage between the garage and the family room is 3 ft 6 in wide today.
-The proposal moves its west wall 2 ft into the corner of bedroom 4, which gives a mudroom of 38 sf with a 6 ft run of lockers and a bench.
+The proposal moves its west wall 3 ft into the corner of bedroom 4, which gives a mudroom of 45 sf, 6 ft 6 in wide, with a 6 ft 6 in run of lockers and a bench.
 The bedroom door moves from that passage to the family room.
 
 **Garage.**
@@ -93,7 +95,7 @@ An energy designer has to confirm the layout with a room-by-room load calculatio
 | Heat pump | Two ducted cold-climate heat pumps and a heat pump water heater. |
 | Solar | 18 panels (about 7.7 kW) on the south-west slopes of the two wings. |
 | A big bathroom | Primary bathroom of 91 sf with a skylight. The house keeps three bathrooms. |
-| More closets and storage | Two primary closets of 49 sf together, deeper closets in bedrooms 2 and 3, hall and linen closets kept, mudroom lockers, pantry wall, garage storage wall. |
+| More closets and storage | Two primary closets of 43 sf together, deeper closets in bedrooms 2 and 3, hall and linen closets kept, mudroom lockers, pantry wall, garage storage wall. |
 | More natural light in the kitchen | Two skylights over the kitchen, one over the family room, and a wider sink window. |
 | Workshop | Bench and tool storage in the rear recess of the garage, on its own circuit. |
 | Exercise room | Bedroom 4 in the left rear wing, beside its own bath. |
@@ -105,8 +107,8 @@ An energy designer has to confirm the layout with a room-by-room load calculatio
 
 ## What the proposal gives up
 
-- The living room loses 7 ft 3 in of depth (244 sf to 148 sf of clear floor), although it stays open to the dining area.
-- Bedroom 3 shrinks from 140 sf to 99 sf and bedroom 2 from 123 sf to 99 sf, and each has one window.
+- The living room loses 7 ft 9 in of depth (244 sf to 142 sf of clear floor), although it stays open to the dining area.
+- Bedroom 3 shrinks from 140 sf to 94 sf and bedroom 2 from 123 sf to 99 sf, and each has one window.
 - The new hall bath has no window, so it depends on an exhaust fan ducted to the roof.
 - The exercise room uses the fourth bedroom, so the house has three bedrooms in daily use.
 - The front door opens from the courtyard into the dining area, as it does now.
