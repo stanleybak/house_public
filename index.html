@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <title>House model</title>
 <meta name="claude:search" content="Interactive 3D model of a one-storey ranch house generated from its floor plan. Walk through it in first person, orbit a dollhouse view with the roof off, or read a 2D plan with room sizes. Includes a sun slider, finish palettes, furniture toggle, tape measure and screenshot. A house walk-through viewer, like a simple Matterport or SketchUp tour.">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <style>
   html, body { margin: 0; height: 100%; overflow: hidden; font: 13px/1.4 system-ui, sans-serif; background: #dfe6ec; color: #222; }
   #gl { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
@@ -56,7 +58,7 @@
 <canvas id="plan"></canvas>
 <div id="crosshair"></div>
 <div id="panel">
-  <div class="row" style="justify-content:space-between"><h1 id="panel-title" style="margin:0">House model</h1><button id="hide" title="Hide the panel (H)">Hide</button></div>
+  <div class="row" style="justify-content:space-between"><h1 id="panel-title" style="margin:0">House model</h1><span><button id="full" title="Full screen (F)">Full screen</button> <button id="hide" title="Hide the panel (H)">Hide</button></span></div>
   <div class="row"><label>Scheme</label><select id="scheme"></select></div>
   <h2>View</h2>
   <div class="row"><button id="mode-walk">Walk</button><button id="mode-orbit">Orbit</button><button id="mode-plan">Plan</button></div>
@@ -82,13 +84,13 @@
 <div id="hud"></div>
 <button id="menu">Menu</button>
 <div id="joy"><div></div></div><div id="joy-hint">drag here to walk · drag elsewhere to look</div>
-<div id="touch"><button id="t-jump">Jump</button><button id="t-fly">Fly</button><button id="t-up">Up</button><button id="t-down">Down</button></div>
+<div id="touch"><button id="t-full" title="Full screen">Full</button><button id="t-jump">Jump</button><button id="t-fly">Fly</button><button id="t-up">Up</button><button id="t-down">Down</button></div>
 <button id="help" title="About this house">About</button>
 <div id="intro"><div class="card"><h1 id="intro-title"></h1><div class="stats" id="intro-stats"></div><p id="intro-desc"></p><h2>Controls</h2><p class="small">Touch: drag the round pad at the bottom left to walk, drag anywhere else to look; use the Jump, Fly, Up and Down buttons. Keyboard: WASD or arrows, mouse or drag to look, double-tap W to sprint, Space to jump, double-tap Space to fly. Doors open as you approach. The top banner shows which room you are in. Use the panel to switch schemes, views, sun, finishes and staging.</p><div class="row"><button id="intro-go" class="on">Start walking</button></div></div></div>
 <div id="measure"></div>
 <div id="shot-box"><img id="shot-img" alt="screenshot"><div><button id="shot-copy">Copy to clipboard</button> <button id="shot-close">Close</button> <span style="color:#fff">(or right-click the image to save it)</span></div></div>
 <div id="status"></div>
 <div id="hint">Walk (Minecraft style): click the view, then WASD or arrows to move, mouse or drag to look, <b>double-tap W</b> or hold Shift to sprint, Space to jump, <b>double-tap Space to fly</b> (Space up, Shift down). Doors open as you approach; furniture never blocks you; turn off "Walls solid" to pass through walls. You never fall through the floor. Orbit: drag to rotate, wheel to zoom, right-drag to pan.</div>
-<script type="module" src="src/main.js?v=2702e2a"></script>
+<script type="module" src="src/main.js?v=4765930"></script>
 </body>
 </html>

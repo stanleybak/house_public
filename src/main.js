@@ -1,20 +1,20 @@
-import * as THREE from './vendor/three.module.js?v=2702e2a';
-import { OrbitControls } from './vendor/OrbitControls.js?v=2702e2a';
-import { RoomEnvironment } from './vendor/RoomEnvironment.js?v=2702e2a';
-import { EffectComposer } from './vendor/postprocessing/EffectComposer.js?v=2702e2a';
-import { RenderPass } from './vendor/postprocessing/RenderPass.js?v=2702e2a';
-import { GTAOPass } from './vendor/postprocessing/GTAOPass.js?v=2702e2a';
-import { OutputPass } from './vendor/postprocessing/OutputPass.js?v=2702e2a';
-import { MaterialLib, PALETTES } from './materials.js?v=2702e2a';
-import { buildHouse, buildSite, roomAt, floorAt } from './builder.js?v=2702e2a';
-import { WalkControls } from './walk.js?v=2702e2a';
-import { Plan2D, ftIn } from './plan2d.js?v=2702e2a';
-import { sunDirection } from './sun.js?v=2702e2a';
+import * as THREE from './vendor/three.module.js?v=4765930';
+import { OrbitControls } from './vendor/OrbitControls.js?v=4765930';
+import { RoomEnvironment } from './vendor/RoomEnvironment.js?v=4765930';
+import { EffectComposer } from './vendor/postprocessing/EffectComposer.js?v=4765930';
+import { RenderPass } from './vendor/postprocessing/RenderPass.js?v=4765930';
+import { GTAOPass } from './vendor/postprocessing/GTAOPass.js?v=4765930';
+import { OutputPass } from './vendor/postprocessing/OutputPass.js?v=4765930';
+import { MaterialLib, PALETTES } from './materials.js?v=4765930';
+import { buildHouse, buildSite, roomAt, floorAt } from './builder.js?v=4765930';
+import { WalkControls } from './walk.js?v=4765930';
+import { Plan2D, ftIn } from './plan2d.js?v=4765930';
+import { sunDirection } from './sun.js?v=4765930';
 
 const params = new URLSearchParams(location.search + '&' + location.hash.replace(/^#/, ''));
 const $ = id => document.getElementById(id);
 
-async function loadJSON(p) { const r = await fetch(p + '?v=2702e2a'); if (!r.ok) throw new Error(p); return r.json(); }
+async function loadJSON(p) { const r = await fetch(p + '?v=4765930'); if (!r.ok) throw new Error(p); return r.json(); }
 
 const cfg = await loadJSON('data/config.json');
 const schemes = await loadJSON('data/schemes.json');
@@ -103,6 +103,23 @@ $('help').onclick = showIntro;
 const setPanelHidden = (h) => { $('panel').classList.toggle('hidden', h); $('menu').style.display = h ? 'block' : ''; };
 $('menu').onclick = () => { if ($('panel').classList.contains('hidden')) { setPanelHidden(false); return; } $('panel').classList.toggle('open'); };
 $('hide').onclick = () => setPanelHidden(true);
+// full screen: the Fullscreen API where it exists (Android, desktop); iPhone Safari has none, so there we say so once
+const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
+async function toggleFullscreen() {
+  const root = document.documentElement;
+  try {
+    if (fsEl()) { await (document.exitFullscreen ? document.exitFullscreen() : document.webkitExitFullscreen()); }
+    else if (root.requestFullscreen) { await root.requestFullscreen({ navigationUI: 'hide' }); }
+    else if (root.webkitRequestFullscreen) { root.webkitRequestFullscreen(); }
+    else { setStatusNote('Full screen is not available in this browser. On iPhone, use Share > Add to Home Screen and open it from there.'); }
+  } catch (e) { setStatusNote('Full screen refused: ' + e.message); }
+}
+function setStatusNote(msg) { const el = $('status'); const old = el.textContent; el.textContent = msg; setTimeout(() => { if (el.textContent === msg) el.textContent = old; }, 4000); }
+const syncFull = () => { const on = !!fsEl(); $('full').textContent = on ? 'Exit full screen' : 'Full screen'; $('t-full').textContent = on ? 'Exit' : 'Full'; $('full').classList.toggle('on', on); $('t-full').classList.toggle('on', on); };
+document.addEventListener('fullscreenchange', syncFull); document.addEventListener('webkitfullscreenchange', syncFull);
+$('full').onclick = toggleFullscreen;
+$('t-full').addEventListener('click', e => { e.preventDefault(); toggleFullscreen(); });
+window.addEventListener('keydown', e => { if (e.code === 'KeyF' && !e.repeat && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'SELECT') toggleFullscreen(); });
 window.addEventListener('keydown', e => { if (e.code === 'KeyH' && !/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) setPanelHidden(!$('panel').classList.contains('hidden')); });
 $('fov').addEventListener('input', () => { camera.fov = +$('fov').value; camera.updateProjectionMatrix(); $('fov-v').textContent = $('fov').value + '°'; });
 $('panel').addEventListener('click', e => { if (e.target.tagName === 'BUTTON' && window.matchMedia('(max-width: 760px), (pointer: coarse)').matches && !/roof|furn|ceil|solid|tape|shot/.test(e.target.id)) $('panel').classList.remove('open'); });
