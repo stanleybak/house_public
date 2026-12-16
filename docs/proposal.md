@@ -33,8 +33,7 @@ Moving it requires cutting and patching the brick front, and the two front windo
 
 **Living and dining rooms.**
 The living room is 13 ft 2 in by 13 ft 3 in after bedroom 2 moves north (18 ft 6 in deep today), and it stays open to the dining area.
-The flat ceiling over both rooms is removed so that they open to the underside of the right-wing roof.
-The ridge of that roof runs along the line between the two rooms, so the ceiling rises from 8 ft at the east and west walls to about 12 ft in the middle.
+Both rooms keep their flat 8 ft ceiling, because the owner judged that a vault over them looked wrong in the model.
 
 **Kitchen and family room.**
 The kitchen layout, the island and the appliance wall stay where they are, since the cabinets and counters in the listing photos are in good condition.
@@ -70,14 +69,14 @@ A solar array of 18 panels (about 7.7 kW) goes on the two south-west roof slopes
 ## Where the ducts go
 
 The supply registers are in the ceilings today, so the ducts are almost certainly in the attic.
-The two vaults remove the attic over the kitchen, family room, dining area and living room, although a flat-ceiling attic remains over the bedroom hall in the right wing and over the left rear wing.
+The vault removes the attic over the kitchen and family room, although a flat-ceiling attic remains over the whole right wing and over the left rear wing.
 The proposal therefore replaces the single furnace with two small ducted heat pump air handlers, one in each remaining attic.
 
-- **Right wing.** The air handler sits above the bedroom hall and supplies the three bedrooms and two baths through short ceiling ducts. It supplies the dining and living rooms through registers set high in the wall between those rooms and the bedroom hall.
+- **Right wing.** The air handler sits above the bedroom hall and supplies the three bedrooms, the two baths, the dining area and the living room through ceiling ducts, as the present system does.
 - **Left rear wing and centre.** The air handler sits above the laundry and mudroom and supplies bedroom 4 and the bath through ceiling ducts. It supplies the family room and kitchen through registers set high in the family room's west wall.
 - **Returns.** Each air handler has one central return grille in the ceiling below it (the bedroom hall in the right wing, the mudroom in the left rear wing), and the bedroom doors are undercut or fitted with transfer grilles.
 
-The ducts are sealed and buried in the new attic insulation, whereas the vaulted roofs have no attic and are insulated along the rafters.
+The ducts are sealed and buried in the new attic insulation, whereas the vaulted roof has no attic and is insulated along the rafters.
 If the engineer finds that a wall register cannot reach the far end of the kitchen, a wall-mounted ductless unit above the kitchen's dining-side opening is the usual addition.
 An energy designer has to confirm the layout with a room-by-room load calculation.
 
@@ -85,7 +84,7 @@ An energy designer has to confirm the layout with a room-by-room load calculatio
 
 | Wish | In the proposal |
 |---|---|
-| Higher ceilings, especially in the kitchen | Kitchen, family room, dining area and living room vaulted. Bedrooms and baths stay at 8 ft. |
+| Higher ceilings, especially in the kitchen | Kitchen and family room vaulted. All other rooms stay at 8 ft. |
 | Repipe | PEX with a manifold, and drains inspected and repaired. |
 | Radiant heat | Electric mats in the three bathrooms. Not in the wood-floored rooms. |
 | Heat pump | Two ducted cold-climate heat pumps and a heat pump water heater. |
@@ -120,9 +119,9 @@ The certificate of occupancy should be checked against the present house (four b
 
 ## What has to be confirmed first
 
-1. **Roof framing.** If the centre roof and the right-wing roof are framed with rafters, each vault needs a structural ridge or new ties designed by an engineer. If a roof is framed with trusses, it has to be re-framed over the vaulted rooms, and the cost of that vault roughly doubles.
+1. **Roof framing over the centre block.** If the centre roof is framed with rafters, the vault needs a structural ridge or new ties designed by an engineer. If it is framed with trusses, the centre roof has to be re-framed, and the cost of the vault roughly doubles.
 2. **Bearing walls in the right wing.** The wall between the old master bath and hall bath, and the walls around bedroom 2, may carry ceiling joists, so the engineer has to check each wall before it is removed.
-3. **Ducts and wiring above the vaulted rooms.** Everything in those parts of the attic has to move before the ceilings are removed.
+3. **Ducts and wiring above the kitchen and family room.** Everything in that part of the attic has to move before the ceiling is removed.
 4. **Asbestos and lead.** The house was built in 1968, so an asbestos and lead survey is needed before any demolition.
 5. **Drain lines under the slab.** How much of the slab is opened depends on what the camera inspection finds in the drain lines and on the route for the new hall bath's drain.
 6. **Shading on the south-west roof slopes.** The solar layout assumes that the trees do not shade those slopes, which a shading measurement by the installer has to confirm.
@@ -143,7 +142,6 @@ The contractor's fee and the contingency are set below the brief's ranges (15 to
 | Right-wing partitions, walk-in closet, bedroom closets and doors | $30k | $55k |
 | One front window moved in the brick wall, one east window replaced by a smaller one | $8k | $15k |
 | Vault over kitchen and family room with three skylights | $45k | $110k |
-| Vault over dining area and living room | $45k | $110k |
 | Kitchen: induction cooktop, wall oven, hood, wider window, pantry wall (cabinets kept) | $25k | $45k |
 | Left rear wing: mudroom, lockers, bedroom door, laundry sink | $12k | $25k |
 | PEX repipe and drain repairs | $15k | $35k |
@@ -157,15 +155,15 @@ The contractor's fee and the contingency are set below the brief's ranges (15 to
 | Garage finishing, doors, floor, workshop, attic platform | $25k | $45k |
 | Flooring repairs, paint, trim | $25k | $45k |
 | Window replacement, rest of the house | $35k | $60k |
-| **Subtotal** | **$498k** | **$950k** |
-| General contractor's conditions and fee (12 to 15%) | $60k | $142k |
-| Design, engineering and permits (10 to 12%) | $56k | $131k |
-| Contingency (12 to 15%) | $74k | $183k |
-| **Total** | **$688k** | **$1.41M** |
+| **Subtotal** | **$453k** | **$840k** |
+| General contractor's conditions and fee (12 to 15%) | $54k | $126k |
+| Design, engineering and permits (10 to 12%) | $51k | $116k |
+| Contingency (12 to 15%) | $67k | $162k |
+| **Total** | **$625k** | **$1.24M** |
 
-With rafter framing and mid-range prices on each line, the total is about $1.0M.
-The High column of each vault line ($110k) includes re-framing a truss roof.
-The vault over the dining area and living room, the window replacement, the solar array and the garage finishing ($124k to $240k together before markups) can each be deferred without affecting the rest.
+With rafter framing and mid-range prices on each line, the total is about $900k.
+The High column of the vault line ($110k) includes re-framing a truss roof.
+The window replacement, the solar array and the garage finishing ($79k to $130k together before markups) can each be deferred without affecting the rest.
 The PSEG Long Island heat pump rebate ($4,000) and the New York solar credit (up to $5,000) are not deducted.
 
 ## Sequence
@@ -173,10 +171,10 @@ The PSEG Long Island heat pump rebate ($4,000) and the New York solar credit (up
 1. Surveys, inspections and the roof-framing check, followed by the architect's drawings and the permit.
 2. Abatement and demolition in the right wing, while the family uses bedroom 4 and its bath.
 3. Electrical service, repipe and drain work, which need open walls, ceilings and a trench in the slab for the new bath.
-4. Vault framing and skylights, during which the kitchen and the living rooms are out of use for eight to ten weeks.
+4. Vault framing and skylights, during which the kitchen and family room are out of use for six to eight weeks.
 5. Heat pumps, ducts, insulation and air sealing.
 6. Bathrooms, closets, mudroom and finishes.
 7. Garage, and the solar array after any roof repairs.
 
 The work takes seven to nine months on site.
-The family can stay for the bedroom-wing phase if the work is phased by wing, although the house has no kitchen and no living room during step 4.
+The family can stay for the bedroom-wing phase if the work is phased by wing, although the kitchen is unavailable during step 4.

@@ -527,7 +527,7 @@
 "x":63.72,
 "y":34.0,
 "w":0.5,
-"d":1.63,
+"d":2.16,
 "thickness_ft":0.5
 },
 {
@@ -548,13 +548,27 @@
 "x":69.4,
 "y":28.3,
 "w":0.5,
-"d":7.33,
+"d":7.86,
 "thickness_ft":0.5
 },
 {
 "x":69.9,
 "y":32.0,
 "w":4.15,
+"d":0.5,
+"thickness_ft":0.5
+},
+{
+"x":63.72,
+"y":36.16,
+"w":6.58,
+"d":0.5,
+"thickness_ft":0.5
+},
+{
+"x":73.7,
+"y":36.16,
+"w":0.35,
 "d":0.5,
 "thickness_ft":0.5
 },
@@ -958,6 +972,16 @@
 "note":"bedroom 2 closet, sliding"
 },
 {
+"x":70.3,
+"y":36.16,
+"w":3.4,
+"d":0.5,
+"type":"closet_door",
+"wall_axis":"x",
+"width_ft":3.4,
+"note":"bedroom 3 closet, sliding"
+},
+{
 "x":74.05,
 "y":21.2,
 "w":0.87,
@@ -1096,8 +1120,7 @@
 "d":21.25
 }
 ],
-"area_sqft":262.0,
-"ceiling_ft":12.0
+"area_sqft":262.0
 },
 {
 "name":"linen_closet",
@@ -1193,8 +1216,7 @@
 }
 ],
 "area_sqft":197.7,
-"type":"living",
-"ceiling_ft":12.0
+"type":"living"
 },
 {
 "name":"hall",
@@ -2120,10 +2142,11 @@
 {
 "room":"bedroom_3",
 "type":"armchair",
-"x":70.9,
-"y":37.0,
+"x":65.6,
+"y":45.0,
 "w":3.0,
-"d":3.0
+"d":3.0,
+"rot":180
 },
 {
 "room":"bedroom_3",
@@ -2203,7 +2226,7 @@
 "z":3.0
 }
 ],
-"description":"The proposal keeps the footprint, the roof and the single storey, and it keeps every room where it is. The primary bedroom stays in the right wing and gains a 99 sf bathroom (tub, separate shower, two sinks) made from the old master bath, hall bath and hall closet, and a 33 sf walk-in closet. A new hall bath sits across the hall between bedroom 2 and bedroom 3, and both of those bedrooms get deeper closets. Bedroom 2 moves 5 ft north into the living room; bedroom 3 is 2 ft narrower. The kitchen and family room are vaulted under the centre roof with three skylights, and the dining and living rooms are vaulted under the right-wing roof. In the left wing the laundry keeps its full size and gains a sink, the garage passage widens into a mudroom with lockers, and bedroom 4 (staged as the exercise room) keeps its closet and bath, with its door moved to the family room. The garage is finished and holds two cars, a workshop bench, a storage wall, the heat pump water heater and the car charger. 18 solar panels sit on the south-west roof slopes. 4 bedrooms, 3 baths, no addition, no second floor.",
+"description":"The proposal keeps the footprint, the roof and the single storey, and it keeps every room where it is. The primary bedroom stays in the right wing and gains a 99 sf bathroom (tub, separate shower, two sinks) made from the old master bath, hall bath and hall closet, and a 33 sf walk-in closet. A new hall bath sits across the hall between bedroom 2 and bedroom 3, and both of those bedrooms get deeper closets. Bedroom 2 moves 5 ft north into the living room; bedroom 3 is 2 ft narrower. The kitchen and family room are vaulted under the centre roof with three skylights; the dining and living rooms keep their 8 ft ceiling. In the left wing the laundry keeps its full size and gains a sink, the garage passage widens into a mudroom with lockers, and bedroom 4 (staged as the exercise room) keeps its closet and bath, with its door moved to the family room. The garage is finished and holds two cars, a workshop bench, a storage wall, the heat pump water heater and the car charger. 18 solar panels sit on the south-west roof slopes. 4 bedrooms, 3 baths, no addition, no second floor.",
 "roofs":[
 {
 "id":"garage_wing",

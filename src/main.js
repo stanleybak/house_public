@@ -1,20 +1,20 @@
-import * as THREE from './vendor/three.module.js?v=2573777';
-import { OrbitControls } from './vendor/OrbitControls.js?v=2573777';
-import { RoomEnvironment } from './vendor/RoomEnvironment.js?v=2573777';
-import { EffectComposer } from './vendor/postprocessing/EffectComposer.js?v=2573777';
-import { RenderPass } from './vendor/postprocessing/RenderPass.js?v=2573777';
-import { GTAOPass } from './vendor/postprocessing/GTAOPass.js?v=2573777';
-import { OutputPass } from './vendor/postprocessing/OutputPass.js?v=2573777';
-import { MaterialLib, PALETTES } from './materials.js?v=2573777';
-import { buildHouse, buildSite, roomAt, floorAt } from './builder.js?v=2573777';
-import { WalkControls } from './walk.js?v=2573777';
-import { Plan2D, ftIn } from './plan2d.js?v=2573777';
-import { sunDirection } from './sun.js?v=2573777';
+import * as THREE from './vendor/three.module.js?v=d39b1e0';
+import { OrbitControls } from './vendor/OrbitControls.js?v=d39b1e0';
+import { RoomEnvironment } from './vendor/RoomEnvironment.js?v=d39b1e0';
+import { EffectComposer } from './vendor/postprocessing/EffectComposer.js?v=d39b1e0';
+import { RenderPass } from './vendor/postprocessing/RenderPass.js?v=d39b1e0';
+import { GTAOPass } from './vendor/postprocessing/GTAOPass.js?v=d39b1e0';
+import { OutputPass } from './vendor/postprocessing/OutputPass.js?v=d39b1e0';
+import { MaterialLib, PALETTES } from './materials.js?v=d39b1e0';
+import { buildHouse, buildSite, roomAt, floorAt } from './builder.js?v=d39b1e0';
+import { WalkControls } from './walk.js?v=d39b1e0';
+import { Plan2D, ftIn } from './plan2d.js?v=d39b1e0';
+import { sunDirection } from './sun.js?v=d39b1e0';
 
 const params = new URLSearchParams(location.search + '&' + location.hash.replace(/^#/, ''));
 const $ = id => document.getElementById(id);
 
-async function loadJSON(p) { const r = await fetch(p + '?v=2573777'); if (!r.ok) throw new Error(p); return r.json(); }
+async function loadJSON(p) { const r = await fetch(p + '?v=d39b1e0'); if (!r.ok) throw new Error(p); return r.json(); }
 
 const cfg = await loadJSON('data/config.json');
 const schemes = await loadJSON('data/schemes.json');
