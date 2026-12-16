@@ -44,8 +44,9 @@ Both rooms keep their flat 8 ft ceiling, since a vault over them was tested in t
 **Kitchen and family room.**
 The kitchen layout, the island and the appliance wall stay where they are, since the cabinets and counters in the listing photos are in good condition.
 The flat ceiling over the kitchen and family room is removed so that both rooms open to the underside of the existing centre roof.
-The ridge of that roof is nearer the courtyard wall than the rear wall, so the ceiling is 8 ft at the rear wall, about 10 ft 6 in at the ridge and about 9 ft at the courtyard wall.
-Three skylights on the front roof slope, which are spaced evenly at 8 ft 4 in from centre to centre, bring daylight into the middle of the house.
+The ridge of that roof is nearer the courtyard wall than the rear wall, so the ceiling rises from 8 ft at the rear wall and from about 9 ft at the courtyard wall.
+The ceiling stops short of the ridge, because a flat strip about 8 ft wide closes the top of the vault at 9 ft 6 in. The space above the strip is up to 1 ft high, so the kitchen's supply duct can run in it.
+Three skylights on the front roof slope, which are spaced evenly at 8 ft 4 in from centre to centre, bring daylight into the middle of the house through short wells that pass through the flat strip.
 The sink window and the sliding glass door on the kitchen's rear wall stay as they are.
 The gas cooktop is replaced by an induction cooktop under a new island hood whose flue runs up to the vaulted ceiling, and the oven tower receives a convection wall oven on a 240 V circuit.
 A pantry wall of full-height cabinets, 6 ft long, replaces the loose sideboard on the dining-area wall beside the kitchen opening.
@@ -75,14 +76,14 @@ The electrical service is upgraded to 200 A, so that it can supply the heat pump
 ## Where the ducts go
 
 The supply registers are in the ceilings today, so the ducts are almost certainly in the attic.
-The vault removes the attic over the kitchen and family room, although a flat-ceiling attic remains over the whole right wing and over the left rear wing.
+The vault removes the attic over the kitchen and family room except for the space of at most 1 ft above the flat strip, although a flat-ceiling attic remains over the whole right wing and over the left rear wing.
 The proposal therefore replaces the single furnace with two small ducted heat pump air handlers, one in each remaining attic.
 
 - **Right wing.** The air handler sits above the bedroom hall and supplies the three bedrooms, the two baths, the dining area and the living room through ceiling ducts, as the present system does.
-- **Left rear wing and centre.** The air handler sits under the ridge of the centre roof, above the wall between bedroom 4 and its bath, where the attic is about 3 ft high. It supplies bedroom 4 and the bath through ceiling ducts and the family room through registers set high in the family room's west wall. The kitchen is about 25 ft from those registers, so it probably needs its own wall-mounted ductless unit above the opening to the dining area.
+- **Left rear wing and centre.** The air handler sits under the ridge of the centre roof, above the wall between bedroom 4 and its bath, where the attic is about 3 ft high. It supplies bedroom 4 and the bath through ceiling ducts and the family room through registers set high in the family room's west wall. The kitchen is about 25 ft from those registers, so a supply duct about 8 in in diameter runs above the flat strip to registers in the kitchen ceiling. The duct lies just behind the ridge, where the space is highest and where it clears the skylight wells.
 - **Returns.** Each air handler has one central return grille in the ceiling near it (the bedroom hall in the right wing, the family room's west side in the left rear wing), and the bedroom doors are undercut or fitted with transfer grilles.
 
-The ducts are sealed and buried in the new attic insulation, whereas the vaulted roof has no attic and is insulated along the rafters.
+The ducts in the two attics are sealed and buried in the new attic insulation. The vaulted roof is insulated along the rafters, so the kitchen duct above the flat strip lies inside the insulated space.
 An energy designer has to confirm the layout with a room-by-room load calculation.
 
 ## How it meets the wish list
@@ -123,7 +124,7 @@ The certificate of occupancy should be checked against the present house (four b
 
 ## What has to be confirmed first
 
-1. **Roof framing over the centre block.** If the centre roof is framed with rafters, the vault needs a structural ridge or new ties designed by an engineer. If it is framed with trusses, the centre roof has to be re-framed, and the cost of the vault roughly doubles.
+1. **Roof framing over the centre block.** If the centre roof is framed with rafters, the vault needs a structural ridge or new ties designed by an engineer. The joists that frame the flat strip are about 1 ft below the ridge, so the engineer has to decide whether they can act as those ties. If the centre roof is framed with trusses, it has to be re-framed, and the cost of the vault roughly doubles.
 2. **Bearing walls in the right wing.** The wall between the old master bath and hall bath, and the walls around bedrooms 2 and 3, may carry ceiling joists, so the engineer has to check each wall before it is removed.
 3. **Ducts and wiring above the kitchen and family room.** Everything in that part of the attic has to move before the ceiling is removed.
 4. **Asbestos and lead.** The house was built in 1968, so an asbestos and lead survey is needed before any demolition.
