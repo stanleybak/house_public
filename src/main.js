@@ -1,20 +1,20 @@
-import * as THREE from './vendor/three.module.js?v=baee8dc';
-import { OrbitControls } from './vendor/OrbitControls.js?v=baee8dc';
-import { RoomEnvironment } from './vendor/RoomEnvironment.js?v=baee8dc';
-import { EffectComposer } from './vendor/postprocessing/EffectComposer.js?v=baee8dc';
-import { RenderPass } from './vendor/postprocessing/RenderPass.js?v=baee8dc';
-import { GTAOPass } from './vendor/postprocessing/GTAOPass.js?v=baee8dc';
-import { OutputPass } from './vendor/postprocessing/OutputPass.js?v=baee8dc';
-import { MaterialLib, PALETTES } from './materials.js?v=baee8dc';
-import { buildHouse, buildSite, roomAt, floorAt } from './builder.js?v=baee8dc';
-import { WalkControls } from './walk.js?v=baee8dc';
-import { Plan2D, ftIn } from './plan2d.js?v=baee8dc';
-import { sunDirection } from './sun.js?v=baee8dc';
+import * as THREE from './vendor/three.module.js?v=dff6a26';
+import { OrbitControls } from './vendor/OrbitControls.js?v=dff6a26';
+import { RoomEnvironment } from './vendor/RoomEnvironment.js?v=dff6a26';
+import { EffectComposer } from './vendor/postprocessing/EffectComposer.js?v=dff6a26';
+import { RenderPass } from './vendor/postprocessing/RenderPass.js?v=dff6a26';
+import { GTAOPass } from './vendor/postprocessing/GTAOPass.js?v=dff6a26';
+import { OutputPass } from './vendor/postprocessing/OutputPass.js?v=dff6a26';
+import { MaterialLib, PALETTES } from './materials.js?v=dff6a26';
+import { buildHouse, buildSite, roomAt, floorAt } from './builder.js?v=dff6a26';
+import { WalkControls } from './walk.js?v=dff6a26';
+import { Plan2D, ftIn } from './plan2d.js?v=dff6a26';
+import { sunDirection } from './sun.js?v=dff6a26';
 
 const params = new URLSearchParams(location.search + '&' + location.hash.replace(/^#/, ''));
 const $ = id => document.getElementById(id);
 
-async function loadJSON(p) { const r = await fetch(p + '?v=baee8dc'); if (!r.ok) throw new Error(p); return r.json(); }
+async function loadJSON(p) { const r = await fetch(p + '?v=dff6a26'); if (!r.ok) throw new Error(p); return r.json(); }
 
 const cfg = await loadJSON('data/config.json');
 const schemes = await loadJSON('data/schemes.json');
@@ -188,6 +188,7 @@ $('eye').addEventListener('input', () => { cfg.eye_height = +$('eye').value; $('
 // ---------- UI wiring
 for (const s of schemes) { const o = document.createElement('option'); o.value = s.id; o.textContent = s.label; $('scheme').appendChild(o); }
 $('scheme').addEventListener('change', e => setScheme(e.target.value));
+$('scheme').value = current.id;
 for (const k in PALETTES) { const o = document.createElement('option'); o.value = k; o.textContent = PALETTES[k].label; $('palette').appendChild(o); }
 $('palette').addEventListener('change', e => lib.setPalette(e.target.value));
 $('quality').addEventListener('change', e => setQuality(e.target.value, true));

@@ -1,6 +1,6 @@
 // First-person controls, Minecraft style: WASD to move, mouse to look, Space to jump, double-tap Space to
 // toggle flying (Space up, Shift down). Walls are passable unless `solidWalls` is on; the floor never is.
-import * as THREE from './vendor/three.module.js?v=baee8dc';
+import * as THREE from './vendor/three.module.js?v=dff6a26';
 
 const GRAVITY = 30, JUMP_V = 9.5, WALK = 12, SPRINT = 20, FLY = 24, FLY_V = 12;
 
