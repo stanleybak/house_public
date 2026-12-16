@@ -46,7 +46,7 @@ The kitchen layout, the island and the appliance wall stay where they are, since
 The flat ceiling over the kitchen and family room is removed so that both rooms open to the underside of the existing centre roof.
 The ridge of that roof is nearer the courtyard wall than the rear wall, so the ceiling is 8 ft at the rear wall, about 10 ft 6 in at the ridge and about 9 ft at the courtyard wall.
 Three skylights on the front roof slope, which are spaced evenly at 8 ft 4 in from centre to centre, bring daylight into the middle of the house.
-The sink window and the sliding door stay as they are.
+The sink window and the sliding glass door on the kitchen's rear wall stay as they are.
 The gas cooktop is replaced by an induction cooktop under a new island hood whose flue runs up to the vaulted ceiling, and the oven tower receives a convection wall oven on a 240 V circuit.
 A pantry wall of full-height cabinets, 6 ft long, replaces the loose sideboard on the dining-area wall beside the kitchen opening.
 

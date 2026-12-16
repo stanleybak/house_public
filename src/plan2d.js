@@ -1,5 +1,5 @@
 // 2D plan view drawn on a canvas: walls, openings, room labels with sizes, overall dimensions, furniture.
-import { roomAt } from './builder.js?v=34972d7';
+import { roomAt } from './builder.js?v=3f8a739';
 
 export function ftIn(ft) {
   const neg = ft < 0; ft = Math.abs(ft);
@@ -58,6 +58,7 @@ export class Plan2D {
     // fixtures (stairs drawn as treads with an arrow pointing up)
     for (const f of d.fixtures || []) {
       if (f.type === 'solar_panel') continue; // roof items stay off the floor plan
+      if (f.type === 'beam') { g.save(); g.setLineDash([6, 4]); g.strokeStyle = '#777'; g.lineWidth = 1; g.strokeRect(X(f.x), Y(f.y), f.w * s, f.d * s); g.restore(); continue; }
       if (f.type === 'skylight') { g.save(); g.setLineDash([4, 3]); g.strokeStyle = '#5b8db8'; g.lineWidth = 1; g.strokeRect(X(f.x), Y(f.y), f.w * s, f.d * s); g.restore(); continue; }
       if (f.type === 'stair') {
         g.strokeStyle = '#333'; g.lineWidth = 1; g.strokeRect(X(f.x), Y(f.y), f.w * s, f.d * s);

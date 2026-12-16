@@ -1,7 +1,7 @@
 // Builds the three.js scene for one scheme from the plan JSON plus config.
-import * as THREE from './vendor/three.module.js?v=34972d7';
-import { worldBox, worldPlane, boxAt, pointInRect } from './geom.js?v=34972d7';
-import { buildFurniture } from './furniture.js?v=34972d7';
+import * as THREE from './vendor/three.module.js?v=3f8a739';
+import { worldBox, worldPlane, boxAt, pointInRect } from './geom.js?v=3f8a739';
+import { buildFurniture } from './furniture.js?v=3f8a739';
 
 const EXT_THICK = 0.8; // walls at least this thick are exterior (drawing convention)
 
@@ -156,7 +156,8 @@ function buildLevel(data, cfg, lib, level, ctx) {
   // vaulted rooms (ceiling_ft above the standard ceiling) open up to the roof underside
   const roofs = ctx.roofs || cfg.roofs;
   const vaultRooms = data.rooms.filter(r => (r.ceiling_ft || 0) > H + 0.3);
-  const vaultUnder = (x, z) => { const rh = roofHeightAt(roofs, cfg, x, z); return rh === null ? null : Math.max(H, rh - level * FFH - 0.78); };
+  const ownRoofs = roofs.filter(r => (r.level || 0) <= level);
+  const vaultUnder = (x, z) => { const rh = roofHeightAt(ownRoofs, cfg, x, z); return rh === null ? null : Math.max(H, rh - level * FFH - 0.78); };
   const isVaultAt = (x, z) => vaultRooms.some(r => r.rects.some(q => pointInRect(x, z, q, 0.6)));
   // a wall-like rect that touches a vaulted room grows a sloped extension from H up to the roof underside
   const vaultExtend = (r, mat) => {
@@ -169,6 +170,11 @@ function buildLevel(data, cfg, lib, level, ctx) {
     // a long wall that only butts the vaulted room with its end grows just a wall-thickness stub there
     if (alongX && r.d > 1.2) { const north = isVaultAt(cx, r.y - 0.4); r = { ...r, y: north ? r.y : r.y + r.d - 0.87, d: 0.87 }; }
     else if (!alongX && r.w > 1.2) { const west = isVaultAt(r.x - 0.4, cz); r = { ...r, x: west ? r.x : r.x + r.w - 0.87, w: 0.87 }; }
+    const above = ((ctx.fullData || {}).walls || []).some(u => (u.level || 0) > level && u.x < r.x + r.w - 0.05 && u.x + u.w > r.x + 0.05 && u.y < r.y + r.d - 0.05 && u.y + u.d > r.y + 0.05);
+    if (above) {
+      if (alongX) { const north = isVaultAt(cx, r.y - 0.4); r = { ...r, y: north ? r.y - 0.02 : r.y + r.d - 0.04, d: 0.06 }; }
+      else { const west = isVaultAt(r.x - 0.4, cz); r = { ...r, x: west ? r.x - 0.02 : r.x + r.w - 0.04, w: 0.06 }; }
+    }
     cx = r.x + r.w / 2; cz = r.y + r.d / 2;
     const len = alongX ? r.w : r.d, n = Math.max(2, Math.ceil(len / 1.0));
     const sh = new THREE.Shape(); sh.moveTo(0, H - 0.02);
@@ -305,6 +311,9 @@ function buildLevel(data, cfg, lib, level, ctx) {
       }
     } else if (o.type === 'cased_opening') {
       casing(0, head);
+    } else if ((o.note || '').includes('pocket')) {
+      casing(0, head);
+      slidePanel(0, width, head - 0.05, 0, lib.m.door, -1);
     } else if (o.type === 'closet_door' && (o.note || '').includes('sliding')) {
       casing(0, head);
       const pw = width / 2 + 0.1;
@@ -398,7 +407,7 @@ function buildLevel(data, cfg, lib, level, ctx) {
           const L = t1 - t0, bb = new THREE.Mesh(new THREE.BoxGeometry(alongX ? L : 0.06, 0.45, alongX ? 0.06 : L), lib.m.trim);
           bb.position.set(ex + (alongX ? t0 + L / 2 : 0), 0.225, ey + (alongX ? 0 : t0 + L / 2)); bb.receiveShadow = true; trimGroup.add(bb);
         }
-        if ((room.ceiling_ft || 0) <= H + 0.3 && room.type !== 'stair') for (const [t0, t1] of runs.crown) {
+        if ((room.ceiling_ft || 0) <= H + 0.3 && room.type !== 'stair' && !room.no_ceiling) for (const [t0, t1] of runs.crown) {
           const L = t1 - t0, cr = new THREE.Mesh(new THREE.BoxGeometry(alongX ? L : 0.3, 0.3, alongX ? 0.3 : L), lib.m.trim);
           cr.position.set(ex + (alongX ? t0 + L / 2 : 0), H - 0.15, ey + (alongX ? 0 : t0 + L / 2)); trimGroup.add(cr);
         }
@@ -452,7 +461,7 @@ function buildFixture(f, data, cfg, lib, group, roofGroup, colliders, ctx = {}) 
     // rise0/rise1 (fractions of the storey) make a partial run; equal values make a flat landing
     const up = f.up || '+y', alongX = up[1] === 'x', L = alongX ? f.w : f.d;
     const r0 = f.rise0 || 0, r1 = f.rise1 === undefined ? 1 : f.rise1, h0 = r0 * FFH, dh = (r1 - r0) * FFH;
-    const T = f.soffit ? 0.6 : null; // slab thickness when the space below is open
+    const T = f.soffit ? 0.3 : null; // slab thickness when the space below is open
     if (dh < 0.01) { const hh = T || h0; const m = new THREE.Mesh(new THREE.BoxGeometry(f.w, hh, f.d), lib.m.woodStep || lib.m.darkWood); m.position.set(f.x + f.w / 2, h0 - hh / 2, f.y + f.d / 2); m.castShadow = m.receiveShadow = true; group.add(m); return; }
     const n = Math.max(1, Math.round(dh / 0.62)), rise = dh / n, run = L / n;
     for (let i = 0; i < n; i++) {
@@ -464,10 +473,18 @@ function buildFixture(f, data, cfg, lib, group, roofGroup, colliders, ctx = {}) 
       m.castShadow = m.receiveShadow = true; group.add(m);
     }
     // handrail on one side
-    const rail = new THREE.Mesh(new THREE.BoxGeometry(alongX ? L : 0.15, 0.15, alongX ? 0.15 : L), lib.m.darkWood);
+    const SL = Math.hypot(L, dh), ang = (up[0] === '+' ? 1 : -1) * (alongX ? 1 : -1) * Math.atan2(dh, L);
+    if (T) { // painted soffit along the underside of the run
+      const sf = new THREE.Mesh(new THREE.BoxGeometry(alongX ? SL : f.w, 0.1, alongX ? f.d : SL), lib.m.paint);
+      sf.position.set(f.x + f.w / 2, h0 + dh / 2 - T - rise - 0.08, f.y + f.d / 2); sf.rotation[alongX ? 'z' : 'x'] = ang; group.add(sf);
+    }
+    const rail = new THREE.Mesh(new THREE.BoxGeometry(alongX ? SL : 0.15, 0.15, alongX ? 0.15 : SL), lib.m.darkWood);
     rail.position.set(f.x + (alongX ? f.w / 2 : 0.1), h0 + dh / 2 + 2.9, f.y + (alongX ? 0.1 : f.d / 2));
-    rail.rotation[alongX ? 'z' : 'x'] = (up[0] === '+' ? 1 : -1) * (alongX ? 1 : -1) * Math.atan2(dh, L); group.add(rail);
+    rail.rotation[alongX ? 'z' : 'x'] = ang; group.add(rail);
     return;
+  }
+  if (f.type === 'beam') { // dropped beam under a wall of the storey above
+    thinBox(group, f.x + f.w / 2, ((f.z0 || 7.0) + H) / 2, f.y + f.d / 2, f.w, H - (f.z0 || 7.0) + 0.02, f.d, lib.m.trim, false); return;
   }
   if (f.type === 'skylight' || f.type === 'solar_panel') {
     // a quad lying on the roof plane; a skylight also shows as a bright opening in the vaulted ceiling below

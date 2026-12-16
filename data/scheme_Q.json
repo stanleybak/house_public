@@ -568,14 +568,14 @@
 {
 "x":64.22,
 "y":24.1,
-"w":0.18,
+"w":0.08,
 "d":0.5,
 "thickness_ft":0.5
 },
 {
-"x":66.9,
+"x":66.8,
 "y":24.1,
-"w":7.15,
+"w":7.25,
 "d":0.5,
 "thickness_ft":0.5
 },
@@ -660,15 +660,15 @@
 "x":47.7,
 "y":16.2,
 "w":0.84,
-"d":3.3,
+"d":2.2,
 "thickness_ft":0.84,
 "level":1
 },
 {
 "x":47.7,
-"y":22.5,
+"y":21.4,
 "w":0.84,
-"d":5.18,
+"d":6.28,
 "thickness_ft":0.84,
 "level":1
 },
@@ -1244,14 +1244,15 @@
 "hinge":"hi"
 },
 {
-"x":64.4,
+"x":64.3,
 "y":24.1,
 "w":2.5,
 "d":0.5,
 "type":"closet_door",
 "wall_axis":"x",
 "width_ft":2.5,
-"note":"bedroom 2 closet under the stair, sliding"
+"note":"bedroom 2 closet under the stair, sliding pocket door",
+"head":6.2
 },
 {
 "x":63.72,
@@ -1339,7 +1340,7 @@
 },
 {
 "x":47.7,
-"y":19.5,
+"y":18.4,
 "w":0.84,
 "d":3.0,
 "type":"window",
@@ -1381,7 +1382,7 @@
 "width_ft":2.79,
 "note":"stair window, in the old living room window's position, raised",
 "sill":-1.2,
-"head":5.0,
+"head":6.667,
 "level":1
 },
 {
@@ -2039,6 +2040,15 @@
 "d":3.8
 },
 {
+"type":"beam",
+"x":48.54,
+"y":16.15,
+"w":15.18,
+"d":0.94,
+"z0":7.0,
+"note":"dropped beam, 7 ft clear"
+},
+{
 "type":"stair",
 "x":64.22,
 "y":17.04,
@@ -2580,7 +2590,7 @@
 {
 "room":"half_bath",
 "type":"toilet",
-"x":57.9,
+"x":58.4,
 "y":22.2,
 "w":1.5,
 "d":2.3
@@ -2588,10 +2598,10 @@
 {
 "room":"half_bath",
 "type":"vanity",
-"x":57.02,
-"y":24.43,
-"w":1.25,
-"d":1.3,
+"x":56.92,
+"y":24.68,
+"w":1.15,
+"d":1.0,
 "rot":270
 },
 {
@@ -2630,12 +2640,15 @@
 {
 "room":"living_room",
 "type":"tv",
-"x":66.8,
-"y":16.2,
-"w":4.2,
-"d":0.3,
+"x":66.4,
+"y":16.3,
+"w":5.0,
+"d":0.2,
 "rot":180,
-"z":3.2
+"opts":{
+"parametric":true
+},
+"z":1.3
 },
 {
 "room":"living_room",
@@ -3081,6 +3094,6 @@
 26.9
 ]
 ],
-"tagline":"Original layout, plus a second floor over the bedroom wing",
+"tagline":"Original layout, plus a second floor over the right wing",
 "storeys":2
 }

@@ -4,11 +4,11 @@ import {
 	NoBlending,
 	Vector2,
 	WebGLRenderTarget
-} from '../three.module.js?v=34972d7';
-import { CopyShader } from '../shaders/CopyShader.js?v=34972d7';
-import { ShaderPass } from './ShaderPass.js?v=34972d7';
-import { MaskPass } from './MaskPass.js?v=34972d7';
-import { ClearMaskPass } from './MaskPass.js?v=34972d7';
+} from '../three.module.js?v=3f8a739';
+import { CopyShader } from '../shaders/CopyShader.js?v=3f8a739';
+import { ShaderPass } from './ShaderPass.js?v=3f8a739';
+import { MaskPass } from './MaskPass.js?v=3f8a739';
+import { ClearMaskPass } from './MaskPass.js?v=3f8a739';
 
 class EffectComposer {
 
