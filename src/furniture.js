@@ -1,9 +1,9 @@
 // Small parametric furniture library. Each item: {type, x, y, w, d, rot (deg, optional), room (optional), opts}
 // x,y,w,d is the plan footprint rectangle (feet) before rotation; rot rotates about the footprint centre.
-import * as THREE from './vendor/three.module.js?v=4765930';
-import { OBJLoader } from './vendor/OBJLoader.js?v=4765930';
-import { MTLLoader } from './vendor/MTLLoader.js?v=4765930';
-import { GLTFLoader } from './vendor/GLTFLoader.js?v=4765930';
+import * as THREE from './vendor/three.module.js?v=baee8dc';
+import { OBJLoader } from './vendor/OBJLoader.js?v=baee8dc';
+import { MTLLoader } from './vendor/MTLLoader.js?v=baee8dc';
+import { GLTFLoader } from './vendor/GLTFLoader.js?v=baee8dc';
 
 // Real models (Kenney Furniture Kit and Car Kit, CC0, in assets/models) replace the parametric shapes once
 // loaded. flip: the model's back is at +z, so turn it to match this library's convention (back at -z).
@@ -19,17 +19,17 @@ const MODELS = {
   fridge: { m: 'kitchenFridge' }, range: { m: 'kitchenStove' }, cabinet_run: { m: 'kitchenCabinet' },
   upper_cabinets: { m: 'kitchenCabinetUpper' }, plant: { m: 'pottedPlant' }, bench: { m: 'bench', flip: true },
   rug: { m: 'rugRectangle', stretch: true },
-  car: { glb: 'cars/sedan.gltf.json', alt: 'cars/suv.gltf.json' },
+  car: { glb: 'cars/sedan.gltf.json', alt: 'cars/suv.gltf.json', center: true },
 };
 const modelCache = {};
 function loadModel(key) {
   if (modelCache[key]) return modelCache[key];
   // files are served as .txt / .gltf.json so any static host (and the artifact server) can serve them
   modelCache[key] = key.endsWith('.gltf.json')
-    ? new GLTFLoader().loadAsync('assets/models/' + key + '?v=4765930').then(g => g.scene)
-    : new MTLLoader().setPath('assets/models/furniture/').loadAsync(key + '.mtl.txt?v=4765930').then(mtl => {
+    ? new GLTFLoader().loadAsync('assets/models/' + key + '?v=baee8dc').then(g => g.scene)
+    : new MTLLoader().setPath('assets/models/furniture/').loadAsync(key + '.mtl.txt?v=baee8dc').then(mtl => {
         mtl.preload();
-        return new OBJLoader().setMaterials(mtl).setPath('assets/models/furniture/').loadAsync(key + '.obj.txt?v=4765930');
+        return new OBJLoader().setMaterials(mtl).setPath('assets/models/furniture/').loadAsync(key + '.obj.txt?v=baee8dc');
       });
   return modelCache[key];
 }
@@ -58,7 +58,11 @@ function fitModel(src, w, d, spec, lib, type) {
   const scale = spec.stretch ? new THREE.Vector3(sx, s, sz2) : new THREE.Vector3(s, s, s);
   const c = new THREE.Vector3(); b.getCenter(c);
   // centre across, bottom on the floor, and the BACK (-z, the wall side) flush with the footprint's back edge
-  obj.position.set(-c.x * scale.x, -b.min.y * scale.y, -b.min.z * scale.z - d / 2);
+  // (positions are in the wrapper's unscaled units: the wrapper's scale multiplies them)
+  // long models whose length sets the scale (cars) are centred; everything else sits back-flush
+  const usedD = sz.z * scale.z;
+  const zoff = spec.center ? -(c.z) : -b.min.z - (d / 2) / scale.z;
+  obj.position.set(obj.position.x - c.x, obj.position.y - b.min.y, obj.position.z + zoff);
   wrap.scale.copy(scale);
   if (spec.lift) wrap.position.y = spec.lift;
   return wrap;

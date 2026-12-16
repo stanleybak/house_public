@@ -1,20 +1,20 @@
-import * as THREE from './vendor/three.module.js?v=4765930';
-import { OrbitControls } from './vendor/OrbitControls.js?v=4765930';
-import { RoomEnvironment } from './vendor/RoomEnvironment.js?v=4765930';
-import { EffectComposer } from './vendor/postprocessing/EffectComposer.js?v=4765930';
-import { RenderPass } from './vendor/postprocessing/RenderPass.js?v=4765930';
-import { GTAOPass } from './vendor/postprocessing/GTAOPass.js?v=4765930';
-import { OutputPass } from './vendor/postprocessing/OutputPass.js?v=4765930';
-import { MaterialLib, PALETTES } from './materials.js?v=4765930';
-import { buildHouse, buildSite, roomAt, floorAt } from './builder.js?v=4765930';
-import { WalkControls } from './walk.js?v=4765930';
-import { Plan2D, ftIn } from './plan2d.js?v=4765930';
-import { sunDirection } from './sun.js?v=4765930';
+import * as THREE from './vendor/three.module.js?v=baee8dc';
+import { OrbitControls } from './vendor/OrbitControls.js?v=baee8dc';
+import { RoomEnvironment } from './vendor/RoomEnvironment.js?v=baee8dc';
+import { EffectComposer } from './vendor/postprocessing/EffectComposer.js?v=baee8dc';
+import { RenderPass } from './vendor/postprocessing/RenderPass.js?v=baee8dc';
+import { GTAOPass } from './vendor/postprocessing/GTAOPass.js?v=baee8dc';
+import { OutputPass } from './vendor/postprocessing/OutputPass.js?v=baee8dc';
+import { MaterialLib, PALETTES } from './materials.js?v=baee8dc';
+import { buildHouse, buildSite, roomAt, floorAt } from './builder.js?v=baee8dc';
+import { WalkControls } from './walk.js?v=baee8dc';
+import { Plan2D, ftIn } from './plan2d.js?v=baee8dc';
+import { sunDirection } from './sun.js?v=baee8dc';
 
 const params = new URLSearchParams(location.search + '&' + location.hash.replace(/^#/, ''));
 const $ = id => document.getElementById(id);
 
-async function loadJSON(p) { const r = await fetch(p + '?v=4765930'); if (!r.ok) throw new Error(p); return r.json(); }
+async function loadJSON(p) { const r = await fetch(p + '?v=baee8dc'); if (!r.ok) throw new Error(p); return r.json(); }
 
 const cfg = await loadJSON('data/config.json');
 const schemes = await loadJSON('data/schemes.json');
@@ -69,7 +69,7 @@ const site = buildSite(schemes[0].data, cfg, lib, terrain); scene.add(site);
 
 // build every scheme once; toggle visibility
 for (const s of schemes) { s.built = buildHouse(s.data, cfg, lib); s.built.group.visible = false; scene.add(s.built.group); }
-let current = schemes.find(s => s.id === (params.get('scheme') || 'existing')) || schemes[0];
+let current = schemes.find(s => s.id === (params.get('scheme') || 'P')) || schemes[0];
 
 // ---------- controls
 const walk = new WalkControls(camera, canvas, cfg, (x, z, feetY) => floorAt(current.data, cfg, x, z, feetY, terrain));
@@ -272,7 +272,7 @@ function runChecks() {
 function applyParams() {
   const m = params.get('mode'); setMode(m || 'walk');
   if (params.get('ui') === '0') { for (const id of ['panel', 'hint', 'status', 'help', 'hud', 'menu', 'touch', 'joy', 'joy-hint']) $(id).style.display = 'none'; }
-  if (params.get('ui') === '0' || params.get('intro') === '0') $('intro').style.display = 'none'; else showIntro();
+  if (params.get('intro') === '1' && params.get('ui') !== '0') showIntro(); else $('intro').style.display = 'none'; // the card opens only from the About button
   if (params.get('roof') === '0') roofOn = false;
   if (params.get('furniture') === '0') furnitureOn = false;
   if (params.get('ceil') === '0') ceilOn = false;
@@ -326,7 +326,7 @@ function animate(now) {
     const nice = r ? r.name.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase()).replace('Master', 'Primary') : 'Outside';
     const q = r && r.rects[0]; const sz = r ? (() => { const x0 = Math.min(...r.rects.map(q => q.x)), x1 = Math.max(...r.rects.map(q => q.x + q.w)), y0 = Math.min(...r.rects.map(q => q.y)), y1 = Math.max(...r.rects.map(q => q.y + q.d)); return `${ftIn(x1 - x0)} × ${ftIn(y1 - y0)} · ${Math.round(r.area_sqft || (x1 - x0) * (y1 - y0))} sf`; })() : (current.label);
     $('hud').innerHTML = `${nice}<small>${sz}</small>`;
-    $('status').textContent = `${current.label} · ${r ? r.name.replace(/_/g, ' ') : 'outside'}${lvl > 0 ? ' · upstairs' : ''} · x ${p.x.toFixed(1)} ft, y ${p.z.toFixed(1)} ft, eye ${p.y.toFixed(1)} ft${walk.flying ? ' · FLYING' : ''} · ${fpsAcc.text} · ${quality}`;
+    $('status').textContent = `${current.label} · ${r ? r.name.replace(/_/g, ' ') : 'outside'}${lvl > 0 ? ' · upstairs' : ''}${params.get('debug') ? ` · x ${p.x.toFixed(1)} ft, y ${p.z.toFixed(1)} ft, eye ${p.y.toFixed(1)} ft` : ''}${walk.flying ? ' · flying' : ''} · ${fpsAcc.text} · ${quality}`;
     plan.marker = [p.x, p.z, walk.yaw];
   } else $('status').textContent = `${current.label} · ${mode} · ${fpsAcc.text} · ${quality}`;
   frames++; if (frames === 5) window.__ready = true;
@@ -343,4 +343,17 @@ if (window.matchMedia('(pointer: coarse)').matches) setQuality('low');
 walk.setPose(37, 93, 0); walk.lookAt(40, 22); walk.pitch = Math.atan2(5.5 - walk.pos.y, 70); walk.apply();
 applyParams();
 window.app = { scene, camera, renderer, walk, orbit, plan, schemes, cfg, lib, setMode, setScheme, goToRoom, get current() { return current; } };
+// ?fitcheck=1: after the models load, list every staged item whose rendered model leaves its footprint (for scripts/check_fit.py)
+if (params.get('fitcheck')) setTimeout(() => {
+  const out = [];
+  current.built.group.traverse(o => {
+    const it = o.userData && o.userData.item; if (!it || /rug|mat|picture/.test(it.type)) return;
+    const b = new THREE.Box3().setFromObject(o);
+    const r = (it.rot || 0) * Math.PI / 180, cw = Math.abs(Math.cos(r)), sw = Math.abs(Math.sin(r));
+    const cx = it.x + it.w / 2, cz = it.y + it.d / 2, hw = (it.w * cw + it.d * sw) / 2, hd = (it.w * sw + it.d * cw) / 2;
+    const over = Math.max(cx - hw - b.min.x, b.max.x - (cx + hw), cz - hd - b.min.z, b.max.z - (cz + hd));
+    if (over > 0.25) out.push(`${it.room}/${it.type}@(${it.x},${it.y}) leaves its footprint by ${over.toFixed(2)} ft; box x ${b.min.x.toFixed(2)}..${b.max.x.toFixed(2)} z ${b.min.z.toFixed(2)}..${b.max.z.toFixed(2)}`);
+  });
+  const pre = document.createElement('pre'); pre.id = 'fitcheck'; pre.textContent = 'FITCHECK ' + out.length + '\n' + out.join('\n'); document.body.appendChild(pre);
+}, 5000);
 requestAnimationFrame(animate);

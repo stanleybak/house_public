@@ -1,7 +1,7 @@
 // Builds the three.js scene for one scheme from the plan JSON plus config.
-import * as THREE from './vendor/three.module.js?v=4765930';
-import { worldBox, worldPlane, boxAt, pointInRect } from './geom.js?v=4765930';
-import { buildFurniture } from './furniture.js?v=4765930';
+import * as THREE from './vendor/three.module.js?v=baee8dc';
+import { worldBox, worldPlane, boxAt, pointInRect } from './geom.js?v=baee8dc';
+import { buildFurniture } from './furniture.js?v=baee8dc';
 
 const EXT_THICK = 0.8; // walls at least this thick are exterior (drawing convention)
 
@@ -157,9 +157,16 @@ function buildLevel(data, cfg, lib, level, ctx) {
   const isVaultAt = (x, z) => vaultRooms.some(r => r.rects.some(q => pointInRect(x, z, q, 0.6)));
   // a wall-like rect that touches a vaulted room grows a sloped extension from H up to the roof underside
   const vaultExtend = (r, mat) => {
-    const alongX = r.w >= r.d, cx = r.x + r.w / 2, cz = r.y + r.d / 2;
-    const probes = alongX ? [[cx, r.y - 0.4], [cx, r.y + r.d + 0.4]] : [[r.x - 0.4, cz], [r.x + r.w + 0.4, cz]];
-    if (!probes.some(([px, pz]) => isVaultAt(px, pz))) return;
+    let cx = r.x + r.w / 2, cz = r.y + r.d / 2;
+    // run direction follows the side the vaulted room is on (short stubs between openings included)
+    const ns = [[cx, r.y - 0.4], [cx, r.y + r.d + 0.4]].some(([px, pz]) => isVaultAt(px, pz));
+    const ew = [[r.x - 0.4, cz], [r.x + r.w + 0.4, cz]].some(([px, pz]) => isVaultAt(px, pz));
+    if (!ns && !ew) return;
+    const alongX = ns && ew ? r.w >= r.d : ns;
+    // a long wall that only butts the vaulted room with its end grows just a wall-thickness stub there
+    if (alongX && r.d > 1.2) { const north = isVaultAt(cx, r.y - 0.4); r = { ...r, y: north ? r.y : r.y + r.d - 0.87, d: 0.87 }; }
+    else if (!alongX && r.w > 1.2) { const west = isVaultAt(r.x - 0.4, cz); r = { ...r, x: west ? r.x : r.x + r.w - 0.87, w: 0.87 }; }
+    cx = r.x + r.w / 2; cz = r.y + r.d / 2;
     const len = alongX ? r.w : r.d, n = Math.max(2, Math.ceil(len / 1.0));
     const sh = new THREE.Shape(); sh.moveTo(0, H - 0.02);
     let any = false;
@@ -245,8 +252,13 @@ function buildLevel(data, cfg, lib, level, ctx) {
     const intoSign = (() => {
       // swing into the more "room-like" side: never into closets, halls, the entry or the garage
       const score = (r) => !r ? 1e9 : ((/closet|hall|entry|garage/.test(r.name) ? 1e6 : 0) + r.area_sqft);
+      if (o.swing === '+' || o.swing === '-') return o.swing === '+' ? 1 : -1; // toward +y (x-run wall) or +x (y-run wall)
       return score(sideLocalPlus) <= score(sideLocalMinus) ? 1 : -1;
     })();
+    // hinge end in plan terms: 'lo' = the low-x (or low-y) end of the opening. Local x runs toward -y on y-run walls.
+    const hingeEnd = o.hinge || (alongX ? 'lo' : 'hi');
+    const hingeLocal = (hingeEnd === 'lo') === alongX ? -1 : 1; // -1: hinge at local -width/2
+    o._into = intoSign; o._hinge = hingeEnd;
 
     if (o.type === 'window') {
       casing(sill, head);
@@ -302,7 +314,7 @@ function buildLevel(data, cfg, lib, level, ctx) {
     } else {
       // single swing door: exterior, interior, closet
       casing(0, head);
-      swingLeaf(-width / 2, width, 1, intoSign);
+      swingLeaf(hingeLocal * width / 2, width, -hingeLocal, intoSign);
     }
   }
 
@@ -353,14 +365,30 @@ function buildLevel(data, cfg, lib, level, ctx) {
   for (const room of data.rooms) {
     if (room.name === 'garage' || /garage|workshop|stair_void|porch/.test(room.type || '')) continue;
     for (const q of room.rects) {
-      const edges = [[q.x, q.y, q.w, 0], [q.x, q.y + q.d, q.w, 0], [q.x, q.y, 0, q.d], [q.x + q.w, q.y, 0, q.d]];
-      for (const [ex, ey, ew, ed] of edges) {
+      const edges = [[q.x, q.y, q.w, 0, 0, -1], [q.x, q.y + q.d, q.w, 0, 0, 1], [q.x, q.y, 0, q.d, -1, 0], [q.x + q.w, q.y, 0, q.d, 1, 0]];
+      for (const [ex, ey, ew, ed, ox, oz] of edges) {
         const alongX = ew > 0, len = alongX ? ew : ed;
-        const bb = new THREE.Mesh(new THREE.BoxGeometry(alongX ? len : 0.06, 0.45, alongX ? 0.06 : len), lib.m.trim);
-        bb.position.set(ex + (alongX ? len / 2 : 0), 0.225, ey + (alongX ? 0 : len / 2)); bb.receiveShadow = true; trimGroup.add(bb);
-        if ((room.ceiling_ft || 0) <= H + 0.3) {
-          const cr = new THREE.Mesh(new THREE.BoxGeometry(alongX ? len : 0.3, 0.3, alongX ? 0.3 : len), lib.m.trim);
-          cr.position.set(ex + (alongX ? len / 2 : 0), H - 0.15, ey + (alongX ? 0 : len / 2)); trimGroup.add(cr);
+        // sample just outside the edge: baseboard needs a wall or a window sill wall there, crown a wall or any header
+        const lvl = room.level || 0, onL = (r) => (r.level || 0) === lvl;
+        const hit = (list, px, pz) => list.some(r => onL(r) && px >= r.x - 0.02 && px <= r.x + r.w + 0.02 && pz >= r.y - 0.02 && pz <= r.y + r.d + 0.02);
+        const n = Math.max(1, Math.round(len / 0.25)), step = len / n;
+        const runs = { base: [], crown: [] }; let cur = { base: null, crown: null };
+        for (let i = 0; i < n; i++) {
+          const t = (i + 0.5) * step, px = ex + (alongX ? t : 0) + ox * 0.3, pz = ey + (alongX ? 0 : t) + oz * 0.3;
+          const wall = hit(data.walls, px, pz), win = hit(data.openings.filter(o => o.type === 'window'), px, pz), open = hit(data.openings, px, pz);
+          const want = { base: wall || win, crown: wall || open };
+          for (const k of ['base', 'crown']) {
+            if (want[k]) { if (!cur[k]) { cur[k] = [i * step, (i + 1) * step]; runs[k].push(cur[k]); } else cur[k][1] = (i + 1) * step; }
+            else cur[k] = null;
+          }
+        }
+        for (const [t0, t1] of runs.base) {
+          const L = t1 - t0, bb = new THREE.Mesh(new THREE.BoxGeometry(alongX ? L : 0.06, 0.45, alongX ? 0.06 : L), lib.m.trim);
+          bb.position.set(ex + (alongX ? t0 + L / 2 : 0), 0.225, ey + (alongX ? 0 : t0 + L / 2)); bb.receiveShadow = true; trimGroup.add(bb);
+        }
+        if ((room.ceiling_ft || 0) <= H + 0.3) for (const [t0, t1] of runs.crown) {
+          const L = t1 - t0, cr = new THREE.Mesh(new THREE.BoxGeometry(alongX ? L : 0.3, 0.3, alongX ? 0.3 : L), lib.m.trim);
+          cr.position.set(ex + (alongX ? t0 + L / 2 : 0), H - 0.15, ey + (alongX ? 0 : t0 + L / 2)); trimGroup.add(cr);
         }
       }
     }
@@ -423,6 +451,30 @@ function buildFixture(f, data, cfg, lib, group, roofGroup, colliders, ctx = {}) 
     rail.rotation[alongX ? 'z' : 'x'] = (up[0] === '+' ? 1 : -1) * (alongX ? 1 : -1) * Math.atan2(FFH, L); group.add(rail);
     return;
   }
+  if (f.type === 'skylight' || f.type === 'solar_panel') {
+    // a quad lying on the roof plane; a skylight also shows as a bright opening in the vaulted ceiling below
+    const roofs = ctx.roofs || cfg.roofs;
+    const quad = (off, mat, under) => {
+      const cs = [[f.x, f.y], [f.x + f.w, f.y], [f.x + f.w, f.y + f.d], [f.x, f.y + f.d]];
+      const v = []; for (const [x, z] of cs) { const rh = roofHeightAt(roofs, cfg, x, z); if (rh === null) return; v.push(x, (under ? Math.max(H, rh - 0.78) : rh) + off, z); }
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); g.setIndex([0, 2, 1, 0, 3, 2]); g.computeVertexNormals();
+      const m = new THREE.Mesh(g, mat); return m;
+    };
+    if (f.type === 'solar_panel') {
+      const m = quad(0.16, ctx.solarMat || (ctx.solarMat = new THREE.MeshStandardMaterial({ color: 0x14203a, roughness: 0.25, metalness: 0.6, side: THREE.DoubleSide })));
+      if (m) roofGroup.add(m);
+    } else {
+      const top = quad(0.14, ctx.skyTopMat || (ctx.skyTopMat = new THREE.MeshStandardMaterial({ color: 0x9fc4dc, roughness: 0.1, metalness: 0.3, side: THREE.DoubleSide })));
+      if (top) roofGroup.add(top);
+      const glow = quad(-0.04, ctx.skyGlowMat || (ctx.skyGlowMat = new THREE.MeshBasicMaterial({ color: 0xdff0ff, side: THREE.DoubleSide })), true);
+      if (glow) group.add(glow);
+      // white frame around the opening
+      const frame = quad(-0.02, lib.m.white, true);
+      if (frame) { frame.scale.set(1, 1, 1); const e = new THREE.LineSegments(new THREE.EdgesGeometry(frame.geometry), new THREE.LineBasicMaterial({ color: 0x8a8a8a })); group.add(e); }
+      const L = new THREE.PointLight(0xeaf4ff, 10, 16, 1.6); const rh = roofHeightAt(roofs, cfg, f.x + f.w / 2, f.y + f.d / 2); L.position.set(f.x + f.w / 2, (rh || H) - 1.6, f.y + f.d / 2); L.userData.fixtureLight = true; group.add(L);
+    }
+    return;
+  }
   if (f.type === 'fireplace_firebox') {
     // chimney mass covering the firebox and its side walls, from grade to above the ridge, with a real
     // recessed firebox cut into it: five brick blocks around the cavity plus a painted-brick surround
@@ -467,7 +519,7 @@ function buildFixture(f, data, cfg, lib, group, roofGroup, colliders, ctx = {}) 
     const cx = f.x + f.w / 2, cz = f.y + f.d / 2;
     thinBox(group, cx, 3.07, cz, 2.5, 0.04, 1.8, lib.m.black, false);
     thinBox(group, cx, 5.8, cz, 3.0, 0.25, 1.8, lib.m.steel);
-    thinBox(group, cx, 6.9, cz, 0.8, 2.0, 0.8, lib.m.steel);
+    { const top = f.hood_top || 7.9; thinBox(group, cx, (5.9 + top) / 2, cz, 0.8, top - 5.9, 0.8, lib.m.steel); }
     colliders.push({ x0: f.x, x1: f.x + f.w, z0: f.y, z1: f.y + f.d });
   } else if (f.type === 'kitchen_counter_east') {
     // fridge at the north end, wall-oven tower next, then base cabinet

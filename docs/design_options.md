@@ -1,5 +1,7 @@
 # Design options for the house
 
+**Superseded.** The owner rejected these five schemes, and `docs/proposal.md` replaces them. They are kept as a record and are no longer in the viewer's scheme menu.
+
 Five renovation schemes for the house. Schemes A to D were developed on 2026-12-15 by a design team of four Opus-model designers, a critic (two rounds) and a judge, working from the research in `docs/research_brief.md`. Scheme F is the final plan, drawn afterwards by Claude Fable from the judge's recommendation and the owner's notes (an enclosed kitchen is acceptable; nothing crazy; keep what saves cost or protects the nonconforming setbacks). Every scheme is in the viewer (scheme menu; Walk and Plan views; an Upper floor toggle and a Ground/Upper plan switch where there are two storeys) and in `data/specs/scheme_<id>.json` with its full cost table.
 
 **How to read the costs.** They are late-2026 Long Island planning ranges built from the unit costs in the brief, not bids. The high end of each range stacks the top of every unit price with full markups, contingency and soft costs, so it is a ceiling; the midpoint is the planning number. For comparison, the research put a new 3,000 to 3,500 sf Long Island colonial at $1.0M to $1.55M construction and $1.2M to $1.9M all in, and a teardown here would also lose the existing nonconforming rear and side setbacks and fall under the All-Electric Buildings Act.

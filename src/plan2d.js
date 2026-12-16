@@ -1,5 +1,5 @@
 // 2D plan view drawn on a canvas: walls, openings, room labels with sizes, overall dimensions, furniture.
-import { roomAt } from './builder.js?v=4765930';
+import { roomAt } from './builder.js?v=baee8dc';
 
 export function ftIn(ft) {
   const neg = ft < 0; ft = Math.abs(ft);
@@ -57,6 +57,8 @@ export class Plan2D {
     }
     // fixtures (stairs drawn as treads with an arrow pointing up)
     for (const f of d.fixtures || []) {
+      if (f.type === 'solar_panel') continue; // roof items stay off the floor plan
+      if (f.type === 'skylight') { g.save(); g.setLineDash([4, 3]); g.strokeStyle = '#5b8db8'; g.lineWidth = 1; g.strokeRect(X(f.x), Y(f.y), f.w * s, f.d * s); g.restore(); continue; }
       if (f.type === 'stair') {
         g.strokeStyle = '#333'; g.lineWidth = 1; g.strokeRect(X(f.x), Y(f.y), f.w * s, f.d * s);
         const up = f.up || '+y', ax = up[1] === 'x', n = 14;
@@ -89,8 +91,15 @@ export class Plan2D {
         // swing arc
         const wdt = ax ? o.w : o.d;
         g.strokeStyle = '#555'; g.lineWidth = 1; g.beginPath();
-        if (ax) { g.moveTo(X(o.x), Y(o.y)); g.lineTo(X(o.x), Y(o.y - wdt)); g.arc(X(o.x), Y(o.y), wdt * s, -Math.PI / 2, 0); }
-        else { g.moveTo(X(o.x), Y(o.y)); g.lineTo(X(o.x + wdt), Y(o.y)); g.arc(X(o.x), Y(o.y), wdt * s, 0, Math.PI / 2); }
+        // hinge end and swing side as the 3D builder resolved them (o._hinge, o._into), so plan and model agree
+        const into = o._into || 1, lo = (o._hinge || (ax ? 'lo' : 'hi')) === 'lo';
+        const mid = ax ? o.y + o.d / 2 : o.x + o.w / 2;
+        const hx = ax ? (lo ? o.x : o.x + o.w) : mid, hy = ax ? mid : (lo ? o.y : o.y + o.d);       // hinge
+        const cxx = ax ? (lo ? o.x + o.w : o.x) : mid, cyy = ax ? mid : (lo ? o.y + o.d : o.y);    // latch when closed
+        const lx = ax ? hx : hx + into * wdt, ly = ax ? hy + into * wdt : hy;                      // leaf end when open
+        const a0 = Math.atan2(Y(ly) - Y(hy), X(lx) - X(hx)), a1 = Math.atan2(Y(cyy) - Y(hy), X(cxx) - X(hx));
+        const ccw = ((a1 - a0 + 2 * Math.PI) % (2 * Math.PI)) > Math.PI;
+        g.moveTo(X(hx), Y(hy)); g.lineTo(X(lx), Y(ly)); g.arc(X(hx), Y(hy), wdt * s, a0, a1, ccw);
         g.stroke();
       }
     }
