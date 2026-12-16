@@ -1,5 +1,5 @@
 // Solar position (degrees) for a latitude, day of year and local solar hour; the house's front bearing maps it to world axes.
-import * as THREE from './vendor/three.module.js?v=20bfd02';
+import * as THREE from './vendor/three.module.js?v=663f285';
 export function solarPosition(latDeg, dayOfYear, hour) {
   const lat = latDeg * Math.PI / 180;
   const decl = 23.44 * Math.PI / 180 * Math.sin(2 * Math.PI * (284 + dayOfYear) / 365);

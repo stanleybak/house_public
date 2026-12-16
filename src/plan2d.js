@@ -1,5 +1,5 @@
 // 2D plan view drawn on a canvas: walls, openings, room labels with sizes, overall dimensions, furniture.
-import { roomAt } from './builder.js?v=20bfd02';
+import { roomAt } from './builder.js?v=663f285';
 
 export function ftIn(ft) {
   const neg = ft < 0; ft = Math.abs(ft);
@@ -82,7 +82,7 @@ export class Plan2D {
           else { const x = X(o.x + o.w * (i + 0.5) / n); g.moveTo(x, Y(o.y)); g.lineTo(x, Y(o.y + o.d)); }
           g.stroke();
         }
-      } else if (o.type === 'garage_door' || o.type === 'sliding_glass_door' || (o.note || '').includes('sliding')) {
+      } else if (o.type === 'garage_door' || o.type === 'sliding_glass_door' || (o.note || '').includes('sliding') || (o.type === 'closet_door' && (ax ? o.w : o.d) > 3.6)) {
         g.strokeStyle = '#555'; g.lineWidth = 2; g.beginPath();
         if (ax) { g.moveTo(X(o.x), Y(o.y + o.d / 2)); g.lineTo(X(o.x + o.w), Y(o.y + o.d / 2)); }
         else { g.moveTo(X(o.x + o.w / 2), Y(o.y)); g.lineTo(X(o.x + o.w / 2), Y(o.y + o.d)); }

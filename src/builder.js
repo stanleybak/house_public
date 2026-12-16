@@ -1,7 +1,7 @@
 // Builds the three.js scene for one scheme from the plan JSON plus config.
-import * as THREE from './vendor/three.module.js?v=20bfd02';
-import { worldBox, worldPlane, boxAt, pointInRect } from './geom.js?v=20bfd02';
-import { buildFurniture } from './furniture.js?v=20bfd02';
+import * as THREE from './vendor/three.module.js?v=663f285';
+import { worldBox, worldPlane, boxAt, pointInRect } from './geom.js?v=663f285';
+import { buildFurniture } from './furniture.js?v=663f285';
 
 const EXT_THICK = 0.8; // walls at least this thick are exterior (drawing convention)
 
@@ -466,6 +466,14 @@ function buildFixture(f, data, cfg, lib, group, roofGroup, colliders, ctx = {}) 
     } else {
       const top = quad(0.14, ctx.skyTopMat || (ctx.skyTopMat = new THREE.MeshStandardMaterial({ color: 0x9fc4dc, roughness: 0.1, metalness: 0.3, side: THREE.DoubleSide })));
       if (top) roofGroup.add(top);
+      if (f.shaft) {
+        // skylight over a flat ceiling: a lit rectangle in the ceiling at the bottom of the light well
+        const gm = ctx.skyGlowMat || (ctx.skyGlowMat = new THREE.MeshBasicMaterial({ color: 0xdff0ff, side: THREE.DoubleSide }));
+        const pl = new THREE.Mesh(new THREE.PlaneGeometry(f.w, f.d), gm); pl.rotation.x = Math.PI / 2; pl.position.set(f.x + f.w / 2, H - 0.03, f.y + f.d / 2); group.add(pl);
+        const fr = new THREE.LineSegments(new THREE.EdgesGeometry(pl.geometry), new THREE.LineBasicMaterial({ color: 0x8a8a8a })); fr.rotation.x = Math.PI / 2; fr.position.copy(pl.position); group.add(fr);
+        const L2 = new THREE.PointLight(0xeaf4ff, 8, 12, 1.6); L2.position.set(f.x + f.w / 2, H - 1.2, f.y + f.d / 2); group.add(L2);
+        return;
+      }
       const glow = quad(-0.04, ctx.skyGlowMat || (ctx.skyGlowMat = new THREE.MeshBasicMaterial({ color: 0xdff0ff, side: THREE.DoubleSide })), true);
       if (glow) group.add(glow);
       // white frame around the opening

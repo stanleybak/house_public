@@ -12,28 +12,29 @@ Directions for walls and windows follow the plan, in which the rear of the house
 ## What changes
 
 **Primary suite in the right wing.**
-The primary bedroom (183 sf) stays where it is, and the present master bath, the hall bath and the hall closet beside it are combined into one primary bathroom of 99 sf, which is entered from the bedroom.
-The bathroom has a tub under the existing west window, a separate shower, two sinks and a toilet.
-The reach-in closet (14 sf) is replaced by a walk-in closet of 33 sf, 4 ft wide and 8 ft long, which takes 2 ft 4 in of width from bedroom 3.
+The primary bedroom (183 sf) stays where it is, and the present master bath and the hall bath beside it are combined into one primary bathroom of 91 sf, which is entered from the bedroom.
+The bathroom has a tub under the existing west window, a separate shower, two sinks and a toilet, and a skylight with a light well through the attic brings daylight to the middle of the room.
+The hall closet stays as it is and opens to the hall, so the bathroom is L-shaped around it.
+The reach-in closet (14 sf) is replaced by a dressing room of 66 sf, 13 ft 2 in long and 5 ft deep, which runs along the street wall and is entered from the bedroom.
+The existing front window lights the dressing room, with a desk under it, so the street front of the house does not change.
 
 **New hall bath.**
-A new bathroom of 41 sf sits on the east side of the bedroom hall, between bedroom 2 and bedroom 3, with a tub, a toilet and a sink.
+A new bathroom of 38 sf sits on the east side of the bedroom hall, between bedroom 2 and bedroom 3, with a tub, a toilet and a sink.
 It has no outside wall, so it needs an exhaust fan ducted to the roof.
-The hall wall beside it is rebuilt 2 in further east, which widens the bedroom hall from 34 in to 36 in.
 Its drain needs a new line cut into the slab, about 12 ft long, to reach the drains of the present baths.
+The hall wall beside it is rebuilt 2 in further east, which widens the bedroom hall from 34 in to 36 in.
 
 **Bedroom 2.**
-The north wall of bedroom 2 moves 5 ft 3 in into the living room, and the room's south end gives way to the new bath and the closets.
-The bedroom is 118 sf (123 sf today) with a closet of 15 sf (7 sf today), and it takes over the living room's southern east window.
-A new window of 3 ft 10 in, set 3 ft south of that one, replaces the present 7 ft 8 in window on the east wall, because the old opening would cross the new closet wall.
+Bedroom 2 moves 7 ft 3 in toward the rear of the house, into the south end of the living room.
+The bedroom is 9 ft 8 in by 10 ft 2 in (99 sf, 123 sf today) with a closet of 15 sf (7 sf today), and it takes over the living room's southern east window.
+The present 7 ft 8 in window on the east wall is closed up, because the old opening would cross the new bath and closets.
 
 **Bedroom 3.**
-Bedroom 3 becomes 8 ft 8 in wide and 11 ft 8 in deep (101 sf, 140 sf today), and its closet grows from 7 sf to 15 sf.
-Its front window moves 3 ft to the east so that it stays inside the narrower room.
-Moving it requires cutting and patching the brick front, and the two front windows of the right wing are then no longer placed symmetrically about the gable.
+Bedroom 3 moves 3 ft 7 in toward the rear, so that the dressing room can take the street wall.
+The bedroom is 9 ft 8 in by 10 ft 2 in (99 sf, 140 sf today) with a closet of 15 sf (7 sf today), and it keeps its east window.
 
 **Living and dining rooms.**
-The living room is 13 ft 2 in by 13 ft 3 in after bedroom 2 moves north (18 ft 6 in deep today), and it stays open to the dining area.
+The living room is 13 ft 2 in by 11 ft 3 in after bedroom 2 moves (18 ft 6 in deep today), and it stays open to the dining area.
 Both rooms keep their flat 8 ft ceiling, since a vault over them was tested in the model and dropped at the owner's request.
 
 **Kitchen and family room.**
@@ -89,8 +90,8 @@ An energy designer has to confirm the layout with a room-by-room load calculatio
 | Radiant heat | Electric mats in the three bathrooms. Not in the wood-floored rooms. |
 | Heat pump | Two ducted cold-climate heat pumps and a heat pump water heater. |
 | Solar | 18 panels (about 7.7 kW) on the south-west slopes of the two wings. |
-| A big bathroom | Primary bathroom of 99 sf. The house keeps three bathrooms. |
-| More closets and storage | Walk-in primary closet, deeper closets in bedrooms 2 and 3, mudroom lockers, pantry wall, garage storage wall. |
+| A big bathroom | Primary bathroom of 91 sf with a skylight. The house keeps three bathrooms. |
+| More closets and storage | Dressing room of 66 sf, deeper closets in bedrooms 2 and 3, hall and linen closets kept, mudroom lockers, pantry wall, garage storage wall. |
 | More natural light in the kitchen | Two skylights over the kitchen, one over the family room, and a wider sink window. |
 | Workshop | Bench and tool storage in the rear recess of the garage, on its own circuit. |
 | Exercise room | Bedroom 4 in the left rear wing, beside its own bath. |
@@ -102,9 +103,9 @@ An energy designer has to confirm the layout with a room-by-room load calculatio
 
 ## What the proposal gives up
 
-- The living room loses 5 ft 3 in of depth (244 sf to 175 sf of clear floor), although it stays open to the dining area.
-- Bedroom 3 shrinks from 140 sf to 101 sf, and its front window moves, which changes the street front of the right wing.
-- The hall closet becomes part of the primary bathroom, although the linen closet that opens to the dining area stays.
+- The living room loses 7 ft 3 in of depth (244 sf to 148 sf of clear floor), although it stays open to the dining area.
+- Bedroom 3 shrinks from 140 sf to 99 sf and bedroom 2 from 123 sf to 99 sf, and each has one window.
+- The bedroom hall becomes 18 ft 10 in long, with four doors and the hall closet along it.
 - The new hall bath has no window, so it depends on an exhaust fan ducted to the roof.
 - The exercise room uses the fourth bedroom, so the house has three bedrooms in daily use.
 - The front door opens from the courtyard into the dining area, as it does now.
@@ -120,7 +121,7 @@ The certificate of occupancy should be checked against the present house (four b
 ## What has to be confirmed first
 
 1. **Roof framing over the centre block.** If the centre roof is framed with rafters, the vault needs a structural ridge or new ties designed by an engineer. If it is framed with trusses, the centre roof has to be re-framed, and the cost of the vault roughly doubles.
-2. **Bearing walls in the right wing.** The wall between the old master bath and hall bath, and the walls around bedroom 2, may carry ceiling joists, so the engineer has to check each wall before it is removed.
+2. **Bearing walls in the right wing.** The wall between the old master bath and hall bath, and the walls around bedrooms 2 and 3, may carry ceiling joists, so the engineer has to check each wall before it is removed.
 3. **Ducts and wiring above the kitchen and family room.** Everything in that part of the attic has to move before the ceiling is removed.
 4. **Asbestos and lead.** The house was built in 1968, so an asbestos and lead survey is needed before any demolition.
 5. **Drain lines under the slab.** How much of the slab is opened depends on what the camera inspection finds in the drain lines and on the route for the new hall bath's drain.
@@ -137,10 +138,11 @@ The contractor's fee and the contingency are set below the brief's ranges (15 to
 |---|---|---|
 | Surveys and inspections before design (asbestos, framing, drain camera, survey update, load calculation) | $8k | $15k |
 | Selective demolition and abatement allowance | $20k | $40k |
-| Primary bathroom, 99 sf | $70k | $110k |
-| New hall bath, 41 sf, with its new drain line | $45k | $75k |
-| Right-wing partitions, walk-in closet, bedroom closets and doors | $30k | $55k |
-| One front window moved in the brick wall, one east window replaced by a smaller one | $8k | $15k |
+| Primary bathroom, 91 sf | $70k | $110k |
+| Skylight with light well over the primary bathroom | $5k | $9k |
+| New hall bath, 38 sf, with its new drain line | $45k | $75k |
+| Right-wing partitions, dressing room, bedroom closets and doors | $35k | $60k |
+| One east window closed up | $3k | $6k |
 | Vault over kitchen and family room with three skylights | $45k | $110k |
 | Kitchen: induction cooktop, wall oven, hood, wider window, pantry wall (cabinets kept) | $25k | $45k |
 | Left rear wing: mudroom, lockers, bedroom door, laundry sink | $12k | $25k |
@@ -155,11 +157,11 @@ The contractor's fee and the contingency are set below the brief's ranges (15 to
 | Garage finishing, doors, floor, workshop, attic platform | $25k | $45k |
 | Flooring repairs, paint, trim | $25k | $45k |
 | Window replacement, rest of the house | $35k | $60k |
-| **Subtotal** | **$453k** | **$840k** |
-| General contractor's conditions and fee (12 to 15%) | $54k | $126k |
-| Design, engineering and permits (10 to 12%) | $51k | $116k |
-| Contingency (12 to 15%) | $67k | $162k |
-| **Total** | **$625k** | **$1.24M** |
+| **Subtotal** | **$458k** | **$845k** |
+| General contractor's conditions and fee (12 to 15%) | $55k | $127k |
+| Design, engineering and permits (10 to 12%) | $51k | $117k |
+| Contingency (12 to 15%) | $68k | $163k |
+| **Total** | **$632k** | **$1.25M** |
 
 With rafter framing and mid-range prices on each line, the total is about $930k.
 The High column of the vault line ($110k) includes re-framing a truss roof.

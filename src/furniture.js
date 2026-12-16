@@ -1,9 +1,9 @@
 // Small parametric furniture library. Each item: {type, x, y, w, d, rot (deg, optional), room (optional), opts}
 // x,y,w,d is the plan footprint rectangle (feet) before rotation; rot rotates about the footprint centre.
-import * as THREE from './vendor/three.module.js?v=20bfd02';
-import { OBJLoader } from './vendor/OBJLoader.js?v=20bfd02';
-import { MTLLoader } from './vendor/MTLLoader.js?v=20bfd02';
-import { GLTFLoader } from './vendor/GLTFLoader.js?v=20bfd02';
+import * as THREE from './vendor/three.module.js?v=663f285';
+import { OBJLoader } from './vendor/OBJLoader.js?v=663f285';
+import { MTLLoader } from './vendor/MTLLoader.js?v=663f285';
+import { GLTFLoader } from './vendor/GLTFLoader.js?v=663f285';
 
 // Real models (Kenney Furniture Kit and Car Kit, CC0, in assets/models) replace the parametric shapes once
 // loaded. flip: the model's back is at +z, so turn it to match this library's convention (back at -z).
@@ -26,10 +26,10 @@ function loadModel(key) {
   if (modelCache[key]) return modelCache[key];
   // files are served as .txt / .gltf.json so any static host (and the artifact server) can serve them
   modelCache[key] = key.endsWith('.gltf.json')
-    ? new GLTFLoader().loadAsync('assets/models/' + key + '?v=20bfd02').then(g => g.scene)
-    : new MTLLoader().setPath('assets/models/furniture/').loadAsync(key + '.mtl.txt?v=20bfd02').then(mtl => {
+    ? new GLTFLoader().loadAsync('assets/models/' + key + '?v=663f285').then(g => g.scene)
+    : new MTLLoader().setPath('assets/models/furniture/').loadAsync(key + '.mtl.txt?v=663f285').then(mtl => {
         mtl.preload();
-        return new OBJLoader().setMaterials(mtl).setPath('assets/models/furniture/').loadAsync(key + '.obj.txt?v=20bfd02');
+        return new OBJLoader().setMaterials(mtl).setPath('assets/models/furniture/').loadAsync(key + '.obj.txt?v=663f285');
       });
   return modelCache[key];
 }
@@ -172,7 +172,23 @@ const LIB = {
   plant(g, w, d, m) { cyl(g, 0, 0.6, 0, w / 2.5, 1.2, m.darkWood, 10); const s = new THREE.Mesh(new THREE.SphereGeometry(w / 2, 8, 6), m.foliage); s.position.y = 1.2 + w / 2; s.castShadow = true; g.add(s); },
   crib(g, w, d, m) { box(g, 0, 1.5, 0, w, 0.2, d, m.white); for (const sx of [-1, 1]) box(g, sx * (w / 2), 2.0, 0, 0.1, 3.0, d, m.white); for (const sz of [-1, 1]) box(g, 0, 2.0, sz * (d / 2), w, 3.0, 0.1, m.white); },
   bench(g, w, d, m) { box(g, 0, 1.5, 0, w, 0.15, d, m.mantel); for (const s of [-1, 1]) box(g, s * (w / 2 - 0.2), 0.75, 0, 0.15, 1.5, d - 0.2, m.mantel); },
-  lockers(g, w, d, m) { box(g, 0, 3.5, 0, w, 7.0, d, m.white); box(g, 0, 1.5, d / 2 - 0.4, w, 0.15, 0.8, m.mantel); },
+  // mudroom lockers: open bays with a bench, shoe cubbies below, a shelf with baskets above, hooks and a few coats
+  lockers(g, w, d, m) {
+    const n = Math.max(2, Math.round(w / 1.6)), bw = w / n;
+    box(g, 0, 3.5, -d / 2 + 0.04, w, 7.0, 0.08, m.white);                         // back panel
+    for (let i = 0; i <= n; i++) box(g, -w / 2 + i * bw, 3.5, 0, 0.08, 7.0, d, m.white);   // dividers
+    box(g, 0, 6.96, 0, w, 0.08, d, m.white); box(g, 0, 5.6, 0, w, 0.08, d, m.white);        // top and upper shelf
+    box(g, 0, 1.5, 0.05, w, 0.14, d + 0.1, m.mantel);                               // bench seat
+    box(g, 0, 0.75, -d * 0.1, w, 0.06, d * 0.8, m.white); box(g, 0, 0.04, 0, w, 0.08, d, m.white);
+    for (let i = 0; i < n; i++) {
+      const x = -w / 2 + (i + 0.5) * bw;
+      box(g, x, 6.15, 0.05, bw * 0.7, 0.8, d * 0.7, i % 2 ? m.mantel : m.fabric2);   // basket
+      cyl(g, x - bw * 0.2, 5.1, -d / 2 + 0.15, 0.04, 0.2, m.steel, 6).rotation.x = Math.PI / 2;
+      cyl(g, x + bw * 0.2, 5.1, -d / 2 + 0.15, 0.04, 0.2, m.steel, 6).rotation.x = Math.PI / 2;
+      if (i % 3 !== 2) box(g, x - bw * 0.2, 3.9, -d / 2 + 0.3, bw * 0.3, 2.3, 0.35, [m.fabric, m.car, m.darkWood][i % 3]);  // coat
+      if (i % 2 === 0) box(g, x, 0.35, 0.1, bw * 0.5, 0.45, d * 0.5, m.black);       // shoes
+    }
+  },
   island(g, w, d, m) { box(g, 0, 1.45, 0, w, 2.9, d, m.cabinet); box(g, 0, 2.98, 0, w + 0.2, 0.15, d + 0.2, m.granite); },
   picture(g, w, d, m, o) {
     // framed art hung on a wall; the thin dimension is the wall-normal one
