@@ -1,7 +1,7 @@
 // Builds the three.js scene for one scheme from the plan JSON plus config.
-import * as THREE from './vendor/three.module.js?v=e159717';
-import { worldBox, worldPlane, boxAt, pointInRect } from './geom.js?v=e159717';
-import { buildFurniture } from './furniture.js?v=e159717';
+import * as THREE from './vendor/three.module.js?v=75bb70f';
+import { worldBox, worldPlane, boxAt, pointInRect } from './geom.js?v=75bb70f';
+import { buildFurniture } from './furniture.js?v=75bb70f';
 
 const EXT_THICK = 0.8; // walls at least this thick are exterior (drawing convention)
 
