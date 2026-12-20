@@ -11,7 +11,7 @@ import {
 	TextureLoader,
 	Vector2,
 	SRGBColorSpace
-} from './three.module.js?v=fbf429f';
+} from './three.module.js?v=b273c32';
 
 /**
  * Loads a Wavefront .mtl file specifying materials

@@ -121,7 +121,7 @@ An energy designer has to confirm the layout with a room-by-room load calculatio
 
 ## What has to be confirmed first
 
-1. **Roof framing over the centre block.** The attic photos and the inspection report show rafters with collar ties, so the roof is not framed with trusses. The vault removes the ceiling joists and the collar ties, so an engineer has to design a structural ridge with posts and footings. An older shingled roof surface is visible inside the attic where one roof was framed over another, and the engineer has to see that junction before the ends of the vault are designed.
+1. **Roof framing over the centre block.** The attic photos and the inspection report show rafters with collar ties, so the roof is not framed with trusses. The vault removes the ceiling joists and the collar ties, so an engineer has to design a structural ridge with posts and footings. An older shingled roof surface is visible inside the attic where one roof was framed over another. The garage wing was added in 1976, so that surface is most likely the 1968 roof under the garage roof, away from the kitchen, although the engineer has to confirm where it is before the ends of the vault are designed.
 2. **Bearing walls in the right wing.** The wall between the old master bath and hall bath, and the walls around bedrooms 2 and 3, may carry ceiling joists, so the engineer has to check each wall before it is removed.
 3. **Ducts and wiring above the kitchen and family room.** Everything in that part of the attic has to move before the ceiling is removed.
 4. **Asbestos and lead.** The house was built in 1968, so an asbestos and lead survey is needed before any demolition.
