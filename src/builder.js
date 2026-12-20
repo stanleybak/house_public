@@ -1,7 +1,7 @@
 // Builds the three.js scene for one scheme from the plan JSON plus config.
-import * as THREE from './vendor/three.module.js?v=b273c32';
-import { worldBox, worldPlane, boxAt, pointInRect } from './geom.js?v=b273c32';
-import { buildFurniture } from './furniture.js?v=b273c32';
+import * as THREE from './vendor/three.module.js?v=55ad8ca';
+import { worldBox, worldPlane, boxAt, pointInRect } from './geom.js?v=55ad8ca';
+import { buildFurniture } from './furniture.js?v=55ad8ca';
 
 const EXT_THICK = 0.8; // walls at least this thick are exterior (drawing convention)
 
@@ -160,7 +160,7 @@ function buildLevel(data, cfg, lib, level, ctx) {
   const vaultUnder = (x, z) => { const rh = roofHeightAt(ownRoofs, cfg, x, z); return rh === null ? null : Math.max(H, rh - level * FFH - 0.78); };
   const isVaultAt = (x, z) => vaultRooms.some(r => r.rects.some(q => pointInRect(x, z, q, 0.6)));
   // a wall-like rect that touches a vaulted room grows a sloped extension from H up to the roof underside
-  const vaultExtend = (r, mat) => {
+  const vaultExtend = (r, mat, skipUps = false) => {
     let cx = r.x + r.w / 2, cz = r.y + r.d / 2;
     // run direction follows the side the vaulted room is on (short stubs between openings included)
     const ns = [[cx, r.y - 0.4], [cx, r.y + r.d + 0.4]].some(([px, pz]) => isVaultAt(px, pz));
@@ -170,10 +170,20 @@ function buildLevel(data, cfg, lib, level, ctx) {
     // a long wall that only butts the vaulted room with its end grows just a wall-thickness stub there
     if (alongX && r.d > 1.2) { const north = isVaultAt(cx, r.y - 0.4); r = { ...r, y: north ? r.y : r.y + r.d - 0.87, d: 0.87 }; }
     else if (!alongX && r.w > 1.2) { const west = isVaultAt(r.x - 0.4, cz); r = { ...r, x: west ? r.x : r.x + r.w - 0.87, w: 0.87 }; }
-    const above = ((ctx.fullData || {}).walls || []).some(u => (u.level || 0) > level && u.x < r.x + r.w - 0.05 && u.x + u.w > r.x + 0.05 && u.y < r.y + r.d - 0.05 && u.y + u.d > r.y + 0.05);
-    if (above) {
-      if (alongX) { const north = isVaultAt(cx, r.y - 0.4); r = { ...r, y: north ? r.y - 0.02 : r.y + r.d - 0.04, d: 0.06 }; }
-      else { const west = isVaultAt(r.x - 0.4, cz); r = { ...r, x: west ? r.x - 0.02 : r.x + r.w - 0.04, w: 0.06 }; }
+    // Where an upper-floor wall stands on this wall, the extension is rebuilt as a block that starts just proud of
+    // the upper wall's room-side face and runs back into the wall below. The upper wall can be thicker than the wall
+    // below, so without this its siding, its end and its underside would show inside the vaulted room. The parts of
+    // this wall with no upper wall above them keep the plain extension.
+    const ups = skipUps ? [] : ((ctx.fullData || {}).walls || []).filter(u => (u.level || 0) > level && u.x < r.x + r.w - 0.05 && u.x + u.w > r.x + 0.05 && u.y < r.y + r.d - 0.05 && u.y + u.d > r.y + 0.05);
+    if (ups.length) {
+      const lo = alongX ? 'x' : 'y', sz = alongX ? 'w' : 'd', across = alongX ? 'y' : 'x', th = alongX ? 'd' : 'w';
+      const a = Math.max(r[lo], Math.min(...ups.map(u => u[lo])) - 0.04), b = Math.min(r[lo] + r[sz], Math.max(...ups.map(u => u[lo] + u[sz])) + 0.04);
+      if (a - r[lo] > 0.05) vaultExtend({ ...r, [sz]: a - r[lo] }, mat, true);
+      if (r[lo] + r[sz] - b > 0.05) vaultExtend({ ...r, [lo]: b, [sz]: r[lo] + r[sz] - b }, mat, true);
+      const low = alongX ? isVaultAt(cx, r.y - 0.4) : isVaultAt(r.x - 0.4, cz); // the vaulted room is on the low-coordinate side
+      const f = low ? Math.min(r[across], ...ups.map(u => u[across])) : Math.max(r[across] + r[th], ...ups.map(u => u[across] + u[th]));
+      const p0 = low ? f - 0.04 : r[across] + r[th] - 0.02, p1 = low ? r[across] + 0.02 : f + 0.04;
+      r = { ...r, [lo]: a, [sz]: b - a, [across]: p0, [th]: Math.max(0.06, p1 - p0) };
     }
     cx = r.x + r.w / 2; cz = r.y + r.d / 2;
     const len = alongX ? r.w : r.d, n = Math.max(2, Math.ceil(len / 1.0));
