@@ -27,13 +27,14 @@
   .small { font-size: 11px; color: #666; }
   #hud { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.55); color: #fff; padding: 6px 18px; border-radius: 8px; font-size: 20px; font-weight: 600; letter-spacing: .02em; pointer-events: none; display: none; }
   #hud small { display: block; font-size: 12px; font-weight: 400; opacity: .85; text-align: center; }
-  #intro { position: absolute; inset: 0; background: rgba(20,24,30,0.7); display: flex; align-items: center; justify-content: center; z-index: 9; }
+  #intro { position: absolute; inset: 0; background: rgba(20,24,30,0.7); display: none; align-items: center; justify-content: center; z-index: 9; }
   #intro .card { background: #fff; border-radius: 10px; padding: 22px 26px; max-width: 640px; box-shadow: 0 6px 30px rgba(0,0,0,0.4); }
   #intro h1 { margin: 0 0 4px; font-size: 20px; } #intro h2 { margin: 12px 0 4px; font-size: 14px; }
   #intro p { margin: 6px 0; line-height: 1.5; }
   #intro .stats { display: flex; gap: 14px; flex-wrap: wrap; margin: 8px 0; font-size: 12px; color: #444; }
   #intro .stats b { display: block; font-size: 16px; color: #222; }
   #help { position: absolute; right: 10px; top: 10px; }
+  #loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 18px; color: #333; background: #dfe6ec; z-index: 8; }
   #menu { position: absolute; left: 10px; top: 10px; display: none; z-index: 3; }
   #panel.hidden { display: none; }
   #joy { position: absolute; left: 24px; bottom: 60px; width: 120px; height: 120px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.6); background: rgba(0,0,0,0.25); display: none; pointer-events: none; }
@@ -63,7 +64,7 @@
   <h2>View</h2>
   <div class="row"><button id="mode-walk">Walk</button><button id="mode-orbit">Orbit</button><button id="mode-plan">Plan</button></div>
   <div class="row"><button id="roof" class="on">Roof on</button><label style="min-width:0"><input type="checkbox" id="furn" checked> Staging</label><button id="ceil-toggle" class="on">Ceilings</button><button id="solid" class="on">Walls solid</button><button id="upper" class="on" style="display:none">Upper floor</button></div>
-  <div class="row"><label>Quality</label><select id="quality"><option value="high">High (AO, shadows, lights)</option><option value="medium">Medium (no AO)</option><option value="low">Low (no shadows, no lamps)</option></select><span id="fps" class="small"></span></div>
+  <div class="row"><label>Quality</label><select id="quality"><option value="low">Low (no shadows, no lamps)</option><option value="medium">Medium (no AO)</option><option value="high">High (AO, shadows, lights)</option></select><span id="fps" class="small"></span></div>
   <div class="row" id="plan-levels" style="display:none"><label>Plan level</label><button id="plan-l0" class="on">Ground</button><button id="plan-l1">Upper</button></div>
   <div class="row"><label>Go to room</label><select id="room"></select></div>
   <div class="row"><label>Field of view</label><input id="fov" type="range" min="40" max="110" step="1" value="70"><span id="fov-v">70°</span></div>
@@ -81,6 +82,7 @@
   <h2>Checks</h2>
   <div class="small" id="checks"></div>
 </div>
+<div id="loading">Loading…</div>
 <div id="hud"></div>
 <button id="menu">Menu</button>
 <div id="joy"><div></div></div><div id="joy-hint">drag here to walk · drag elsewhere to look</div>
@@ -92,6 +94,6 @@
 <div id="shot-box"><img id="shot-img" alt="screenshot"><div><button id="shot-copy">Copy to clipboard</button> <button id="shot-close">Close</button> <span style="color:#fff">(or right-click the image to save it)</span></div></div>
 <div id="status"></div>
 <div id="hint">Walk (Minecraft style): click the view, then WASD or arrows to move, mouse or drag to look, <b>double-tap W</b> or hold Shift to sprint, Space to jump, <b>double-tap Space to fly</b> (Space up, Shift down). Doors open as you approach; furniture never blocks you; turn off "Walls solid" to pass through walls. You never fall through the floor. Orbit: drag to rotate, wheel to zoom, right-drag to pan.</div>
-<script type="module" src="src/main.js?v=af4ac8c"></script>
+<script type="module" src="src/main.js?v=fbf429f"></script>
 </body>
 </html>

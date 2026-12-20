@@ -40,8 +40,8 @@ The room in the left rear wing is labelled as the office in this version, so the
 
 ## Outside
 
-Only the street-side 33 ft of the right wing rises, and its new roof is a gable to the street at the same 4-in-12 pitch as the roof that it replaces.
-The ridge is about 23 ft above the ground, whereas the limit is 35 ft.
+Only the street-side 33 ft of the right wing rises, and its new roof is a gable to the street at the same 5-in-12 pitch as the roof that it replaces.
+The ridge is about 24 ft above the ground, whereas the limit is 35 ft.
 The rear part of the right wing keeps its present roof, which ends against the new rear wall of the second floor.
 The ground floor keeps its brick on the street side, and the second floor is sided.
 The research brief recommends that a second floor on a ranch be partial or set back from the street wall, so that a band of the low roof remains.
@@ -79,14 +79,14 @@ The half bath, the beam and the extra duct work are allowances made for this doc
 
 | | Low | High |
 |---|---|---|
-| Subtotal, one-storey proposal | $435k | $813k |
-| **Subtotal with the second floor** | **$658k** | **$1.21M** |
-| General contractor's conditions and fee (12 to 15%) | $79k | $182k |
-| Design, engineering and permits (10 to 12%) | $74k | $167k |
-| Contingency (12 to 15%) | $97k | $234k |
-| **Total** | **$908k** | **$1.80M** |
+| Subtotal, one-storey proposal | $436k | $786k |
+| **Subtotal with the second floor** | **$659k** | **$1.19M** |
+| General contractor's conditions and fee (12 to 15%) | $79k | $178k |
+| Design, engineering and permits (10 to 12%) | $74k | $164k |
+| Contingency (12 to 15%) | $97k | $229k |
+| **Total** | **$909k** | **$1.76M** |
 
-With rafter framing over the kitchen and mid-range prices on each line, the total is about $1.34M, which is about $445k more than the one-storey proposal.
+With mid-range prices on each line, the total is about $1.33M, which is about $450k more than the one-storey proposal.
 
 ## Points for the architect
 

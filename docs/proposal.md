@@ -44,7 +44,9 @@ Both rooms keep their flat 8 ft ceiling, since a vault over them was tested in t
 **Kitchen and family room.**
 The kitchen layout, the island and the appliance wall stay where they are, since the cabinets and counters in the listing photos are in good condition.
 The flat ceiling over the kitchen and family room is removed so that both rooms open to the underside of the existing centre roof.
-The ridge of that roof is nearer the courtyard wall than the rear wall, so the ceiling is 8 ft at the rear wall, about 10 ft 6 in at the ridge and about 9 ft at the courtyard wall.
+The centre roof has the same pitch as the two wing roofs, which the drone photos in the inspection report show, and the model draws all three at 5 in 12.
+The ridge of the centre roof is nearer the courtyard wall than the rear wall, so the ceiling is 8 ft at the rear wall, about 12 ft 6 in at the ridge and about 10 ft at the courtyard wall.
+The pitch is an estimate from the owner's visit to the attic, where the ridge is 5 to 6 ft above the ceiling joists, so it has to be measured.
 Three skylights on the front roof slope, which are spaced evenly at 8 ft 4 in from centre to centre, bring daylight into the middle of the house.
 The sink window and the sliding glass door on the kitchen's rear wall stay as they are.
 The gas cooktop is replaced by an induction cooktop under a new island hood whose flue runs up to the vaulted ceiling, and the oven tower receives a convection wall oven on a 240 V circuit.
@@ -70,16 +72,19 @@ A storage platform in the garage attic, reached by a pull-down stair, takes the 
 The house is repiped in PEX from a central manifold, and the original drain lines are inspected by camera and replaced where they have failed.
 Electric radiant mats go under new floor tile in the three bathrooms, because a hydronic system over the existing slab would raise every floor and lower every ceiling.
 The attic receives new insulation, the exterior walls are filled with dense-pack insulation from outside, and the windows are replaced, so that the heat pumps can be sized for a smaller load.
-The electrical service is upgraded to 200 A, so that it can supply the heat pumps, the induction cooktop, the wall oven and the car charger.
+The inspection report lists a 200 A main breaker, so the service is probably large enough for the heat pumps, the induction cooktop, the wall oven and the car charger.
+The proposal therefore keeps the service, replaces the panel and adds the new circuits, and an electrician has to confirm this with a load calculation.
+The oil boiler, the hot-water baseboards, the outdoor oil tank and the propane cylinder for the range are removed, because the heat pumps, the heat pump water heater and the induction cooktop take over their work.
 
 ## Where the ducts go
 
-The supply registers are in the ceilings today, so the ducts are almost certainly in the attic.
+The house is heated today by an oil boiler from 2000, which feeds hot-water baseboards on a single zone and also makes the domestic hot water.
+The registers in the ceilings belong to a separate central air conditioner, whose air handler and ducts are in the attic.
 The vault removes the attic over the kitchen and family room, although a flat-ceiling attic remains over the whole right wing and over the left rear wing.
-The proposal therefore replaces the single furnace with two small ducted heat pump air handlers, one in each remaining attic.
+The proposal replaces the boiler and the air conditioner with two small ducted heat pump air handlers, one in each remaining attic, which heat and cool the house through new ducts.
 
 - **Right wing.** The air handler sits above the bedroom hall and supplies the three bedrooms, the two baths, the dining area and the living room through ceiling ducts, as the present system does.
-- **Left rear wing and centre.** The air handler sits under the ridge of the centre roof, above the wall between bedroom 4 and its bath, where the attic is about 3 ft high. It supplies bedroom 4 and the bath through ceiling ducts and the family room through registers set high in the family room's west wall. The kitchen is about 25 ft from those registers, so it probably needs its own wall-mounted ductless unit above the opening to the dining area.
+- **Left rear wing and centre.** The air handler sits under the ridge of the centre roof, above the wall between bedroom 4 and its bath, where the attic is about 5 ft high. It supplies bedroom 4 and the bath through ceiling ducts and the family room through registers set high in the family room's west wall. The kitchen is about 25 ft from those registers, so it probably needs its own wall-mounted ductless unit above the opening to the dining area.
 - **Returns.** Each air handler has one central return grille in the ceiling near it (the bedroom hall in the right wing, the family room's west side in the left rear wing), and the bedroom doors are undercut or fitted with transfer grilles.
 
 The ducts are sealed and buried in the new attic insulation, whereas the vaulted roof has no attic and is insulated along the rafters.
@@ -116,12 +121,14 @@ An energy designer has to confirm the layout with a room-by-room load calculatio
 
 ## What has to be confirmed first
 
-1. **Roof framing over the centre block.** If the centre roof is framed with rafters, the vault needs a structural ridge or new ties designed by an engineer. If it is framed with trusses, the centre roof has to be re-framed, and the cost of the vault roughly doubles.
+1. **Roof framing over the centre block.** The attic photos and the inspection report show rafters with collar ties, so the roof is not framed with trusses. The vault removes the ceiling joists and the collar ties, so an engineer has to design a structural ridge with posts and footings. An older shingled roof surface is visible inside the attic where one roof was framed over another, and the engineer has to see that junction before the ends of the vault are designed.
 2. **Bearing walls in the right wing.** The wall between the old master bath and hall bath, and the walls around bedrooms 2 and 3, may carry ceiling joists, so the engineer has to check each wall before it is removed.
 3. **Ducts and wiring above the kitchen and family room.** Everything in that part of the attic has to move before the ceiling is removed.
 4. **Asbestos and lead.** The house was built in 1968, so an asbestos and lead survey is needed before any demolition.
 5. **Drain lines under the slab.** How much of the slab is opened depends on what the camera inspection finds in the drain lines and on the route for the new hall bath's drain.
 6. **Garage attic.** The storage platform can be built only if an engineer confirms that the garage ceiling framing can carry the load.
+7. **Electrical load.** The 200 A figure comes from the inspection report, so an electrician has to confirm it and calculate the load of the all-electric house.
+8. **Dryer.** The inspection report lists the dryer as gas, so it is replaced with an electric dryer when the propane is removed.
 
 ## Cost
 
@@ -138,27 +145,28 @@ The contractor's fee and the contingency are set below the brief's ranges (15 to
 | New hall bath, 38 sf, with its new drain line | $45k | $75k |
 | Right-wing partitions, primary closets, desk nook, bedroom closets and doors | $35k | $60k |
 | One east window closed up | $3k | $6k |
-| Vault over kitchen and family room with three skylights | $45k | $110k |
+| Vault over kitchen and family room with three skylights (rafter framing) | $45k | $80k |
 | Kitchen: induction cooktop, wall oven, hood, pantry wall (cabinets kept) | $21k | $38k |
 | Left rear wing: mudroom, lockers, bedroom door, laundry sink | $12k | $25k |
 | PEX repipe and drain repairs | $15k | $35k |
 | Two ducted heat pumps with new ducts | $30k | $55k |
+| Removal of the oil boiler, baseboards, oil tank and boiler flue | $4k | $9k |
 | Electric radiant mats and floor tile in three bathrooms | $8k | $20k |
 | Heat pump water heater | $3.5k | $6k |
-| 200 A service, panel and new circuits | $8k | $16k |
+| New panel and circuits on the existing 200 A service | $5k | $10k |
 | Car charger | $1.5k | $3k |
 | Attic, vaulted-roof and wall insulation, air sealing | $20k | $40k |
 | Garage finishing, doors, floor, workshop, attic platform | $25k | $45k |
 | Flooring repairs, paint, trim | $25k | $45k |
 | Window replacement, rest of the house | $35k | $60k |
-| **Subtotal** | **$435k** | **$813k** |
-| General contractor's conditions and fee (12 to 15%) | $52k | $122k |
-| Design, engineering and permits (10 to 12%) | $49k | $112k |
-| Contingency (12 to 15%) | $64k | $157k |
-| **Total** | **$600k** | **$1.20M** |
+| **Subtotal** | **$436k** | **$786k** |
+| General contractor's conditions and fee (12 to 15%) | $52k | $118k |
+| Design, engineering and permits (10 to 12%) | $49k | $108k |
+| Contingency (12 to 15%) | $64k | $152k |
+| **Total** | **$601k** | **$1.16M** |
 
-With rafter framing and mid-range prices on each line, the total is about $900k.
-The High column of the vault line ($110k) includes re-framing a truss roof.
+With mid-range prices on each line, the total is about $880k.
+The removal line is an allowance made for this document, since the brief gives no price for it.
 The window replacement and the garage finishing ($60k to $105k together before markups) can each be deferred without affecting the rest.
 The PSEG Long Island heat pump rebate ($4,000) is not deducted.
 

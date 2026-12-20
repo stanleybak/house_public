@@ -1539,7 +1539,7 @@
 }
 ],
 "area_sqft":262.5,
-"ceiling_ft":11.0
+"ceiling_ft":12.5
 },
 {
 "name":"kitchen",
@@ -1553,7 +1553,7 @@
 }
 ],
 "area_sqft":180.5,
-"ceiling_ft":11.0
+"ceiling_ft":12.5
 },
 {
 "name":"dining_area",
@@ -3048,7 +3048,7 @@
 1.0,
 1.0
 ],
-"note":"lower connecting roof over the centre block (ridge side to side). Its front eave is assumed to reach y=26.5 plus a 1 ft overhang so it covers the courtyard walk in front of the kitchen window."
+"note":"connecting roof over the centre block (ridge side to side), at the same pitch as the wings, as the drone photos in the inspection report show. Its front eave is assumed to reach y=26.5 plus a 1 ft overhang so it covers the courtyard walk in front of the kitchen window."
 },
 {
 "id":"centre_block_valley",

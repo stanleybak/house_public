@@ -9,8 +9,8 @@
   "sliding_door_height": 6.667,
   "garage_door_height": 7.0,
   "slab_above_grade": 0.667,
-  "roof_pitch": 4,
-  "connecting_roof_pitch": 3,
+  "roof_pitch": 5,
+  "connecting_roof_pitch": 5,
   "roof_overhang": 1.0,
   "fascia_depth": 0.5,
   "eye_height": 5.0,
@@ -112,7 +112,7 @@
         1.0,
         1.0
       ],
-      "note": "lower connecting roof over the centre block (ridge side to side). Its front eave is assumed to reach y=26.5 plus a 1 ft overhang so it covers the courtyard walk in front of the kitchen window."
+      "note": "connecting roof over the centre block (ridge side to side), at the same pitch as the wings, as the drone photos in the inspection report show. Its front eave is assumed to reach y=26.5 plus a 1 ft overhang so it covers the courtyard walk in front of the kitchen window."
     },
     {
       "id": "centre_block_valley",

@@ -46,8 +46,8 @@ epa.gov RRP rule.
 ## 2. Structure: what the 1968 slab can and cannot do
 
 - **No published detail exists for this subdivision's slab.** The nearest documented detail is for Long Island tract houses of 1947 to 1951: a thin slab with no vapour barrier or insulation, a 1 in fibreglass edge strip, a
-  separate perimeter footing, and copper radiant tubing in the slab. This house has forced air, so the radiant
-  system, if it ever existed, was abandoned. Assume an uninsulated slab with no vapour barrier until a test
+  separate perimeter footing, and copper radiant tubing in the slab. This house is heated by an oil boiler with hot-water baseboards (inspection
+  report), so the radiant system, if it ever existed, was abandoned. Assume an uninsulated slab with no vapour barrier until a test
   shows otherwise (do a slab moisture test before any flooring or radiant overlay).
 - **Can the footings carry a second storey?** Nobody can say without test pits. Long Island add-a-level
   builders report underpinning on roughly 40% of pre-1970 ranches, at $18k to $45k; helical piers are an

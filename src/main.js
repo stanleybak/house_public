@@ -1,20 +1,20 @@
-import * as THREE from './vendor/three.module.js?v=af4ac8c';
-import { OrbitControls } from './vendor/OrbitControls.js?v=af4ac8c';
-import { RoomEnvironment } from './vendor/RoomEnvironment.js?v=af4ac8c';
-import { EffectComposer } from './vendor/postprocessing/EffectComposer.js?v=af4ac8c';
-import { RenderPass } from './vendor/postprocessing/RenderPass.js?v=af4ac8c';
-import { GTAOPass } from './vendor/postprocessing/GTAOPass.js?v=af4ac8c';
-import { OutputPass } from './vendor/postprocessing/OutputPass.js?v=af4ac8c';
-import { MaterialLib, PALETTES } from './materials.js?v=af4ac8c';
-import { buildHouse, buildSite, roomAt, floorAt } from './builder.js?v=af4ac8c';
-import { WalkControls } from './walk.js?v=af4ac8c';
-import { Plan2D, ftIn } from './plan2d.js?v=af4ac8c';
-import { sunDirection } from './sun.js?v=af4ac8c';
+import * as THREE from './vendor/three.module.js?v=fbf429f';
+import { OrbitControls } from './vendor/OrbitControls.js?v=fbf429f';
+import { RoomEnvironment } from './vendor/RoomEnvironment.js?v=fbf429f';
+import { EffectComposer } from './vendor/postprocessing/EffectComposer.js?v=fbf429f';
+import { RenderPass } from './vendor/postprocessing/RenderPass.js?v=fbf429f';
+import { GTAOPass } from './vendor/postprocessing/GTAOPass.js?v=fbf429f';
+import { OutputPass } from './vendor/postprocessing/OutputPass.js?v=fbf429f';
+import { MaterialLib, PALETTES } from './materials.js?v=fbf429f';
+import { buildHouse, buildSite, roomAt, floorAt } from './builder.js?v=fbf429f';
+import { WalkControls } from './walk.js?v=fbf429f';
+import { Plan2D, ftIn } from './plan2d.js?v=fbf429f';
+import { sunDirection } from './sun.js?v=fbf429f';
 
 const params = new URLSearchParams(location.search + '&' + location.hash.replace(/^#/, ''));
 const $ = id => document.getElementById(id);
 
-async function loadJSON(p) { const r = await fetch(p + '?v=af4ac8c'); if (!r.ok) throw new Error(p); return r.json(); }
+async function loadJSON(p) { const r = await fetch(p + '?v=fbf429f'); if (!r.ok) throw new Error(p); return r.json(); }
 
 const cfg = await loadJSON('data/config.json');
 const schemes = await loadJSON('data/schemes.json');
@@ -341,11 +341,12 @@ function renderIfNeeded() { if (mode !== 'plan') { if (aoOn) composer.render(); 
 
 document.title = cfg.title + ' — house model'; $('panel-title').textContent = cfg.title;
 resize(); setScheme(current.id); updateSun();
-if (window.matchMedia('(pointer: coarse)').matches) setQuality('low');
+setQuality('low'); // the page starts at low quality on every device; the Quality menu raises it
 // default walk start: on the front lawn, facing the house and its front door
 function goStart() { walk.setPose(37, 93, 0); walk.lookAt(40, 22); walk.pitch = Math.atan2(5.5 - walk.pos.y, 70); walk.apply(); }
 goStart();
 applyParams();
+$('loading').style.display = 'none';
 window.app = { scene, camera, renderer, walk, orbit, plan, schemes, cfg, lib, setMode, setScheme, goToRoom, get current() { return current; } };
 // ?fitcheck=1: after the models load, list every staged item whose rendered model leaves its footprint (for scripts/check_fit.py)
 if (params.get('fitcheck')) setTimeout(() => {
