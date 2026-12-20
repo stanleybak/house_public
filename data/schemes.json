@@ -1,0 +1,17 @@
+[
+  {
+    "id": "existing",
+    "label": "Existing",
+    "file": "existing.json"
+  },
+  {
+    "id": "P",
+    "label": "Proposal · one storey",
+    "file": "scheme_P.json"
+  },
+  {
+    "id": "Q",
+    "label": "Proposal · second floor over the right wing",
+    "file": "scheme_Q.json"
+  }
+]

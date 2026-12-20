@@ -1,0 +1,188 @@
+{
+  "_note": "All heights in feet. These are assumptions until field-measured; see docs/assumptions.md.",
+  "ceiling_height": 8.0,
+  "interior_door_height": 6.667,
+  "exterior_door_height": 6.667,
+  "window_head_height": 6.667,
+  "window_sill_height": 3.0,
+  "kitchen_sink_window_sill_height": 3.5,
+  "sliding_door_height": 6.667,
+  "garage_door_height": 7.0,
+  "slab_above_grade": 0.667,
+  "roof_pitch": 4,
+  "connecting_roof_pitch": 3,
+  "roof_overhang": 1.0,
+  "fascia_depth": 0.5,
+  "eye_height": 5.0,
+  "player_radius": 0.75,
+  "latitude": 41,
+  "front_bearing_deg": 124,
+  "front_bearing_note": "Direction the street side of the house faces, degrees clockwise from north. 124 (east-south-east) measured from the May 2021 survey (reference/lot_survey.pdf); OpenStreetMap gave 126.",
+  "roofs": [
+    {
+      "id": "garage_wing",
+      "x0": 0.0,
+      "x1": 27.16,
+      "y0": 19.68,
+      "y1": 49.13,
+      "ridge_axis": "y",
+      "pitch_key": "roof_pitch",
+      "gable_material": "shake",
+      "end_overhang": [
+        0.0,
+        1.0
+      ],
+      "eave_overhang": [
+        1.0,
+        1.0
+      ],
+      "note": "gable to the street; rear end stops at the family-room front wall so nothing hangs inside the house"
+    },
+    {
+      "id": "right_wing_rear",
+      "x0": 47.7,
+      "x1": 74.92,
+      "y0": 1.21,
+      "y1": 20.3,
+      "ridge_axis": "y",
+      "pitch_key": "roof_pitch",
+      "gable_material": "shake",
+      "end_overhang": [
+        1.0,
+        0.0
+      ],
+      "eave_overhang": [
+        0.0,
+        1.0
+      ],
+      "note": "rear half of the right-wing gable; no west eave where it meets the kitchen"
+    },
+    {
+      "id": "right_wing_front",
+      "x0": 47.7,
+      "x1": 74.92,
+      "y0": 20.3,
+      "y1": 49.13,
+      "ridge_axis": "y",
+      "pitch_key": "roof_pitch",
+      "gable_material": "shake",
+      "end_overhang": [
+        0.0,
+        1.0
+      ],
+      "eave_overhang": [
+        1.0,
+        1.0
+      ],
+      "note": "front half of the right-wing gable, gable end to the street"
+    },
+    {
+      "id": "centre_block_west",
+      "x0": 7.98,
+      "x1": 26.9,
+      "y0": 1.21,
+      "y1": 26.5,
+      "ridge_axis": "x",
+      "pitch_key": "connecting_roof_pitch",
+      "gable_material": "siding",
+      "end_overhang": [
+        1.0,
+        0.0
+      ],
+      "eave_overhang": [
+        1.0,
+        -3.3
+      ],
+      "note": "connecting roof over the left rear wing (bedroom 1, laundry, entry); no front overhang because the front edge lies inside the house under the garage roof The front slope is trimmed 3.3 ft short of its eave line, where it lies under the adjoining wing roof, so that the slab does not hang below the flat ceilings there."
+    },
+    {
+      "id": "centre_block",
+      "x0": 26.9,
+      "x1": 47.9,
+      "y0": 1.21,
+      "y1": 26.5,
+      "ridge_axis": "x",
+      "pitch_key": "connecting_roof_pitch",
+      "gable_material": "siding",
+      "end_overhang": [
+        0.0,
+        0.0
+      ],
+      "eave_overhang": [
+        1.0,
+        1.0
+      ],
+      "note": "lower connecting roof over the centre block (ridge side to side). Its front eave is assumed to reach y=26.5 plus a 1 ft overhang so it covers the courtyard walk in front of the kitchen window."
+    },
+    {
+      "id": "centre_block_valley",
+      "x0": 47.9,
+      "x1": 57.6,
+      "y0": 1.21,
+      "y1": 26.5,
+      "ridge_axis": "x",
+      "pitch_key": "connecting_roof_pitch",
+      "gable_material": "siding",
+      "end_overhang": [
+        0.0,
+        0.0
+      ],
+      "eave_overhang": [
+        1.0,
+        -3.3
+      ],
+      "note": "continuation of the connecting roof into the right wing so it dies into that roof at a valley instead of showing a gable; no front overhang so nothing hangs inside the bathrooms The front slope is trimmed 3.3 ft short of its eave line, where it lies under the adjoining wing roof, so that the slab does not hang below the flat ceilings there."
+    }
+  ],
+  "porch_posts": [
+    [
+      37.5,
+      26.9
+    ],
+    [
+      46.9,
+      26.9
+    ]
+  ],
+  "brick_faces": "street",
+  "site": {
+    "ground_extent": 420,
+    "driveway": {
+      "x": -2.0,
+      "y": 49.13,
+      "w": 29.0,
+      "d": 45.0
+    },
+    "walk": {
+      "x": 27.16,
+      "y": 20.55,
+      "w": 20.54,
+      "d": 6.0
+    },
+    "courtyard_lawn": {
+      "x": 27.16,
+      "y": 26.5,
+      "w": 20.54,
+      "d": 22.6
+    },
+    "patio": {
+      "x": 24.0,
+      "y": -16.0,
+      "w": 34.0,
+      "d": 16.0
+    },
+    "street_y": 95.0,
+    "fence_y": -45.0,
+    "lot": {
+      "x": -22.0,
+      "y": -45.0,
+      "w": 120.0,
+      "d": 140.0
+    }
+  },
+  "eye_height_note": "5'0\" eye level, about a 5'4\" person. Adjustable in the viewer.",
+  "floor_to_floor": 9.25,
+  "floor_to_floor_note": "upper floor level above the ground floor: 8 ft ceiling plus floor framing",
+  "title": "Ranch renovation",
+  "subtitle": "Long Island, NY \u00b7 renovation planning model"
+}

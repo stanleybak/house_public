@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>House model</title>
+<meta name="claude:search" content="Interactive 3D model of a one-storey ranch house generated from its floor plan. Walk through it in first person, orbit a dollhouse view with the roof off, or read a 2D plan with room sizes. Includes a sun slider, finish palettes, furniture toggle, tape measure and screenshot. A house walk-through viewer, like a simple Matterport or SketchUp tour.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; font: 13px/1.4 system-ui, sans-serif; background: #dfe6ec; color: #222; }
+  #gl { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+  #plan { position: absolute; inset: 0; display: none; }
+  #panel { position: absolute; top: 10px; left: 10px; width: 250px; background: rgba(255,255,255,0.93); border-radius: 8px; padding: 10px 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.2); max-height: calc(100% - 20px); overflow: auto; }
+  #panel h1 { font-size: 14px; margin: 0 0 6px; }
+  #panel h2 { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: #666; margin: 10px 0 4px; }
+  .row { display: flex; gap: 6px; align-items: center; margin: 3px 0; flex-wrap: wrap; }
+  .row label { min-width: 70px; color: #444; }
+  button { font: inherit; padding: 3px 8px; border: 1px solid #aaa; border-radius: 5px; background: #fafafa; cursor: pointer; }
+  button.on { background: #2b6cb0; color: #fff; border-color: #2b6cb0; }
+  select, input[type=range] { font: inherit; }
+  input[type=range] { width: 120px; }
+  #status { position: absolute; left: 10px; bottom: 10px; background: rgba(0,0,0,0.6); color: #fff; padding: 6px 10px; border-radius: 6px; font-size: 12px; white-space: pre; }
+  #hint { display: none !important; position: absolute; right: 10px; bottom: 10px; background: rgba(255,255,255,0.85); padding: 6px 10px; border-radius: 6px; font-size: 12px; max-width: 320px; }
+  #crosshair { position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px; border: 2px solid rgba(255,255,255,0.8); border-radius: 50%; pointer-events: none; display: none; }
+  #measure { position: absolute; top: 10px; right: 10px; background: rgba(255,255,255,0.9); padding: 6px 10px; border-radius: 6px; display: none; }
+  .small { font-size: 11px; color: #666; }
+  #hud { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.55); color: #fff; padding: 6px 18px; border-radius: 8px; font-size: 20px; font-weight: 600; letter-spacing: .02em; pointer-events: none; display: none; }
+  #hud small { display: block; font-size: 12px; font-weight: 400; opacity: .85; text-align: center; }
+  #intro { position: absolute; inset: 0; background: rgba(20,24,30,0.7); display: flex; align-items: center; justify-content: center; z-index: 9; }
+  #intro .card { background: #fff; border-radius: 10px; padding: 22px 26px; max-width: 640px; box-shadow: 0 6px 30px rgba(0,0,0,0.4); }
+  #intro h1 { margin: 0 0 4px; font-size: 20px; } #intro h2 { margin: 12px 0 4px; font-size: 14px; }
+  #intro p { margin: 6px 0; line-height: 1.5; }
+  #intro .stats { display: flex; gap: 14px; flex-wrap: wrap; margin: 8px 0; font-size: 12px; color: #444; }
+  #intro .stats b { display: block; font-size: 16px; color: #222; }
+  #help { position: absolute; right: 10px; top: 10px; }
+  #menu { position: absolute; left: 10px; top: 10px; display: none; z-index: 3; }
+  #panel.hidden { display: none; }
+  #joy { position: absolute; left: 24px; bottom: 60px; width: 120px; height: 120px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.6); background: rgba(0,0,0,0.25); display: none; pointer-events: none; }
+  #joy div { position: absolute; left: 40px; top: 40px; width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.75); }
+  #joy-hint { position: absolute; left: 24px; bottom: 36px; color: #fff; font-size: 11px; text-shadow: 0 1px 2px #000; display: none; pointer-events: none; }
+  #touch { position: absolute; right: 12px; bottom: 90px; display: none; flex-direction: column; gap: 8px; z-index: 3; }
+  #touch button { width: 64px; height: 48px; font-size: 13px; background: rgba(255,255,255,0.85); }
+  @media (max-width: 760px), (pointer: coarse) {
+    #panel { display: none; width: calc(100% - 20px); max-height: 70%; font-size: 14px; }
+    #panel.open { display: block; z-index: 4; }
+    #menu { display: block; } #hint { display: none; } #touch { display: flex; } #joy, #joy-hint { display: block; }
+    #hud { font-size: 16px; top: 8px; left: 50%; max-width: 60%; }
+    #intro .card { max-width: 92%; max-height: 85%; overflow: auto; padding: 14px 16px; }
+    #status { font-size: 10px; max-width: 60%; white-space: normal; }
+  }
+  #shot-box { position: absolute; inset: 0; background: rgba(0,0,0,0.75); display: none; align-items: center; justify-content: center; flex-direction: column; gap: 8px; z-index: 10; }
+  #shot-box img { max-width: 90%; max-height: 80%; border: 2px solid #fff; }
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<canvas id="plan"></canvas>
+<div id="crosshair"></div>
+<div id="panel">
+  <div class="row" style="justify-content:space-between"><h1 id="panel-title" style="margin:0">House model</h1><span><button id="full" title="Full screen (F)">Full screen</button> <button id="hide" title="Hide the panel (H)">Hide</button></span></div>
+  <div class="row"><label>Version</label><select id="scheme"></select></div>
+  <h2>View</h2>
+  <div class="row"><button id="mode-walk">Walk</button><button id="mode-orbit">Orbit</button><button id="mode-plan">Plan</button></div>
+  <div class="row"><button id="roof" class="on">Roof on</button><label style="min-width:0"><input type="checkbox" id="furn" checked> Staging</label><button id="ceil-toggle" class="on">Ceilings</button><button id="solid" class="on">Walls solid</button><button id="upper" class="on" style="display:none">Upper floor</button></div>
+  <div class="row"><label>Quality</label><select id="quality"><option value="high">High (AO, shadows, lights)</option><option value="medium">Medium (no AO)</option><option value="low">Low (no shadows, no lamps)</option></select><span id="fps" class="small"></span></div>
+  <div class="row" id="plan-levels" style="display:none"><label>Plan level</label><button id="plan-l0" class="on">Ground</button><button id="plan-l1">Upper</button></div>
+  <div class="row"><label>Go to room</label><select id="room"></select></div>
+  <div class="row"><label>Field of view</label><input id="fov" type="range" min="40" max="110" step="1" value="70"><span id="fov-v">70°</span></div>
+  <div class="row"><label>Eye height</label><input id="eye" type="range" min="3.5" max="6.5" step="0.083" value="5.0"><span id="eye-v">5'0"</span></div>
+  <h2>Sun</h2>
+  <div class="row"><label>Hour</label><input id="hour" type="range" min="5" max="20" step="0.25" value="14"><span id="hour-v">14:00</span></div>
+  <div class="row"><label>Month</label><input id="month" type="range" min="1" max="12" step="1" value="6"><span id="month-v">Jun</span></div>
+  <div class="row"><label>Front faces</label><span id="bearing-v">124° ESE (from the survey)</span><input id="bearing" type="hidden" value="124"></div>
+  <div class="small" id="sun-info"></div>
+  <h2>Finishes</h2>
+  <div class="row"><label>Palette</label><select id="palette"></select></div>
+  <h2>Tools</h2>
+  <div class="row"><button id="tape">Tape measure</button><button id="shot">Screenshot</button></div>
+  <div class="small" id="tape-info"></div>
+  <h2>Checks</h2>
+  <div class="small" id="checks"></div>
+</div>
+<div id="hud"></div>
+<button id="menu">Menu</button>
+<div id="joy"><div></div></div><div id="joy-hint">drag here to walk · drag elsewhere to look</div>
+<div id="touch"><button id="t-full" title="Full screen">Full</button><button id="t-jump">Jump</button><button id="t-fly">Fly</button><button id="t-up">Up</button><button id="t-down">Down</button></div>
+<button id="help" title="About this house">About</button>
+<button id="update" style="display:none;position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:50;background:#1f9d4d;color:#fff;border:0;border-radius:8px;padding:10px 16px;font-size:15px;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,.3);cursor:pointer">Update available · tap to reload</button>
+<div id="intro"><div class="card"><h1 id="intro-title"></h1><div class="stats" id="intro-stats"></div><p id="intro-desc"></p><h2>Controls</h2><p class="small">Touch: drag the round pad at the bottom left to walk, drag anywhere else to look; use the Jump, Fly, Up and Down buttons. Keyboard: WASD or arrows, mouse or drag to look, double-tap W to sprint, Space to jump, double-tap Space to fly. Doors open as you approach. The top banner shows which room you are in. Use the panel to switch schemes, views, sun, finishes and staging.</p><div class="row"><button id="intro-go" class="on">Start walking</button></div></div></div>
+<div id="measure"></div>
+<div id="shot-box"><img id="shot-img" alt="screenshot"><div><button id="shot-copy">Copy to clipboard</button> <button id="shot-close">Close</button> <span style="color:#fff">(or right-click the image to save it)</span></div></div>
+<div id="status"></div>
+<div id="hint">Walk (Minecraft style): click the view, then WASD or arrows to move, mouse or drag to look, <b>double-tap W</b> or hold Shift to sprint, Space to jump, <b>double-tap Space to fly</b> (Space up, Shift down). Doors open as you approach; furniture never blocks you; turn off "Walls solid" to pass through walls. You never fall through the floor. Orbit: drag to rotate, wheel to zoom, right-drag to pan.</div>
+<script type="module" src="src/main.js?v=af4ac8c"></script>
+</body>
+</html>
