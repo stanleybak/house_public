@@ -6,4 +6,5 @@ the plans. The version menu switches between the existing house and the two prop
 its second-floor option and the research brief.
 
 Planning aid only: nothing here is a construction document. Furniture and car models are Kenney CC0 assets
-(licenses in `assets/models`). Built with three.js.
+(licenses in `assets/models`), and the surface textures and the sky are CC0 assets from Poly Haven (license in
+`assets/textures`). Built with three.js; the optional photoreal mode uses three-gpu-pathtracer.

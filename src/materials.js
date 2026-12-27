@@ -1,5 +1,5 @@
 // Procedural materials: every texture is drawn on a canvas so the app has no image dependencies.
-import * as THREE from './vendor/three.module.js?v=55ad8ca';
+import * as THREE from './vendor/three.module.js?v=3aea599';
 
 function canvasTexture(size, draw, repeatFt) {
   const c = document.createElement('canvas');
@@ -236,6 +236,34 @@ export class MaterialLib {
       car: new THREE.MeshStandardMaterial({ color: P.car, roughness: 0.3, metalness: 0.4 }),
       sky: null,
     };
+  }
+  // Photo-scanned maps (assets/textures, prepared by scripts/fetch_textures.py) replace the drawn textures once they load.
+  // The geometry's UVs were laid out for the drawn tile size, so each photo map is scaled by (UV tile / real tile).
+  async loadPhotos(base = 'assets/textures/', onChange = () => {}) {
+    let man; try { man = await (await fetch(base + 'manifest.json')).json(); } catch (e) { return null; }
+    const L = new THREE.TextureLoader();
+    const load = (file, srgb, k) => new Promise(res => L.load(base + file, t => {
+      t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.anisotropy = 8;
+      t.repeat.set(k, k); res(t);
+    }, undefined, () => res(null)));
+    const use = { brick: ['brick'], paintedBrick: ['paintedBrick'], shingle: ['shingle'], shake: ['shake'], siding: ['siding'], woodFloor: ['wood'], grass: ['grass'],
+      asphalt: ['asphalt'], paver: ['paver'], concrete: ['concrete'], tile: ['tile'], paint: ['paint', 'bathPaint', 'garageWall'] };
+    const tint = { shingle: '#868d96', shake: '#8a98a5', siding: '#8f9da8' };   // the grey scans take the house colours from here
+    const relief = { paint: 0.35, woodFloor: 0.6, tile: 0.5 };
+    await Promise.all(Object.entries(man.textures).map(async ([key, e]) => {
+      const uvFt = key === 'paint' ? 4 : (this.tex[key] && this.tex[key].userData.repeatFt) || 4, k = uvFt / e.tile_ft;
+      const [col, nor, rgh] = await Promise.all(['col', 'nor', 'rgh'].map(m => e.maps[m] ? load(e.maps[m], m === 'col', k) : null));
+      for (const name of use[key] || []) {
+        const m = this.m[name]; if (!m) continue;
+        if (col) { col.userData.repeatFt = uvFt; m.map = col; if (tint[key]) m.color.set(tint[key]); }
+        if (nor) { m.normalMap = nor; m.normalScale.setScalar(relief[key] || 1); m.bumpMap = null; }
+        if (rgh) { m.roughnessMap = rgh; m.roughness = key === 'woodFloor' ? 0.75 : 1; }
+        m.needsUpdate = true;
+      }
+      if (col && key === 'woodFloor') this.tex.woodFloor = col;
+    }));
+    onChange();
+    return man;
   }
   // tinted model materials follow the palette
   tint(material, role) {

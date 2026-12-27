@@ -1,20 +1,20 @@
-import * as THREE from './vendor/three.module.js?v=55ad8ca';
-import { OrbitControls } from './vendor/OrbitControls.js?v=55ad8ca';
-import { RoomEnvironment } from './vendor/RoomEnvironment.js?v=55ad8ca';
-import { EffectComposer } from './vendor/postprocessing/EffectComposer.js?v=55ad8ca';
-import { RenderPass } from './vendor/postprocessing/RenderPass.js?v=55ad8ca';
-import { GTAOPass } from './vendor/postprocessing/GTAOPass.js?v=55ad8ca';
-import { OutputPass } from './vendor/postprocessing/OutputPass.js?v=55ad8ca';
-import { MaterialLib, PALETTES } from './materials.js?v=55ad8ca';
-import { buildHouse, buildSite, roomAt, floorAt } from './builder.js?v=55ad8ca';
-import { WalkControls } from './walk.js?v=55ad8ca';
-import { Plan2D, ftIn } from './plan2d.js?v=55ad8ca';
-import { sunDirection } from './sun.js?v=55ad8ca';
+import * as THREE from './vendor/three.module.js?v=3aea599';
+import { OrbitControls } from './vendor/OrbitControls.js?v=3aea599';
+import { RoomEnvironment } from './vendor/RoomEnvironment.js?v=3aea599';
+import { EffectComposer } from './vendor/postprocessing/EffectComposer.js?v=3aea599';
+import { RenderPass } from './vendor/postprocessing/RenderPass.js?v=3aea599';
+import { GTAOPass } from './vendor/postprocessing/GTAOPass.js?v=3aea599';
+import { OutputPass } from './vendor/postprocessing/OutputPass.js?v=3aea599';
+import { MaterialLib, PALETTES } from './materials.js?v=3aea599';
+import { buildHouse, buildSite, roomAt, floorAt } from './builder.js?v=3aea599';
+import { WalkControls } from './walk.js?v=3aea599';
+import { Plan2D, ftIn } from './plan2d.js?v=3aea599';
+import { sunDirection } from './sun.js?v=3aea599';
 
 const params = new URLSearchParams(location.search + '&' + location.hash.replace(/^#/, ''));
 const $ = id => document.getElementById(id);
 
-async function loadJSON(p) { const r = await fetch(p + '?v=55ad8ca'); if (!r.ok) throw new Error(p); return r.json(); }
+async function loadJSON(p) { const r = await fetch(p + '?v=3aea599'); if (!r.ok) throw new Error(p); return r.json(); }
 
 const cfg = await loadJSON('data/config.json');
 const schemes = await loadJSON('data/schemes.json');
@@ -64,7 +64,31 @@ function setQuality(q, fromUser = false) {
   $('quality').value = q;
   resize();
 }
+// state of the optional photoreal mode (see ptFrame); ptTouch marks the view as changed so the trace starts again
+const PT = { on: false, tracer: null, loading: false, live: false, lastMove: 0, prev: new Float32Array(17), max: 800, pieces: new WeakMap(), mats: new WeakMap(), matList: [] };
+function ptTouch() { PT.lastMove = performance.now(); PT.live = false; }
 const lib = new MaterialLib();
+// photo-scanned surfaces and a photographed sky load in the background; the drawn textures and the flat sky show until then
+const skyColor = new THREE.Color('#bcd4ea'); let skyInfo = null;
+lib.loadPhotos('assets/textures/', () => renderIfNeeded()).then(man => {
+  if (!man || !man.sky) return;
+  new THREE.TextureLoader().load('assets/textures/' + man.sky.file, t => {
+    t.mapping = THREE.EquirectangularReflectionMapping; t.colorSpace = THREE.SRGBColorSpace;
+    scene.background = t; skyInfo = man.sky; updateSun();
+  });
+  new THREE.ImageLoader().load('assets/textures/' + man.sky.env, img => {
+    // the lighting image becomes a linear half-float data texture, which both the live view and the path tracer accept
+    const c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
+    const g = c.getContext('2d'); g.drawImage(img, 0, 0); const px = g.getImageData(0, 0, c.width, c.height).data;
+    const lin = new Float32Array(256); for (let i = 0; i < 256; i++) { const s = i / 255; lin[i] = s <= 0.04045 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4); }
+    const data = new Uint16Array(px.length);
+    for (let i = 0; i < px.length; i += 4) { for (let k = 0; k < 3; k++) data[i + k] = THREE.DataUtils.toHalfFloat(lin[px[i + k]]); data[i + 3] = THREE.DataUtils.toHalfFloat(1); }
+    const t = new THREE.DataTexture(data, c.width, c.height, THREE.RGBAFormat, THREE.HalfFloatType);
+    t.mapping = THREE.EquirectangularReflectionMapping; t.colorSpace = THREE.LinearSRGBColorSpace; t.flipY = true;
+    t.minFilter = t.magFilter = THREE.LinearFilter; t.generateMipmaps = false; t.needsUpdate = true;
+    scene.environment = t; scene.environmentIntensity = 0.5; renderIfNeeded();
+  });
+});
 const site = buildSite(schemes[0].data, cfg, lib, terrain); scene.add(site);
 
 // build every scheme once; toggle visibility
@@ -162,6 +186,7 @@ function resize() {
   composer.setSize(w, h); // passes are sized by the composer in device pixels
   const pc = $('plan'); pc.width = w; pc.height = h; pc.style.width = w + 'px'; pc.style.height = h + 'px';
   if (mode === 'plan') plan.draw();
+  ptTouch();
 }
 window.addEventListener('resize', resize);
 
@@ -175,7 +200,14 @@ function updateSun() {
   sun.intensity = 2.4 * Math.min(1, up * 3); sun.visible = altitude > 0;
   hemi.intensity = 0.5 + 0.7 * Math.min(1, up * 2 + 0.1);
   const warm = Math.min(1, up * 4); sun.color.setRGB(1, 0.85 + 0.12 * warm, 0.6 + 0.35 * warm);
-  scene.background.setHSL(0.58, 0.5, 0.35 + 0.3 * Math.min(1, up * 3)); scene.fog.color.copy(scene.background);
+  skyColor.setHSL(0.58, 0.5, 0.35 + 0.3 * Math.min(1, up * 3)); if (scene.fog) scene.fog.color.copy(skyColor);
+  if (scene.background.isColor) scene.background.copy(skyColor);
+  else if (skyInfo) {
+    // turn the photographed sky so that its sun stands over the model's sun, and dim it toward dusk
+    const rot = (skyInfo.sun_u - 0.5) * 2 * Math.PI - Math.atan2(dir.z, dir.x);
+    scene.backgroundRotation.y = rot; scene.environmentRotation.y = rot;
+    scene.backgroundIntensity = 0.25 + 0.75 * Math.min(1, up * 3);
+  }
   const hh = Math.floor(hour), mm = Math.round((hour - hh) * 60);
   $('hour-v').textContent = `${hh}:${mm.toString().padStart(2, '0')}`;
   $('month-v').textContent = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][month - 1];
@@ -317,11 +349,11 @@ function animate(now) {
   const p = walk.pos;
   for (const d of current.built.doors) {
     const near = mode === 'walk' && d.world.distanceTo(new THREE.Vector3(p.x, p.y - cfg.eye_height, p.z)) < (d.range || 5);
-    if (d.kind === 'swing') { const target = near ? d.openAngle : 0; d.angle += (target - d.angle) * Math.min(1, dt * 4); d.pivot.rotation.y = d.angle; }
-    else if (d.kind === 'lift') { const target = near ? 1 : 0; d.t += (target - d.t) * Math.min(1, dt * 1.5); d.mesh.position.y = d.home + d.lift * d.t; d.collider.open = d.t > 0.8; }
-    else { const target = near ? 1 : 0; d.t += (target - d.t) * Math.min(1, dt * 4); d.mesh.position.x = d.home + d.slideDist * d.t; }
+    if (d.kind === 'swing') { const target = near ? d.openAngle : 0; d.moving = Math.abs(target - d.angle) > 0.004; d.angle += (target - d.angle) * Math.min(1, dt * 4); d.pivot.rotation.y = d.angle; }
+    else if (d.kind === 'lift') { const target = near ? 1 : 0; d.moving = Math.abs(target - d.t) > 0.004; d.t += (target - d.t) * Math.min(1, dt * 1.5); d.mesh.position.y = d.home + d.lift * d.t; d.collider.open = d.t > 0.8; }
+    else { const target = near ? 1 : 0; d.moving = Math.abs(target - d.t) > 0.004; d.t += (target - d.t) * Math.min(1, dt * 4); d.mesh.position.x = d.home + d.slideDist * d.t; }
   }
-  if (mode !== 'plan') { if (aoOn) composer.render(); else renderer.render(scene, camera); }
+  if (mode !== 'plan') { if (PT.on) ptFrame(now); else rasterRender(); }
   if (params.get('ui') !== '0') $('hud').style.display = mode === 'walk' ? 'block' : 'none';
   if (mode === 'walk') {
     const lvl = walkLevel();
@@ -334,10 +366,131 @@ function animate(now) {
   } else $('status').textContent = `${current.label} · ${mode} · ${fpsAcc.text} · ${quality}`;
   frames++; if (frames === 5) window.__ready = true;
   fpsAcc.n++; if (now - fpsAcc.t > 1000) { const fps = fpsAcc.n * 1000 / (now - fpsAcc.t); fpsAcc.n = 0; fpsAcc.t = now; $('fps').textContent = fps.toFixed(0) + ' fps'; fpsAcc.text = fps.toFixed(0) + ' fps';
-    if (autoQuality && document.visibilityState === 'visible' && now > 4000) { if (fps < 20 && quality !== 'low') { setQuality(quality === 'high' ? 'medium' : 'low'); $('fps').textContent += ' (lowered)'; } } }
+    if (autoQuality && !PT.on && document.visibilityState === 'visible' && now > 4000) { if (fps < 20 && quality !== 'low') { setQuality(quality === 'high' ? 'medium' : 'low'); $('fps').textContent += ' (lowered)'; } } }
 }
 const fpsAcc = { n: 0, t: performance.now(), text: '' };
-function renderIfNeeded() { if (mode !== 'plan') { if (aoOn) composer.render(); else renderer.render(scene, camera); } }
+function rasterRender() { if (aoOn) composer.render(); else renderer.render(scene, camera); }
+function renderIfNeeded() { if (mode !== 'plan') rasterRender(); ptTouch(); }
+
+// ---------- photoreal mode (optional): when the view has been still for a moment, the frame is path-traced on the GPU and
+// refines sample by sample; any movement returns to the live view. The library loads only when the mode is first switched on.
+async function setPhotoreal(on) {
+  PT.on = on; $('photoreal').classList.toggle('on', on); ptTouch(); $('pt-info').textContent = '';
+  if (on && !PT.tracer && !PT.loading) {
+    PT.loading = true; $('pt-info').textContent = 'loading';
+    try {
+      const { WebGLPathTracer, DenoiseMaterial } = await import('./vendor/pathtracer/three-gpu-pathtracer.module.js');
+      const { FullScreenQuad } = await import('./vendor/postprocessing/Pass.js');
+      const tr = new WebGLPathTracer(renderer);
+      tr.bounces = 6; tr.filterGlossyFactor = 0.5; tr.tiles.set(2, 2); tr.minSamples = 2; tr.fadeDuration = 250; tr.renderDelay = 0;
+      tr.rasterizeSceneCallback = () => rasterRender();
+      // the traced frame reaches the screen through the library's denoise filter, which smooths the grain left at low sample counts
+      const dq = new FullScreenQuad(new DenoiseMaterial({ map: null, blending: THREE.CustomBlending, premultipliedAlpha: renderer.getContextAttributes().premultipliedAlpha }));
+      dq.material.sigma = 2.2; dq.material.kSigma = 1.0; dq.material.threshold = 0.09;
+      tr.renderToCanvasCallback = (target, r, quad) => {
+        dq.material.opacity = quad.material.opacity; dq.material.map = target.texture;
+        const ac = r.autoClear; r.autoClear = false; dq.render(r); r.autoClear = ac;
+      };
+      PT.tracer = tr;
+    } catch (e) { console.error(e); $('pt-info').textContent = 'not available in this browser'; PT.on = false; $('photoreal').classList.remove('on'); }
+    PT.loading = false;
+  }
+}
+// A flat copy of what is visible now, for the path tracer: every visible mesh at its world position, the sun, the lamps
+// that are on, and the sky. Hidden floors, roofs and helper objects are left out. This version of the tracing library
+// numbers materials wrongly for a mesh that carries several, so such a mesh is passed as one piece per material.
+// The furniture models carry older (Phong) materials, which the tracer reads as mirror-smooth; they are traced as matt
+// standard materials that follow the model's colour.
+function ptMat(m) {
+  if (m.isMeshStandardMaterial) return m;
+  let s = PT.mats.get(m);
+  if (!s) { s = new THREE.MeshStandardMaterial({ roughness: 0.85, metalness: 0 }); PT.mats.set(m, s); PT.matList.push([m, s]); }
+  return s;
+}
+function ptPieces(o) {
+  let ps = PT.pieces.get(o);
+  if (ps) return ps;
+  const g = o.geometry;
+  if (!Array.isArray(o.material)) ps = [new THREE.Mesh(g, ptMat(o.material))];
+  else {
+    const idx = g.index ? g.index.array : null, groups = g.groups.length ? g.groups : [{ start: 0, count: idx ? idx.length : g.attributes.position.count, materialIndex: 0 }];
+    ps = [];
+    for (const gr of groups) {
+      const mat = o.material[gr.materialIndex]; if (!mat || mat.visible === false) continue;
+      const sub = new THREE.BufferGeometry();
+      for (const k of ['position', 'normal', 'uv']) if (g.attributes[k]) sub.setAttribute(k, g.attributes[k]);
+      const end = Math.min(gr.start + gr.count, idx ? idx.length : g.attributes.position.count), ia = new Uint32Array(Math.max(0, end - gr.start));
+      for (let i = gr.start; i < end; i++) ia[i - gr.start] = idx ? idx[i] : i;
+      sub.setIndex(new THREE.BufferAttribute(ia, 1));
+      ps.push(new THREE.Mesh(sub, ptMat(mat)));
+    }
+  }
+  for (const p of ps) p.matrixAutoUpdate = false;
+  PT.pieces.set(o, ps);
+  return ps;
+}
+function ptScene(envGain, sunGain, skyGain, lampGain) {
+  const s = new THREE.Scene();
+  s.background = scene.background; s.backgroundIntensity = scene.backgroundIntensity * skyGain; s.backgroundRotation.copy(scene.backgroundRotation);
+  s.environment = scene.environment; s.environmentIntensity = envGain; s.environmentRotation.copy(scene.environmentRotation);
+  scene.updateMatrixWorld(true);
+  // lamps count even when the live view has them switched off (low quality), so the walk is done by hand
+  const each = (o, fn) => { if (!o.visible && !o.isPointLight) return; fn(o); for (const c of o.children) each(c, fn); };
+  each(scene, o => {
+    if (o.isMesh && o.geometry && o.geometry.attributes.position) {
+      if (!Array.isArray(o.material) && (!o.material || o.material.visible === false)) return;
+      for (const p of ptPieces(o)) { p.matrix.copy(o.matrixWorld); s.add(p); }
+    } else if (o.isPointLight) {
+      const l = new THREE.PointLight(o.color, o.intensity * lampGain, o.distance, o.decay); l.position.setFromMatrixPosition(o.matrixWorld); s.add(l);
+    } else if (o.isDirectionalLight) {
+      const l = new THREE.DirectionalLight(o.color, o.intensity * sunGain); l.position.setFromMatrixPosition(o.matrixWorld);
+      l.target.position.setFromMatrixPosition(o.target.matrixWorld); s.add(l, l.target);
+    }
+  });
+  for (const [m, sm] of PT.matList) { sm.color.copy(m.color); sm.map = m.map || null; sm.transparent = m.transparent; sm.opacity = m.opacity; sm.side = m.side; }
+  s.updateMatrixWorld(true);
+  return s;
+}
+// Exposure that brings the average (log) brightness of the traced frame to a light mid-tone: read at a 12 x 8 grid of pixels.
+function ptMeter(target) {
+  const half = target.texture.type === THREE.HalfFloatType, buf = half ? new Uint16Array(4) : new Float32Array(4);
+  let sum = 0, n = 0;
+  for (let j = 0; j < 8; j++) for (let i = 0; i < 12; i++) {
+    try { renderer.readRenderTargetPixels(target, Math.floor((i + 0.5) / 12 * target.width), Math.floor((j + 0.5) / 8 * target.height), 1, 1, buf); } catch (e) { return null; }
+    const v = k => half ? THREE.DataUtils.fromHalfFloat(buf[k]) : buf[k], L = 0.2126 * v(0) + 0.7152 * v(1) + 0.0722 * v(2);
+    if (isFinite(L)) { sum += Math.log(Math.max(1e-4, L)); n++; }
+  }
+  return n ? Math.max(0.1, Math.min(8, 0.25 / Math.exp(sum / n))) : null;
+}
+function ptFrame(now) {
+  // movement test: camera pose and lens
+  const e = camera.matrixWorld.elements; let moved = camera.fov !== PT.prev[16];
+  for (let i = 0; i < 16; i++) { if (Math.abs(e[i] - PT.prev[i]) > 1e-5) moved = true; PT.prev[i] = e[i]; } PT.prev[16] = camera.fov;
+  if (moved || current.built.doors.some(d => d.moving)) ptTouch();
+  const tr = PT.tracer;
+  // wait for the library, for the sky lighting image and for the view to hold still
+  if (!tr || !scene.environment.isDataTexture || now - PT.lastMove < 450) { rasterRender(); if (tr) $('pt-info').textContent = ''; return; }
+  if (!PT.live) {
+    // The path tracer has no hemisphere or ambient light: daylight comes from the sky image and the sun alone and reaches
+    // rooms only through windows. Sky and sun are therefore raised to daylight strength for the trace, and the exposure is
+    // set as a camera would set it: stopped down outdoors and opened up indoors (so the view out of a window is bright).
+    const inside = mode === 'walk' && !!roomAt(current.data, walk.pos.x, walk.pos.z, 0.05, walkLevel());
+    tr.setScene(ptScene(6.0, 3.0, 3.0, 1.5), camera);
+    PT.exposure = inside ? 2.5 : 0.3; PT.metered = 0; PT.live = true;
+  }
+  // exposure is metered from the traced frame itself, after 4 samples and again after 24, as a camera's meter would do it
+  if ((PT.metered === 0 && tr.samples >= 4) || (PT.metered === 1 && tr.samples >= 24)) { PT.metered++; const ex = ptMeter(tr.target); if (ex) PT.exposure = ex; }
+  if (tr.samples < PT.max) {
+    const ex = renderer.toneMappingExposure; renderer.toneMappingExposure = tr.samples >= tr.minSamples ? PT.exposure : ex;
+    tr.renderSample(); renderer.toneMappingExposure = ex;
+  }
+  $('pt-info').textContent = tr.isCompiling ? 'preparing' : `${Math.min(PT.max, Math.floor(tr.samples))} / ${PT.max}`;
+  window.__ptSamples = tr.samples;   // read by the render tests
+}
+$('photoreal').addEventListener('click', () => setPhotoreal(!PT.on));
+for (const ev of ['input', 'change', 'click']) $('panel').addEventListener(ev, ptTouch);   // any setting change restarts the trace
+if (params.get('photoreal') === '1') setPhotoreal(true);
+if (window.matchMedia('(pointer: coarse)').matches) $('photoreal-row').style.display = 'none';   // phones and tablets: too slow to be useful
 
 document.title = cfg.title + ' — house model'; $('panel-title').textContent = cfg.title;
 resize(); setScheme(current.id); updateSun();

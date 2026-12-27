@@ -1,7 +1,7 @@
 // Builds the three.js scene for one scheme from the plan JSON plus config.
-import * as THREE from './vendor/three.module.js?v=55ad8ca';
-import { worldBox, worldPlane, boxAt, pointInRect } from './geom.js?v=55ad8ca';
-import { buildFurniture } from './furniture.js?v=55ad8ca';
+import * as THREE from './vendor/three.module.js?v=3aea599';
+import { worldBox, worldPlane, boxAt, pointInRect } from './geom.js?v=3aea599';
+import { buildFurniture } from './furniture.js?v=3aea599';
 
 const EXT_THICK = 0.8; // walls at least this thick are exterior (drawing convention)
 
@@ -526,7 +526,7 @@ function buildFixture(f, data, cfg, lib, group, roofGroup, colliders, ctx = {}) 
         }
         const L2 = new THREE.PointLight(0xeaf4ff, 7, 12, 1.6); L2.position.set(f.x + f.w / 2, H - 0.8, f.y + f.d / 2); group.add(L2);
       }
-      const glow = quad(-0.04, ctx.skyGlowMat || (ctx.skyGlowMat = new THREE.MeshBasicMaterial({ color: 0xdff0ff, side: THREE.DoubleSide })), true);
+      const glow = quad(-0.04, ctx.skyGlowMat || (ctx.skyGlowMat = new THREE.MeshStandardMaterial({ color: 0x000000, emissive: 0xdff0ff, emissiveIntensity: 3, side: THREE.DoubleSide })), true);
       if (glow) group.add(glow);
       // white frame around the opening
       const frame = quad(-0.02, lib.m.white, true);

@@ -1,0 +1,117 @@
+{
+ "source": "Poly Haven (polyhaven.com), CC0",
+ "textures": {
+  "brick": {
+   "id": "brick_wall_001",
+   "tile_ft": 9.84,
+   "maps": {
+    "col": "brick_col.jpg",
+    "nor": "brick_nor.jpg",
+    "rgh": "brick_rgh.jpg"
+   }
+  },
+  "paintedBrick": {
+   "id": "painted_brick",
+   "tile_ft": 5.91,
+   "maps": {
+    "col": "paintedBrick_col.jpg",
+    "nor": "paintedBrick_nor.jpg",
+    "rgh": "paintedBrick_rgh.jpg"
+   }
+  },
+  "shingle": {
+   "id": "grey_roof_01",
+   "tile_ft": 26.25,
+   "maps": {
+    "col": "shingle_col.jpg",
+    "nor": "shingle_nor.jpg",
+    "rgh": "shingle_rgh.jpg"
+   }
+  },
+  "shake": {
+   "id": "roof_slates_02",
+   "tile_ft": 9.84,
+   "maps": {
+    "col": "shake_col.jpg",
+    "nor": "shake_nor.jpg",
+    "rgh": "shake_rgh.jpg"
+   }
+  },
+  "siding": {
+   "id": "weathered_plank_siding",
+   "tile_ft": 5.15,
+   "maps": {
+    "col": "siding_col.jpg",
+    "nor": "siding_nor.jpg",
+    "rgh": "siding_rgh.jpg"
+   }
+  },
+  "woodFloor": {
+   "id": "wood_floor_worn",
+   "tile_ft": 6.56,
+   "maps": {
+    "col": "woodFloor_col.jpg",
+    "nor": "woodFloor_nor.jpg",
+    "rgh": "woodFloor_rgh.jpg"
+   }
+  },
+  "grass": {
+   "id": "sparse_grass",
+   "tile_ft": 10.5,
+   "maps": {
+    "col": "grass_col.jpg",
+    "nor": "grass_nor.jpg"
+   }
+  },
+  "asphalt": {
+   "id": "clean_asphalt",
+   "tile_ft": 6.89,
+   "maps": {
+    "col": "asphalt_col.jpg",
+    "nor": "asphalt_nor.jpg",
+    "rgh": "asphalt_rgh.jpg"
+   }
+  },
+  "paver": {
+   "id": "concrete_pavers_02",
+   "tile_ft": 6.56,
+   "maps": {
+    "col": "paver_col.jpg",
+    "nor": "paver_nor.jpg",
+    "rgh": "paver_rgh.jpg"
+   }
+  },
+  "concrete": {
+   "id": "concrete_floor_02",
+   "tile_ft": 6.56,
+   "maps": {
+    "col": "concrete_col.jpg",
+    "nor": "concrete_nor.jpg",
+    "rgh": "concrete_rgh.jpg"
+   }
+  },
+  "tile": {
+   "id": "marble_tiles",
+   "tile_ft": 6.56,
+   "maps": {
+    "col": "tile_col.jpg",
+    "nor": "tile_nor.jpg",
+    "rgh": "tile_rgh.jpg"
+   }
+  },
+  "paint": {
+   "id": "painted_plaster_wall",
+   "tile_ft": 6.56,
+   "maps": {
+    "nor": "paint_nor.jpg"
+   }
+  }
+ },
+ "sky": {
+  "id": "kloofendal_48d_partly_cloudy_puresky",
+  "file": "sky.jpg",
+  "env": "sky_env.jpg",
+  "sun_u": 0.584,
+  "sun_v": 0.2227
+ }
+}

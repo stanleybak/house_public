@@ -1,0 +1,2 @@
+Textures and the sky panorama in this folder come from Poly Haven (https://polyhaven.com) and are released under CC0 1.0.
+Some colour maps were recoloured for this model (see scripts/fetch_textures.py).
