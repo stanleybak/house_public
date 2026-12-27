@@ -1,5 +1,5 @@
 // Procedural materials: every texture is drawn on a canvas so the app has no image dependencies.
-import * as THREE from './vendor/three.module.js?v=e39e100';
+import * as THREE from './vendor/three.module.js?v=654aeca';
 
 function canvasTexture(size, draw, repeatFt) {
   const c = document.createElement('canvas');
@@ -167,15 +167,78 @@ export const textures = {
     g.fillStyle = '#ffffff'; g.fillRect(0, 0, s, s); noise(g, s, 0.01);
     g.globalAlpha = 0.01; for (let i = 0; i < 400; i++) { g.fillStyle = Math.random() > 0.5 ? '#000' : '#fff'; g.beginPath(); g.ellipse(Math.random() * s, Math.random() * s, 10 + Math.random() * 30, 3 + Math.random() * 8, Math.random() * 3, 0, 7); g.fill(); } g.globalAlpha = 1;
   }, 3),
-  granite: () => canvasTexture(256, (g, s) => {
-    g.fillStyle = '#6b6a66'; g.fillRect(0, 0, s, s);
-    for (let i = 0; i < 4000; i++) {
-      const v = Math.random();
-      g.fillStyle = v < 0.3 ? '#2b2b2b' : v < 0.6 ? '#9a9890' : v < 0.8 ? '#c9c4b8' : '#7a6a5a';
-      g.fillRect(Math.random() * s, Math.random() * s, 1 + Math.random() * 2, 1 + Math.random() * 2);
-    }
+  // speckled grey-and-tan granite, as on the counters in the listing photos: blotches at three sizes over a mid grey
+  granite: () => canvasTexture(1024, (g, s) => {
+    g.fillStyle = '#8f8b84'; g.fillRect(0, 0, s, s);
+    const cols = ['#2a2927', '#3d3a37', '#b9b3a8', '#d8d3c8', '#8a7460', '#6c6a66', '#a39e94', '#57504a'];
+    const blot = (n, r0, r1, alpha) => {
+      g.globalAlpha = alpha;
+      for (let i = 0; i < n; i++) {
+        g.fillStyle = cols[(Math.random() * cols.length) | 0];
+        const x = Math.random() * s, y = Math.random() * s, r = r0 + Math.random() * (r1 - r0);
+        for (const [ox, oy] of [[0, 0], [s, 0], [0, s], [-s, 0], [0, -s]]) {      // wrap, so the tile has no seam
+          if (x + ox < -r1 * 2 || x + ox > s + r1 * 2 || y + oy < -r1 * 2 || y + oy > s + r1 * 2) continue;
+          g.beginPath(); g.ellipse(x + ox, y + oy, r, r * (0.5 + Math.random() * 0.7), Math.random() * 3.14, 0, 6.3); g.fill();
+        }
+      }
+    };
+    blot(500, 14, 34, 0.25); blot(5000, 3, 9, 0.55); blot(22000, 1, 3.2, 0.8);
+    g.globalAlpha = 1;
   }, 3),
+  // linear mosaic backsplash: short strips of stone and glass in off-white, beige and grey, as in the listing photos
+  backsplash: () => canvasTexture(512, (g, s) => {
+    g.fillStyle = '#d9d5cc'; g.fillRect(0, 0, s, s);
+    const cols = ['#ece8df', '#d6cdbd', '#b9ae9c', '#9c978f', '#c9c6c0', '#f4f1ea', '#a89a86', '#8b8780', '#dcd3c2'];
+    const rows = 32, rh = s / rows;
+    for (let r = 0; r < rows; r++) {
+      let x = -Math.random() * 60;
+      while (x < s) {
+        const w = 40 + Math.random() * 90;
+        g.fillStyle = cols[(Math.random() * cols.length) | 0];
+        g.fillRect(x + 1, r * rh + 1, w - 2, rh - 2);
+        if (x + w > s) g.fillRect(x - s + 1, r * rh + 1, w - 2, rh - 2);
+        x += w;
+      }
+    }
+    noise(g, s, 0.03);
+  }, 2),
 };
+
+// A rug's own picture, drawn to its proportions in light greys so the palette's rug colour tints it.
+// kind 0: cream field crossed by wide diamond lines; 1: bordered rug with a medallion field; 2: plain woven with a band border.
+export function rugTexture(kind, w, d) {
+  const k = Math.min(72, 1024 / Math.max(w, d)), W = Math.round(w * k), H = Math.round(d * k);
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d');
+  g.fillStyle = '#f2f0ea'; g.fillRect(0, 0, W, H);
+  if (kind === 0) {
+    g.strokeStyle = '#9d9a94'; g.lineWidth = k * 0.16; g.lineCap = 'round';
+    const step = 2.6 * k;
+    for (let i = -Math.ceil(H / step) - 1; i < Math.ceil((W + H) / step) + 1; i++) {
+      g.beginPath(); g.moveTo(i * step, 0); g.lineTo(i * step + H, H); g.stroke();
+      g.beginPath(); g.moveTo(i * step + H, 0); g.lineTo(i * step, H); g.stroke();
+    }
+  } else if (kind === 1) {
+    const bw = Math.min(W, H) * 0.12;
+    g.fillStyle = '#8f8d88'; g.fillRect(0, 0, W, H); g.fillStyle = '#e9e6de'; g.fillRect(bw * 0.3, bw * 0.3, W - bw * 0.6, H - bw * 0.6);
+    g.fillStyle = '#a5a29c'; g.fillRect(bw * 0.5, bw * 0.5, W - bw, H - bw); g.fillStyle = '#efece5'; g.fillRect(bw, bw, W - 2 * bw, H - 2 * bw);
+    const step = 0.55 * k; g.fillStyle = '#b3b0aa';
+    for (let y = bw + step; y < H - bw - step / 2; y += step) for (let x = bw + step + ((Math.round(y / step) % 2) * step) / 2; x < W - bw - step / 2; x += step) {
+      g.beginPath(); g.moveTo(x, y - step * 0.3); g.lineTo(x + step * 0.22, y); g.lineTo(x, y + step * 0.3); g.lineTo(x - step * 0.22, y); g.fill();
+    }
+    g.strokeStyle = '#8f8d88'; g.lineWidth = k * 0.05;
+    for (const r of [0.34, 0.26, 0.16]) { g.beginPath(); g.ellipse(W / 2, H / 2, W * r, H * r, 0, 0, 6.3); g.stroke(); }
+  } else {
+    const bw = Math.min(W, H) * 0.08;
+    g.strokeStyle = '#aaa7a1'; g.lineWidth = bw * 0.35; g.strokeRect(bw, bw, W - 2 * bw, H - 2 * bw);
+    g.globalAlpha = 0.25; g.strokeStyle = '#b9b6af'; g.lineWidth = 1;
+    for (let y = 0; y < H; y += 3) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
+    g.globalAlpha = 1;
+  }
+  noise(g, Math.max(W, H), 0.06);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  return t;
+}
 
 export class MaterialLib {
   constructor() {
@@ -213,7 +276,7 @@ export class MaterialLib {
       grass: this.std('grass'),
       paver: this.std('paver'),
       garageDoor: this.std('garageDoor', { roughness: 0.5 }),
-      granite: this.std('granite', { roughness: 0.3 }),
+      granite: this.std('granite', { roughness: 0.18 }),
       paintedBrick: this.std('paintedBrick', { roughness: 0.9 }, 0.03),
       art_a: this.std('art_a', { roughness: 0.8 }), art_b: this.std('art_b', { roughness: 0.8 }), art_c: this.std('art_c', { roughness: 0.8 }),
       lightOn: new THREE.MeshStandardMaterial({ color: '#fff6e0', emissive: '#fff2d0', emissiveIntensity: 1.2, roughness: 0.5 }),
@@ -221,6 +284,8 @@ export class MaterialLib {
       bronze: new THREE.MeshStandardMaterial({ color: '#5a4a3a', roughness: 0.5, metalness: 0.4 }),
       hearthTile: this.std('hearthTile', { roughness: 0.5 }),
       cabinet: new THREE.MeshStandardMaterial({ color: P.cabinet, roughness: 0.5 }),
+      backsplash: this.std('backsplash', { roughness: 0.28 }, 0.006),
+      ovenGlass: new THREE.MeshStandardMaterial({ color: '#0b0c0e', roughness: 0.08, metalness: 0.3 }),
       steel: new THREE.MeshStandardMaterial({ color: '#c9cdd1', roughness: 0.45, metalness: 0.35 }),
       black: new THREE.MeshStandardMaterial({ color: '#222', roughness: 0.5 }),
       fireplace: new THREE.MeshStandardMaterial({ color: P.fireplace, roughness: 0.95 }),
@@ -265,17 +330,20 @@ export class MaterialLib {
       }
       if (col && key === 'woodFloor') this.tex.woodFloor = col;
     }));
-    for (const [mat, kind, uvFt] of this.modelMats) this.applyModelTex(mat, kind, uvFt);
+    for (const args of this.modelMats) this.applyModelTex(...args);
     onChange();
     return man;
   }
   // Model materials (generated furniture, shrubs) share a few photo textures by role. Their UVs are in feet, so each gets
   // its own copy of the texture scaled to real size. Works whichever loads first, the model or the textures.
-  useModelTex(mat, kind, uvFt = 1) { this.modelMats.push([mat, kind, uvFt]); this.applyModelTex(mat, kind, uvFt); }
-  applyModelTex(mat, kind, uvFt) {
+  // normalOnly keeps the material's own picture and takes just the relief; uvFt may then be [feet across u, feet across v].
+  useModelTex(mat, kind, uvFt = 1, normalOnly = false) { this.modelMats.push([mat, kind, uvFt, normalOnly]); this.applyModelTex(mat, kind, uvFt, normalOnly); }
+  applyModelTex(mat, kind, uvFt, normalOnly = false) {
     const p = this.photo[kind]; if (!p || !p.col) return;
-    const copy = t => { const c = t.clone(); c.repeat.setScalar(uvFt / this.tileFt[kind]); c.needsUpdate = true; return c; };
-    mat.map = copy(p.col); if (p.nor) { mat.normalMap = copy(p.nor); mat.normalScale.setScalar(kind === 'furnWood' ? 0.4 : 1); }
+    const [fu, fv] = Array.isArray(uvFt) ? uvFt : [uvFt, uvFt];
+    const copy = t => { const c = t.clone(); c.repeat.set(fu / this.tileFt[kind], fv / this.tileFt[kind]); c.needsUpdate = true; return c; };
+    if (!normalOnly) mat.map = copy(p.col);
+    if (p.nor) { mat.normalMap = copy(p.nor); mat.normalScale.setScalar(kind === 'furnWood' ? 0.4 : 1); }
     mat.needsUpdate = true;
   }
   // tinted model materials follow the palette

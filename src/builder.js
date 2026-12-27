@@ -1,7 +1,8 @@
 // Builds the three.js scene for one scheme from the plan JSON plus config.
-import * as THREE from './vendor/three.module.js?v=e39e100';
-import { worldBox, worldPlane, boxAt, pointInRect } from './geom.js?v=e39e100';
-import { buildFurniture, loadModel, fitModel } from './furniture.js?v=e39e100';
+import * as THREE from './vendor/three.module.js?v=654aeca';
+import { worldBox, worldPlane, boxAt, pointInRect } from './geom.js?v=654aeca';
+import { buildFurniture, loadModel, fitModel } from './furniture.js?v=654aeca';
+import { buildKitchen } from './casework.js?v=654aeca';
 
 const EXT_THICK = 0.8; // walls at least this thick are exterior (drawing convention)
 
@@ -452,7 +453,7 @@ function buildLevel(data, cfg, lib, level, ctx) {
     const cx = q.x + q.w / 2, cz = q.y + q.d / 2;
     if (/bedroom|family/.test(room.name) || /bedroom|family|living/.test(room.type || '')) { fan(cx, cz); point(cx, cz, 8, 20); }
     else if (room.name === 'dining_area' || room.type === 'dining') { const tbl = (data.furniture || []).find(f => f.room === room.name && f.type === 'table'); const px = tbl ? tbl.x + tbl.w / 2 : cx, pz = tbl ? tbl.y + tbl.d / 2 : cz; pendant(px, pz, 2.0); can(cx, q.y + q.d - 4); point(px, pz, 8, 20); }
-    else if (room.name === 'kitchen' || room.type === 'kitchen') { const isl = (data.fixtures || []).find(f => f.type === 'kitchen_island') || (data.furniture || []).find(f => f.room === room.name && f.type === 'island'); if (isl) { pendant(isl.x + isl.w / 2, isl.y + isl.d * 0.3, 2.3); pendant(isl.x + isl.w / 2, isl.y + isl.d * 0.7, 2.3); } can(q.x + 2, q.y + 3); can(q.x + q.w - 2, q.y + 3); can(q.x + 2, q.y + q.d - 3); can(q.x + q.w - 2, q.y + q.d - 3); point(cx, cz, 9, 20); }
+    else if (room.name === 'kitchen' || room.type === 'kitchen') { const isl = (data.fixtures || []).find(f => f.type === 'kitchen_island') || (data.furniture || []).find(f => f.room === room.name && f.type === 'island'); if (isl) { pendant(isl.x + isl.w / 2, isl.y + isl.d * 0.14, 2.3); pendant(isl.x + isl.w / 2, isl.y + isl.d * 0.86, 2.3); } can(q.x + 2, q.y + 3); can(q.x + q.w - 2, q.y + 3); can(q.x + 2, q.y + q.d - 3); can(q.x + q.w - 2, q.y + q.d - 3); point(cx, cz, 9, 20); }
     else if (room.name === 'garage' || room.type === 'garage') { can(q.x + q.w * 0.25, cz); can(q.x + q.w * 0.75, cz); point(cx, cz, 6, 26); }
     else { const n = q.w * q.d > 120 ? 4 : q.w * q.d > 40 ? 2 : 1; for (let i = 0; i < n; i++) can(q.x + q.w * (n === 1 ? 0.5 : n === 2 ? (i + 0.5) / 2 : (i % 2 ? 0.75 : 0.25)), q.y + q.d * (n === 4 ? (i < 2 ? 0.3 : 0.7) : 0.5)); point(cx, cz, q.w * q.d > 120 ? 6 : 3, 14); }
   }
@@ -574,42 +575,12 @@ function buildFixture(f, data, cfg, lib, group, roofGroup, colliders, ctx = {}) 
     thinBox(group, cx, 4.95, zf + pr + 0.2, sw + 0.6, 0.3, pr + 0.6, lib.m.mantel);
   } else if (f.type === 'fireplace_hearth') {
     group.add(boxAt(f, 0, 0.1, lib.m.hearthTile, 3));
-  } else if (f.type === 'kitchen_island') {
-    group.add(boxAt(f, 0, 2.9, lib.m.cabinet));
-    group.add(boxAt({ x: f.x - 0.1, y: f.y - 0.1, w: f.w + 0.2, d: f.d + 0.2 }, 2.9, 3.05, lib.m.granite, 3));
-    // cooktop and island hood
-    const cx = f.x + f.w / 2, cz = f.y + f.d / 2;
-    thinBox(group, cx, 3.07, cz, 2.5, 0.04, 1.8, lib.m.black, false);
-    thinBox(group, cx, 5.8, cz, 3.0, 0.25, 1.8, lib.m.steel);
-    { const top = f.hood_top || 7.9; thinBox(group, cx, (5.9 + top) / 2, cz, 0.8, top - 5.9, 0.8, lib.m.steel); }
-    colliders.push({ x0: f.x, x1: f.x + f.w, z0: f.y, z1: f.y + f.d });
-  } else if (f.type === 'kitchen_counter_east') {
-    // fridge at the north end, wall-oven tower next, then base cabinet
-    group.add(boxAt({ x: f.x, y: f.y, w: f.w, d: 3.0 }, 0, 5.9, lib.m.steel));
-    group.add(boxAt({ x: f.x, y: f.y + 3.0, w: f.w, d: 2.5 }, 0, 7.0, lib.m.cabinet));
-    thinBox(group, f.x + 0.02, 3.6, f.y + 4.25, 0.05, 2.0, 2.2, lib.m.black, false);
-    thinBox(group, f.x + 0.02, 1.6, f.y + 4.25, 0.05, 1.2, 2.2, lib.m.steel, false);
-    group.add(boxAt({ x: f.x, y: f.y + 5.5, w: f.w, d: f.d - 5.5 }, 0, 2.9, lib.m.cabinet));
-    group.add(boxAt({ x: f.x - 0.1, y: f.y + 5.5, w: f.w + 0.1, d: f.d - 5.5 }, 2.9, 3.05, lib.m.granite, 3));
-    group.add(boxAt({ x: f.x + 0.8, y: f.y + 5.5, w: f.w - 0.8, d: f.d - 5.5 }, 4.5, 7.0, lib.m.cabinet));
-    colliders.push({ x0: f.x, x1: f.x + f.w, z0: f.y, z1: f.y + f.d });
-  } else if (f.type === 'kitchen_counter_south') {
-    group.add(boxAt(f, 0, 2.9, lib.m.cabinet));
-    group.add(boxAt({ x: f.x, y: f.y - 0.1, w: f.w, d: f.d + 0.1 }, 2.9, 3.05, lib.m.granite, 3));
-    // sink under the window
-    const win = data.openings.find(o => (o.note || '').includes('sink'));
-    if (win) {
-      const sx = win.x + win.w / 2;
-      thinBox(group, sx, 3.0, f.y + f.d / 2, 2.6, 0.12, 1.6, lib.m.steel, false);
-      thinBox(group, sx, 3.5, f.y + f.d - 0.4, 0.1, 0.9, 0.1, lib.m.steel, false);
-      // upper cabinets either side of the window
-      const left = { x: f.x, y: f.y + f.d - 1.1, w: win.x - 0.3 - f.x, d: 1.1 };
-      const right = { x: win.x + win.w + 0.3, y: f.y + f.d - 1.1, w: f.x + f.w - (win.x + win.w + 0.3), d: 1.1 };
-      if (left.w > 0.5) group.add(boxAt(left, 4.5, 7.0, lib.m.cabinet));
-      if (right.w > 0.5) group.add(boxAt(right, 4.5, 7.0, lib.m.cabinet));
-      // dishwasher
-      thinBox(group, sx - 2.6, 1.45, f.y + 0.02, 2.0, 2.8, 0.05, lib.m.steel, false);
-    }
+  } else if (f.type.startsWith('kitchen_')) {
+    // cabinets, counters, sink, ovens, cooktop and hood are drawn by casework.js; appliances that are models load into place
+    const model = (key, type, w, d, pos, angle) => loadModel(key).then(src => {
+      const m = fitModel(src, w, d, { glb: key, fit: 'xz' }, lib, type); m.position.copy(pos); m.rotation.y = angle; group.add(m);
+    }, () => {});
+    buildKitchen(f, data, cfg, lib, group, { model });
     colliders.push({ x0: f.x, x1: f.x + f.w, z0: f.y, z1: f.y + f.d });
   }
 }

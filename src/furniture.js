@@ -1,13 +1,12 @@
 // Small parametric furniture library. Each item: {type, x, y, w, d, rot (deg, optional), room (optional), opts}
 // x,y,w,d is the plan footprint rectangle (feet) before rotation; rot rotates about the footprint centre.
-import * as THREE from './vendor/three.module.js?v=e39e100';
-import { OBJLoader } from './vendor/OBJLoader.js?v=e39e100';
-import { MTLLoader } from './vendor/MTLLoader.js?v=e39e100';
-import { GLTFLoader } from './vendor/GLTFLoader.js?v=e39e100';
+import * as THREE from './vendor/three.module.js?v=654aeca';
+import { GLTFLoader } from './vendor/GLTFLoader.js?v=654aeca';
+import { rugTexture } from './materials.js?v=654aeca';
+import { cabinetRun, upperCabinets, pantry, vanityBase } from './casework.js?v=654aeca';
 
-// Real models (Kenney Furniture Kit and Car Kit, CC0, in assets/models) replace the parametric shapes once
-// loaded. flip: the model's back is at +z, so turn it to match this library's convention (back at -z).
-// stretch: flat items may scale non-uniformly to fill the footprint.
+// Models replace the simple parametric shapes once loaded. Kitchen-style casework and rugs are drawn in code instead
+// (casework.js, rugTexture), so they fit any footprint.
 const G = n => ({ glb: 'gen/' + n + '.gltf.json', fit: 'xz' });   // generated in Blender (scripts/blender/make_models.py): back at -z, sized to the footprint
 const MODELS = {
   sofa: G('sofa'), armchair: G('armchair'), ottoman: G('ottoman'), chair: { glb: 'gen/chair.gltf.json' }, stool: { glb: 'gen/stool.gltf.json' },
@@ -16,28 +15,19 @@ const MODELS = {
   coffee_table: G('coffee_table'), tv_stand: G('tv_stand'), tv: { ...G('tv'), lift: 2.0 }, bench: G('bench'),
   toilet: { glb: 'gen/toilet.gltf.json' }, vanity: G('vanity'), tub: G('tub'), shower: G('shower'), washer: G('washer'), dryer: G('dryer'),
   fridge: G('fridge'), range: G('range'), shrub: G('shrub'),
-  // Kenney Furniture Kit and Car Kit (CC0) for the rest. flip: the model's back is at +z, so turn it to this library's
-  // convention (back at -z). stretch: flat items may scale non-uniformly to fill the footprint.
   plant: { glb: 'ph/potted_plant_04.gltf.json' },   // Poly Haven scan (CC0)
-  cabinet_run: { m: 'kitchenCabinet' }, upper_cabinets: { m: 'kitchenCabinetUpper' },
-  rug: { m: 'rugRectangle', stretch: true },
-  car: { glb: 'cars/sedan.gltf.json', alt: 'cars/suv.gltf.json', center: true },
+  car: { ...G('sedan'), alt: 'gen/suv.gltf.json', flip: true },   // parked nose-in
 };
 const modelCache = {};
 export function loadModel(key) {
   if (modelCache[key]) return modelCache[key];
   // files are served as .txt / .gltf.json so any static host (and the artifact server) can serve them
-  modelCache[key] = key.endsWith('.gltf.json')
-    ? new GLTFLoader().loadAsync('assets/models/' + key + '?v=e39e100').then(g => g.scene)
-    : new MTLLoader().setPath('assets/models/furniture/').loadAsync(key + '.mtl.txt?v=e39e100').then(mtl => {
-        mtl.preload();
-        return new OBJLoader().setMaterials(mtl).setPath('assets/models/furniture/').loadAsync(key + '.obj.txt?v=e39e100');
-      });
+  modelCache[key] = new GLTFLoader().loadAsync('assets/models/' + key + '?v=654aeca').then(g => g.scene);
   return modelCache[key];
 }
 // Scale, orient and centre a model into a footprint w x d (feet), bottom on the floor.
-// Kenney's "carpet" materials are the upholstery: tint them to the palette so the finish picker still applies.
-const TINT = { carpet: 'fabric', carpetDarker: 'fabric2', wood: 'woodTone', woodDark: 'darkWood', fabric: 'fabric', fabric2: 'fabric2', cabinet: 'cabinet' };
+// Materials named by role are tinted to the palette, so the finish picker applies to the models.
+const TINT = { wood: 'woodTone', woodDark: 'darkWood', fabric: 'fabric', fabric2: 'fabric2', cabinet: 'cabinet' };
 // material names of the generated models that take a shared photo texture: [texture, feet per UV unit]
 const MODEL_TEX = { fabric: ['furnFabric', 1], fabric2: ['furnFabric', 1], linen: ['furnFabric', 1], wood: ['furnWood', 1], woodDark: ['furnWood', 1], foliage: ['grass', 3] };
 export function fitModel(src, w, d, spec, lib, type) {
@@ -48,7 +38,7 @@ export function fitModel(src, w, d, spec, lib, type) {
     const mats = Array.isArray(o.material) ? o.material : [o.material];
     const cloned = mats.map(mm => {
       const c = mm.clone(); if (c.shininess !== undefined) c.shininess = 6;
-      const role = type === 'rug' && mm.name.startsWith('carpet') ? 'rug' : TINT[mm.name];
+      const role = TINT[mm.name];
       if (role && lib) lib.tint(c, role);
       if (lib && spec.glb && spec.glb.startsWith('gen/') && MODEL_TEX[mm.name]) lib.useModelTex(c, ...MODEL_TEX[mm.name]);
       return c;
@@ -129,20 +119,26 @@ const LIB = {
   stool(g, w, d, m) { cyl(g, 0, 2.3, 0, w / 2, 0.2, m.white); cyl(g, 0, 1.1, 0, 0.1, 2.2, m.steel, 8); box(g, 0, 2.9, -d / 2 + 0.15, w, 1.2, 0.2, m.white); },
   tv(g, w, d, m) { box(g, 0, 3.5, 0, w, w * 0.56, 0.15, m.black); },
   tv_stand(g, w, d, m) { box(g, 0, 1.0, 0, w, 2.0, d, m.darkWood); },
-  rug(g, w, d, m) { const r = box(g, 0, 0.02, 0, w, 0.04, d, m.fabric2); r.castShadow = false; },
+  // rug: a low slab with rounded corners, its own drawn pattern and the fabric weave as relief
+  rug(g, w, d, m, o, lib, it) {
+    const kind = o.pattern !== undefined ? o.pattern : Math.abs(Math.round((it ? it.x * 3 + it.y * 7 : w * 5))) % 3;
+    const mat = new THREE.MeshStandardMaterial({ roughness: 1.0, map: rugTexture(kind, w, d) });
+    if (lib) { lib.tint(mat, 'rug'); lib.useModelTex(mat, 'furnFabric', [w, d], true); }
+    const r = Math.min(0.12, w / 8, d / 8), sh = new THREE.Shape();
+    sh.moveTo(-w / 2 + r, -d / 2); sh.lineTo(w / 2 - r, -d / 2); sh.quadraticCurveTo(w / 2, -d / 2, w / 2, -d / 2 + r);
+    sh.lineTo(w / 2, d / 2 - r); sh.quadraticCurveTo(w / 2, d / 2, w / 2 - r, d / 2); sh.lineTo(-w / 2 + r, d / 2);
+    sh.quadraticCurveTo(-w / 2, d / 2, -w / 2, d / 2 - r); sh.lineTo(-w / 2, -d / 2 + r); sh.quadraticCurveTo(-w / 2, -d / 2, -w / 2 + r, -d / 2);
+    const geo = new THREE.ExtrudeGeometry(sh, { depth: 0.03, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.012, bevelSegments: 2, curveSegments: 5 });
+    const uv = geo.attributes.uv, pos = geo.attributes.position;
+    for (let i = 0; i < uv.count; i++) uv.setXY(i, pos.getX(i) / w + 0.5, pos.getY(i) / d + 0.5);
+    const mesh = new THREE.Mesh(geo, mat); mesh.rotation.x = -Math.PI / 2; mesh.position.y = 0.012; mesh.receiveShadow = true; g.add(mesh);
+  },
   desk(g, w, d, m) { box(g, 0, 2.45, 0, w, 0.12, d, m.white); for (const s of [-1, 1]) box(g, s * (w / 2 - 0.3), 1.2, 0, 0.15, 2.4, d - 0.4, m.black); },
   bookcase(g, w, d, m) { box(g, 0, 3.0, 0, w, 6.0, d, m.darkWood); for (let i = 1; i < 5; i++) box(g, 0, i * 1.2, 0.05, w - 0.2, 0.08, d - 0.1, m.white); },
   // long vanity counter: cabinet base, stone top, two undermount basins with taps, full-width mirror and two sconces
-  vanity_counter(g, w, d, m) {
-    box(g, 0, 1.4, 0.05, w, 2.6, d - 0.1, m.cabinet); box(g, 0, 0.15, 0.2, w, 0.3, d - 0.5, m.black);
-    box(g, 0, 2.85, 0, w + 0.06, 0.14, d + 0.06, m.granite);
-    const n = w > 5 ? 2 : 1;
-    for (let i = 0; i < n; i++) {
-      const x = n === 1 ? 0 : (i ? 1 : -1) * w * 0.25;
-      box(g, x, 2.9, 0.1, 1.7, 0.06, d * 0.55, m.porcelain);
-      cyl(g, x, 3.2, -d / 2 + 0.25, 0.05, 0.6, m.steel, 8); box(g, x, 3.45, -d / 2 + 0.45, 0.08, 0.06, 0.45, m.steel);
-      for (let k = -1; k <= 1; k += 2) box(g, x + k * 0.55, 1.6, d / 2 + 0.01, 0.9, 1.9, 0.03, m.white);
-    }
+  vanity_counter(g, w, d, m, o, lib) {
+    const n = w > 5 ? 2 : 1, xs = n === 1 ? [0] : [-w * 0.25, w * 0.25];
+    if (lib) vanityBase(g, w, d, lib, xs); else box(g, 0, 1.4, 0, w, 2.85, d, m.cabinet);
     box(g, 0, 5.1, -d / 2 + 0.04, w - 0.6, 3.2, 0.06, m.darkWood); box(g, 0, 5.1, -d / 2 + 0.085, w - 0.8, 3.0, 0.02, m.steel).castShadow = false; box(g, 0, 5.1, -d / 2 + 0.115, w - 0.8, 3.0, 0.02, m.glass).castShadow = false;
     for (const sx of [-1, 1]) { const b = box(g, sx * (w / 2 - 0.15), 5.6, -d / 2 + 0.2, 0.18, 0.9, 0.18, m.white); b.castShadow = false; }
   },
@@ -183,9 +179,9 @@ const LIB = {
     box(g, 0, 3.2, 0.3, w - 0.6, 1.6, d * 0.5, m.glass);
     for (const sx of [-1, 1]) for (const sz of [-1, 1]) { const t = cyl(g, sx * (w / 2 - 0.1), 1.1, sz * (d / 2 - 2.4), 1.1, 0.7, m.rubber, 14); t.rotation.z = Math.PI / 2; }
   },
-  cabinet_run(g, w, d, m) { box(g, 0, 1.45, 0, w, 2.9, d, m.cabinet); box(g, 0, 2.98, 0, w + 0.1, 0.15, d + 0.1, m.granite); },
-  upper_cabinets(g, w, d, m) { box(g, 0, 5.75, 0, w, 2.5, d, m.cabinet); },
-  pantry(g, w, d, m) { box(g, 0, 3.5, 0, w, 7.0, d, m.cabinet); },
+  cabinet_run(g, w, d, m, o, lib) { cabinetRun(g, w, d, lib); },
+  upper_cabinets(g, w, d, m, o, lib) { upperCabinets(g, w, d, lib); },
+  pantry(g, w, d, m, o, lib) { pantry(g, w, d, lib); },
   wall_oven(g, w, d, m) { box(g, 0, 3.5, 0, w, 7.0, d, m.cabinet); box(g, 0, 3.6, d / 2 + 0.01, w - 0.3, 2.0, 0.05, m.black); },
   fridge(g, w, d, m) { box(g, 0, 2.95, 0, w, 5.9, d, m.steel); },
   range(g, w, d, m) { box(g, 0, 1.5, 0, w, 3.0, d, m.steel); box(g, 0, 3.05, 0, w, 0.05, d, m.black); },
@@ -228,7 +224,7 @@ export function buildFurniture(items, data, cfg, lib, group, colliders) {
     if (!fn) { console.warn('unknown furniture type', it.type); continue; }
     const g = new THREE.Group();
     const proc = new THREE.Group(); proc.name = 'proc'; g.add(proc);
-    fn(proc, it.w, it.d, lib.m, it.opts || {});
+    fn(proc, it.w, it.d, lib.m, it.opts || {}, lib, it);
     const spec = MODELS[it.type];
     if (spec && !(it.opts || {}).parametric) {
       let key = spec.glb || spec.m;
