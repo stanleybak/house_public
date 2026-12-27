@@ -14,7 +14,7 @@ import {
 	Vector3,
 	Color,
 	SRGBColorSpace
-} from './three.module.js?v=3aea599';
+} from './three.module.js?v=e39e100';
 
 // o object_name | g group_name
 const _object_pattern = /^[og]\s*(.+)?/;

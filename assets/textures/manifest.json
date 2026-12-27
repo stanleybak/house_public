@@ -105,6 +105,22 @@
    "maps": {
     "nor": "paint_nor.jpg"
    }
+  },
+  "furnFabric": {
+   "id": "rough_linen",
+   "tile_ft": 0.89,
+   "maps": {
+    "col": "furnFabric_col.jpg",
+    "nor": "furnFabric_nor.jpg"
+   }
+  },
+  "furnWood": {
+   "id": "ash_veneer",
+   "tile_ft": 3.28,
+   "maps": {
+    "col": "furnWood_col.jpg",
+    "nor": "furnWood_nor.jpg"
+   }
   }
  },
  "sky": {

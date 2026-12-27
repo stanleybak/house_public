@@ -1,7 +1,7 @@
 // Builds the three.js scene for one scheme from the plan JSON plus config.
-import * as THREE from './vendor/three.module.js?v=3aea599';
-import { worldBox, worldPlane, boxAt, pointInRect } from './geom.js?v=3aea599';
-import { buildFurniture } from './furniture.js?v=3aea599';
+import * as THREE from './vendor/three.module.js?v=e39e100';
+import { worldBox, worldPlane, boxAt, pointInRect } from './geom.js?v=e39e100';
+import { buildFurniture, loadModel, fitModel } from './furniture.js?v=e39e100';
 
 const EXT_THICK = 0.8; // walls at least this thick are exterior (drawing convention)
 
@@ -434,13 +434,15 @@ function buildLevel(data, cfg, lib, level, ctx) {
   const can = (x, z) => { const Hc = ceilAt(x, z); const m = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.04, 16), lib.m.lightOn); m.position.set(x, Hc - 0.02, z); lightGroup.add(m); lamp(x, Hc - 0.35, z, 1.6, 14); };
   const fan = (x, z) => {
     const Hc = ceilAt(x, z);
-    const g = new THREE.Group(); g.position.set(x, Hc, z);
+    const g0 = new THREE.Group(); g0.position.set(x, Hc, z); const g = new THREE.Group(); g0.add(g);
     const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.8, 8), lib.m.bronze); rod.position.y = -0.4; g.add(rod);
     const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.35, 0.3, 16), lib.m.bronze); hub.position.y = -0.9; g.add(hub);
     const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.3, 12, 8), lib.m.lightOn); bulb.position.y = -1.2; g.add(bulb);
-    lamp(x, Hc - 1.4, z, 3.5, 18);
+    lamp(x, Hc - 1.95, z, 3.5, 18);   // just under the fan, so the fan does not shade its own light
     for (let i = 0; i < 5; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.03, 0.45), lib.m.darkWood); b.position.set(Math.cos(i * 1.2566) * 1.2, -0.9, Math.sin(i * 1.2566) * 1.2); b.rotation.y = -i * 1.2566; b.rotation.z = 0.15; g.add(b); }
-    lightGroup.add(g);
+    // the drawn fan above stands in until the scanned model (Poly Haven, metres, hanging from its origin) has loaded
+    loadModel('ph/ceiling_fan.gltf.json').then(src => { const m = src.clone(true); m.scale.setScalar(3.281 * 0.9); m.traverse(o => { if (o.isMesh) o.castShadow = true; }); g0.remove(g); g0.add(m); }, () => {});
+    lightGroup.add(g0);
   };
   const pendant = (x, z, drop = 2.5) => { const Hc = ceilAt(x, z); drop = drop + (Hc - H); const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, drop, 6), lib.m.black); rod.position.set(x, Hc - drop / 2, z); lightGroup.add(rod); const sh = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.5, 0.6, 16, 1, true), new THREE.MeshStandardMaterial({ color: '#333', side: THREE.DoubleSide })); sh.position.set(x, Hc - drop, z); lightGroup.add(sh); const b = new THREE.Mesh(new THREE.SphereGeometry(0.15, 8, 6), lib.m.lightOn); b.position.set(x, Hc - drop - 0.1, z); lightGroup.add(b); lamp(x, Hc - drop - 0.3, z, 1.8, 12); };
   const point = () => {}; // room-centre lights replaced by per-fixture lamps
@@ -702,13 +704,32 @@ export function buildSite(data, cfg, lib, terrain = null) {
   fenceRun(lot.x, fenceY, lot.x + lot.w, fenceY);
   fenceRun(lot.x + 0.15, fenceY, lot.x + 0.15, 30);
   fenceRun(lot.x + lot.w - 0.15, fenceY, lot.x + lot.w - 0.15, 30);
-  const tree = (x, z, h, rad) => {
-    const gy = hAt(x, z);
-    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.9, h * 0.45, 8), lib.m.bark); trunk.position.set(x, gy + h * 0.225, z); trunk.castShadow = true; g.add(trunk);
-    const crown = new THREE.Mesh(new THREE.SphereGeometry(rad, 10, 8), lib.m.foliage); crown.position.set(x, gy + h * 0.45 + rad * 0.8, z); crown.castShadow = true; g.add(crown);
+  // Trees are pictures of a real tree model (rendered once by scripts/blender/tree_billboards.py): two side views stood up
+  // as crossed planes and a top view laid over the crown. Normals point up so both faces are lit alike.
+  const TREE = { H: 19.469, span: 24.905 };   // height of the pictured tree and width of its picture, in the model's units
+  const treeMat = n => { const tx = new THREE.TextureLoader().load('assets/models/site/' + n + '.webp'); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 4;
+    const m = new THREE.MeshStandardMaterial({ map: tx, color: '#8f9a84', alphaTest: 0.4, roughness: 1, metalness: 0 }); m.userData.ptGlow = true; return m; };
+  const tm = { side0: treeMat('tree_side0'), side90: treeMat('tree_side90'), top: treeMat('tree_top') };
+  const card = (mat, S, x, y, z, rx, ry) => {
+    const geo = new THREE.PlaneGeometry(S, S), nrm = geo.attributes.normal; const m = new THREE.Mesh(geo, mat);
+    m.rotation.set(rx, ry, 0, 'YXZ'); m.position.set(x, y, z); m.updateMatrixWorld(true);
+    // world-up normal expressed in the card's own frame
+    const up = new THREE.Vector3(0, 1, 0).applyQuaternion(m.quaternion.clone().invert());
+    for (let i = 0; i < nrm.count; i++) nrm.setXYZ(i, up.x, up.y, up.z);
+    m.castShadow = true; g.add(m);
   };
-  tree(10, -30, 32, 12); tree(60, -36, 36, 14); tree(90, -20, 28, 10); tree(-12, 5, 30, 11);
-  const shrub = (x, z, r) => { const m = new THREE.Mesh(new THREE.SphereGeometry(r, 8, 6), lib.m.foliage); m.position.set(x, hAt(x, z) + r * 0.8, z); m.castShadow = true; g.add(m); };
+  const tree = (x, z, h) => {
+    const gy = hAt(x, z), S = TREE.span * h / TREE.H;
+    for (const ry of [0, Math.PI]) card(tm.side0, S, x, gy + S / 2, z, 0, ry);
+    for (const ry of [Math.PI / 2, -Math.PI / 2]) card(tm.side90, S, x, gy + S / 2, z, 0, ry);
+    card(tm.top, S, x, gy + h * 0.62, z, -Math.PI / 2, 0); card(tm.top, S, x, gy + h * 0.6, z, Math.PI / 2, 0);
+  };
+  tree(10, -30, 25); tree(60, -36, 28); tree(90, -20, 22); tree(-12, 5, 24);
+  const shrub = (x, z, r) => {
+    const m = new THREE.Mesh(new THREE.SphereGeometry(r, 8, 6), lib.m.foliage); m.position.set(x, hAt(x, z) + r * 0.8, z); m.castShadow = true; g.add(m);
+    // the plain ball stands in until the generated shrub model has loaded
+    loadModel('gen/shrub.gltf.json').then(src => { const s = fitModel(src, 2 * r, 2 * r, { glb: 'gen/shrub.gltf.json', fit: 'xz' }, lib, 'shrub'); s.position.set(x, hAt(x, z) - 0.15, z); s.rotation.y = x * 1.7; g.remove(m); g.add(s); }, () => {});
+  };
   for (const x of [50, 54, 58.5, 64, 69, 73]) shrub(x, data.overall.d + 2.2, 1.6);
   shrub(28.5, 48.5, 1.6); shrub(31, 29, 1.4);
   // foundation skirt: fills between the slab edge and falling ground around the footprint

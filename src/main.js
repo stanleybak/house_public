@@ -1,20 +1,20 @@
-import * as THREE from './vendor/three.module.js?v=3aea599';
-import { OrbitControls } from './vendor/OrbitControls.js?v=3aea599';
-import { RoomEnvironment } from './vendor/RoomEnvironment.js?v=3aea599';
-import { EffectComposer } from './vendor/postprocessing/EffectComposer.js?v=3aea599';
-import { RenderPass } from './vendor/postprocessing/RenderPass.js?v=3aea599';
-import { GTAOPass } from './vendor/postprocessing/GTAOPass.js?v=3aea599';
-import { OutputPass } from './vendor/postprocessing/OutputPass.js?v=3aea599';
-import { MaterialLib, PALETTES } from './materials.js?v=3aea599';
-import { buildHouse, buildSite, roomAt, floorAt } from './builder.js?v=3aea599';
-import { WalkControls } from './walk.js?v=3aea599';
-import { Plan2D, ftIn } from './plan2d.js?v=3aea599';
-import { sunDirection } from './sun.js?v=3aea599';
+import * as THREE from './vendor/three.module.js?v=e39e100';
+import { OrbitControls } from './vendor/OrbitControls.js?v=e39e100';
+import { RoomEnvironment } from './vendor/RoomEnvironment.js?v=e39e100';
+import { EffectComposer } from './vendor/postprocessing/EffectComposer.js?v=e39e100';
+import { RenderPass } from './vendor/postprocessing/RenderPass.js?v=e39e100';
+import { GTAOPass } from './vendor/postprocessing/GTAOPass.js?v=e39e100';
+import { OutputPass } from './vendor/postprocessing/OutputPass.js?v=e39e100';
+import { MaterialLib, PALETTES } from './materials.js?v=e39e100';
+import { buildHouse, buildSite, roomAt, floorAt } from './builder.js?v=e39e100';
+import { WalkControls } from './walk.js?v=e39e100';
+import { Plan2D, ftIn } from './plan2d.js?v=e39e100';
+import { sunDirection } from './sun.js?v=e39e100';
 
 const params = new URLSearchParams(location.search + '&' + location.hash.replace(/^#/, ''));
 const $ = id => document.getElementById(id);
 
-async function loadJSON(p) { const r = await fetch(p + '?v=3aea599'); if (!r.ok) throw new Error(p); return r.json(); }
+async function loadJSON(p) { const r = await fetch(p + '?v=e39e100'); if (!r.ok) throw new Error(p); return r.json(); }
 
 const cfg = await loadJSON('data/config.json');
 const schemes = await loadJSON('data/schemes.json');
@@ -65,7 +65,7 @@ function setQuality(q, fromUser = false) {
   resize();
 }
 // state of the optional photoreal mode (see ptFrame); ptTouch marks the view as changed so the trace starts again
-const PT = { on: false, tracer: null, loading: false, live: false, lastMove: 0, prev: new Float32Array(17), max: 800, pieces: new WeakMap(), mats: new WeakMap(), matList: [] };
+const PT = { on: false, tracer: null, loading: false, live: false, lastMove: 0, prev: new Float32Array(17), max: 800, pieces: new WeakMap(), mats: new WeakMap(), matList: [], glow: [] };
 function ptTouch() { PT.lastMove = performance.now(); PT.live = false; }
 const lib = new MaterialLib();
 // photo-scanned surfaces and a photographed sky load in the background; the drawn textures and the flat sky show until then
@@ -402,6 +402,12 @@ async function setPhotoreal(on) {
 // The furniture models carry older (Phong) materials, which the tracer reads as mirror-smooth; they are traced as matt
 // standard materials that follow the model's colour.
 function ptMat(m) {
+  // tree pictures: their flat cards have no meaningful surface direction, so they are traced as glowing at daylight strength
+  if (m.userData.ptGlow) {
+    let s = PT.mats.get(m);
+    if (!s) { s = new THREE.MeshStandardMaterial({ map: m.map, alphaTest: m.alphaTest, color: 0x000000, emissive: m.color, emissiveMap: m.map, roughness: 1 }); PT.mats.set(m, s); PT.glow.push(s); }
+    return s;
+  }
   if (m.isMeshStandardMaterial) return m;
   let s = PT.mats.get(m);
   if (!s) { s = new THREE.MeshStandardMaterial({ roughness: 0.85, metalness: 0 }); PT.mats.set(m, s); PT.matList.push([m, s]); }
@@ -447,6 +453,7 @@ function ptScene(envGain, sunGain, skyGain, lampGain) {
       l.target.position.setFromMatrixPosition(o.target.matrixWorld); s.add(l, l.target);
     }
   });
+  for (const s2 of PT.glow) s2.emissiveIntensity = 1.3 * sun.intensity * sunGain / 3;
   for (const [m, sm] of PT.matList) { sm.color.copy(m.color); sm.map = m.map || null; sm.transparent = m.transparent; sm.opacity = m.opacity; sm.side = m.side; }
   s.updateMatrixWorld(true);
   return s;

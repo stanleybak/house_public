@@ -1,5 +1,5 @@
 // Procedural materials: every texture is drawn on a canvas so the app has no image dependencies.
-import * as THREE from './vendor/three.module.js?v=3aea599';
+import * as THREE from './vendor/three.module.js?v=e39e100';
 
 function canvasTexture(size, draw, repeatFt) {
   const c = document.createElement('canvas');
@@ -180,6 +180,7 @@ export const textures = {
 export class MaterialLib {
   constructor() {
     this.tex = {};
+    this.photo = {}; this.tileFt = {}; this.modelMats = [];
     for (const k in textures) this.tex[k] = textures[k]();
     this.palette = 'current';
     this.build();
@@ -252,7 +253,9 @@ export class MaterialLib {
     const relief = { paint: 0.35, woodFloor: 0.6, tile: 0.5 };
     await Promise.all(Object.entries(man.textures).map(async ([key, e]) => {
       const uvFt = key === 'paint' ? 4 : (this.tex[key] && this.tex[key].userData.repeatFt) || 4, k = uvFt / e.tile_ft;
+      this.tileFt[key] = e.tile_ft;
       const [col, nor, rgh] = await Promise.all(['col', 'nor', 'rgh'].map(m => e.maps[m] ? load(e.maps[m], m === 'col', k) : null));
+      this.photo[key] = { col, nor, rgh };
       for (const name of use[key] || []) {
         const m = this.m[name]; if (!m) continue;
         if (col) { col.userData.repeatFt = uvFt; m.map = col; if (tint[key]) m.color.set(tint[key]); }
@@ -262,8 +265,18 @@ export class MaterialLib {
       }
       if (col && key === 'woodFloor') this.tex.woodFloor = col;
     }));
+    for (const [mat, kind, uvFt] of this.modelMats) this.applyModelTex(mat, kind, uvFt);
     onChange();
     return man;
+  }
+  // Model materials (generated furniture, shrubs) share a few photo textures by role. Their UVs are in feet, so each gets
+  // its own copy of the texture scaled to real size. Works whichever loads first, the model or the textures.
+  useModelTex(mat, kind, uvFt = 1) { this.modelMats.push([mat, kind, uvFt]); this.applyModelTex(mat, kind, uvFt); }
+  applyModelTex(mat, kind, uvFt) {
+    const p = this.photo[kind]; if (!p || !p.col) return;
+    const copy = t => { const c = t.clone(); c.repeat.setScalar(uvFt / this.tileFt[kind]); c.needsUpdate = true; return c; };
+    mat.map = copy(p.col); if (p.nor) { mat.normalMap = copy(p.nor); mat.normalScale.setScalar(kind === 'furnWood' ? 0.4 : 1); }
+    mat.needsUpdate = true;
   }
   // tinted model materials follow the palette
   tint(material, role) {
@@ -272,7 +285,7 @@ export class MaterialLib {
     this.applyTint(material, role, PALETTES[this.palette]);
   }
   applyTint(material, role, P) {
-    const c = { fabric: P.fabric, fabric2: P.fabric2, rug: P.rug, woodTone: P.woodTone, darkWood: '#4a3220' }[role];
+    const c = { fabric: P.fabric, fabric2: P.fabric2, rug: P.rug, woodTone: P.woodTone, darkWood: '#4a3220', cabinet: P.cabinet }[role];
     if (c) material.color.set(c);
   }
   setPalette(name) {

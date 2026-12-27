@@ -1,42 +1,46 @@
 // Small parametric furniture library. Each item: {type, x, y, w, d, rot (deg, optional), room (optional), opts}
 // x,y,w,d is the plan footprint rectangle (feet) before rotation; rot rotates about the footprint centre.
-import * as THREE from './vendor/three.module.js?v=3aea599';
-import { OBJLoader } from './vendor/OBJLoader.js?v=3aea599';
-import { MTLLoader } from './vendor/MTLLoader.js?v=3aea599';
-import { GLTFLoader } from './vendor/GLTFLoader.js?v=3aea599';
+import * as THREE from './vendor/three.module.js?v=e39e100';
+import { OBJLoader } from './vendor/OBJLoader.js?v=e39e100';
+import { MTLLoader } from './vendor/MTLLoader.js?v=e39e100';
+import { GLTFLoader } from './vendor/GLTFLoader.js?v=e39e100';
 
 // Real models (Kenney Furniture Kit and Car Kit, CC0, in assets/models) replace the parametric shapes once
 // loaded. flip: the model's back is at +z, so turn it to match this library's convention (back at -z).
 // stretch: flat items may scale non-uniformly to fill the footprint.
+const G = n => ({ glb: 'gen/' + n + '.gltf.json', fit: 'xz' });   // generated in Blender (scripts/blender/make_models.py): back at -z, sized to the footprint
 const MODELS = {
-  sofa: { m: 'loungeSofa', flip: true }, armchair: { m: 'loungeChair', flip: true }, ottoman: { m: 'loungeSofaOttoman' },
-  chair: { m: 'chair', flip: true }, stool: { m: 'stoolBar' }, bed: { m: 'bedDouble', flip: true, single: 'bedSingle' },
-  nightstand: { m: 'cabinetBedDrawer' }, dresser: { m: 'sideTableDrawers' }, bookcase: { m: 'bookcaseOpen' },
-  shelving: { m: 'bookcaseOpen' }, wardrobe: { m: 'bookcaseClosedDoors' }, lockers: { m: 'bookcaseClosedDoors' },
-  desk: { m: 'desk' }, table: { m: 'table' }, coffee_table: { m: 'tableCoffee' }, tv_stand: { m: 'cabinetTelevision' },
-  tv: { m: 'televisionModern', lift: 2.0 }, toilet: { m: 'toilet', flip: true }, vanity: { m: 'bathroomSink', flip: true },
-  tub: { m: 'bathtub' }, shower: { m: 'shower', flip: true }, washer: { m: 'washer' }, dryer: { m: 'dryer' },
-  fridge: { m: 'kitchenFridge' }, range: { m: 'kitchenStove' }, cabinet_run: { m: 'kitchenCabinet' },
-  upper_cabinets: { m: 'kitchenCabinetUpper' }, plant: { m: 'pottedPlant' }, bench: { m: 'bench', flip: true },
+  sofa: G('sofa'), armchair: G('armchair'), ottoman: G('ottoman'), chair: { glb: 'gen/chair.gltf.json' }, stool: { glb: 'gen/stool.gltf.json' },
+  bed: { ...G('bedDouble'), single: 'gen/bedSingle.gltf.json' }, nightstand: G('nightstand'), dresser: G('dresser'), bookcase: G('bookcase'),
+  shelving: G('shelving'), wardrobe: G('wardrobe'), lockers: G('wardrobe'), tool_cabinet: G('tool_cabinet'), desk: G('desk'), table: G('table'),
+  coffee_table: G('coffee_table'), tv_stand: G('tv_stand'), tv: { ...G('tv'), lift: 2.0 }, bench: G('bench'),
+  toilet: { glb: 'gen/toilet.gltf.json' }, vanity: G('vanity'), tub: G('tub'), shower: G('shower'), washer: G('washer'), dryer: G('dryer'),
+  fridge: G('fridge'), range: G('range'), shrub: G('shrub'),
+  // Kenney Furniture Kit and Car Kit (CC0) for the rest. flip: the model's back is at +z, so turn it to this library's
+  // convention (back at -z). stretch: flat items may scale non-uniformly to fill the footprint.
+  plant: { glb: 'ph/potted_plant_04.gltf.json' },   // Poly Haven scan (CC0)
+  cabinet_run: { m: 'kitchenCabinet' }, upper_cabinets: { m: 'kitchenCabinetUpper' },
   rug: { m: 'rugRectangle', stretch: true },
   car: { glb: 'cars/sedan.gltf.json', alt: 'cars/suv.gltf.json', center: true },
 };
 const modelCache = {};
-function loadModel(key) {
+export function loadModel(key) {
   if (modelCache[key]) return modelCache[key];
   // files are served as .txt / .gltf.json so any static host (and the artifact server) can serve them
   modelCache[key] = key.endsWith('.gltf.json')
-    ? new GLTFLoader().loadAsync('assets/models/' + key + '?v=3aea599').then(g => g.scene)
-    : new MTLLoader().setPath('assets/models/furniture/').loadAsync(key + '.mtl.txt?v=3aea599').then(mtl => {
+    ? new GLTFLoader().loadAsync('assets/models/' + key + '?v=e39e100').then(g => g.scene)
+    : new MTLLoader().setPath('assets/models/furniture/').loadAsync(key + '.mtl.txt?v=e39e100').then(mtl => {
         mtl.preload();
-        return new OBJLoader().setMaterials(mtl).setPath('assets/models/furniture/').loadAsync(key + '.obj.txt?v=3aea599');
+        return new OBJLoader().setMaterials(mtl).setPath('assets/models/furniture/').loadAsync(key + '.obj.txt?v=e39e100');
       });
   return modelCache[key];
 }
 // Scale, orient and centre a model into a footprint w x d (feet), bottom on the floor.
 // Kenney's "carpet" materials are the upholstery: tint them to the palette so the finish picker still applies.
-const TINT = { carpet: 'fabric', carpetDarker: 'fabric2', wood: 'woodTone', woodDark: 'darkWood' };
-function fitModel(src, w, d, spec, lib, type) {
+const TINT = { carpet: 'fabric', carpetDarker: 'fabric2', wood: 'woodTone', woodDark: 'darkWood', fabric: 'fabric', fabric2: 'fabric2', cabinet: 'cabinet' };
+// material names of the generated models that take a shared photo texture: [texture, feet per UV unit]
+const MODEL_TEX = { fabric: ['furnFabric', 1], fabric2: ['furnFabric', 1], linen: ['furnFabric', 1], wood: ['furnWood', 1], woodDark: ['furnWood', 1], foliage: ['grass', 3] };
+export function fitModel(src, w, d, spec, lib, type) {
   const obj = src.clone(true);
   obj.traverse(o => {
     if (!o.isMesh) return;
@@ -46,6 +50,7 @@ function fitModel(src, w, d, spec, lib, type) {
       const c = mm.clone(); if (c.shininess !== undefined) c.shininess = 6;
       const role = type === 'rug' && mm.name.startsWith('carpet') ? 'rug' : TINT[mm.name];
       if (role && lib) lib.tint(c, role);
+      if (lib && spec.glb && spec.glb.startsWith('gen/') && MODEL_TEX[mm.name]) lib.useModelTex(c, ...MODEL_TEX[mm.name]);
       return c;
     });
     o.material = Array.isArray(o.material) ? cloned : cloned[0];
@@ -55,7 +60,8 @@ function fitModel(src, w, d, spec, lib, type) {
   obj.updateMatrixWorld(true);
   const b = new THREE.Box3().setFromObject(obj), sz = new THREE.Vector3(); b.getSize(sz);
   const sx = w / sz.x, sz2 = d / sz.z, s = Math.min(sx, sz2);
-  const scale = spec.stretch ? new THREE.Vector3(sx, s, sz2) : new THREE.Vector3(s, s, s);
+  // fit 'xz': fill the footprint both ways and keep the height near the model's own (it follows the depth, within 15%)
+  const scale = spec.stretch ? new THREE.Vector3(sx, s, sz2) : spec.fit === 'xz' ? new THREE.Vector3(sx, Math.max(0.85, Math.min(1.15, sz2)), sz2) : new THREE.Vector3(s, s, s);
   const c = new THREE.Vector3(); b.getCenter(c);
   // centre across, bottom on the floor, and the BACK (-z, the wall side) flush with the footprint's back edge
   // (positions are in the wrapper's unscaled units: the wrapper's scale multiplies them)

@@ -2,7 +2,7 @@ import {
 	Matrix4,
 	Vector2,
 	Vector3,
-} from '../three.module.js?v=3aea599';
+} from '../three.module.js?v=e39e100';
 
 /**
  * References:
